@@ -30,6 +30,24 @@ Open `index.html` in a browser. You need to be online, because Three.js and the 
 
 On Windows, use Space to jump.
 
+## PS5 controller
+
+Plug it in or pair it, then press any button. The left stick is the board and the right stick is the rider's body.
+
+| Control | On snow | In the air | On rails |
+|---|---|---|---|
+| Left stick | Carve, forward to tuck, back to brake | Tweak the board | Rotate |
+| Right stick | Twist and wind up; back or forward for a tail or nose manual | Spin and flip | Lean |
+| R2 | Hold to load, let go to jump | | Hold, let go to jump off |
+| L2 + right stick left or right | Slash: kick the tail out and spray snow | | |
+| L2 + half circle on the right stick | Turn to switch and back | | |
+| L2 + left stick forward or back | Nose or tail butter | | |
+| L1 / R1 | | Left hand / right hand grab, varied with the left stick | |
+
+Pull the right stick back on the way up a jump and push it forward at the lip to throw the rider over it for a bigger launch.
+
+□ punches, △ resets, ○ joins a friend's race, Create takes the lift in free ride and Options opens the menu.
+
 ## Riding with friends
 
 Multiplayer uses the live connection built into Claude artifacts, so it works when the game is opened as a shared artifact on claude.ai. Opened from this repository, the game is solo.
