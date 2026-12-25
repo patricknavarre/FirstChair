@@ -81,4 +81,11 @@ Pull the right stick back on the way up a jump and push it forward at the lip to
 
 ## Riding with friends
 
-Multiplayer uses the live connection built into Claude artifacts, so it works when the game is opened as a shared artifact on claude.ai. Opened from this repository, the game is solo.
+Play at https://patricknavarre.github.io/FirstChair/. Nobody needs an account.
+
+1. Pick a name and press **Ride with friends**. That opens a room.
+2. Send the invite link, or read out the five-character room code. Up to eight people fit in a room.
+3. Everyone meets at the top of the game you pick and presses **Ready**. Then anyone presses **SHRED**, and the same countdown starts for all.
+4. Finishing, or pressing Menu, takes you back to the lobby. The room closes when the person who opened it leaves.
+
+Players' browsers connect directly to each other with WebRTC, so people in a room can technically see each other's IP address. [PeerJS](https://peerjs.com) (MIT, in `lib/`) and its free public server introduce the browsers. Some strict work or school networks block this kind of connection. AI racers are left out of rooms.
