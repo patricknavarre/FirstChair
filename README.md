@@ -39,6 +39,7 @@ The rail hits are synthesized from scratch by `tools/make_rail_hits.py`, which m
 | Q, E, F | ○, □, △ in the air | Melon, indy and method grabs |
 | C | □ | Punch the nearest rider |
 | L, 1 to 7 | Lift button | Take the lift to a new spot in free ride |
+| V | First person button | Switch between first person and the outside view |
 | N | Next track | Mix into the next track |
 | R / M / Esc | Buttons at the top | Reset, mute, menu |
 
@@ -68,7 +69,7 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 
 Pull the right stick back on the way up a jump and push it forward at the lip to throw the rider over it for a bigger launch.
 
-□ punches, △ resets, ○ joins a friend's race, Create takes the lift in free ride, R3 mixes into the next track and Options opens the menu. In the menu, L1 or R1 changes world and left or right on the D-pad changes conditions.
+□ punches, △ resets, ○ joins a friend's race, Create takes the lift in free ride, pressing the touchpad switches between first person and the outside view, R3 mixes into the next track and Options opens the menu. In the menu, L1 or R1 changes world and left or right on the D-pad changes conditions.
 
 ## Riding with friends
 

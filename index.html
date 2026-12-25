@@ -82,6 +82,7 @@ dt{font-weight:600}dd{margin:0;color:var(--soft)}
    <dt>△</dt><dd>Reset to the run</dd>
    <dt>○</dt><dd>Join a friend's race</dd>
    <dt>Create</dt><dd>In free ride, take the lift to the next spot</dd>
+   <dt>Touchpad</dt><dd>Press it to switch between first person and the outside view</dd>
    <dt>R3</dt><dd>Mix into the next track</dd>
    <dt>Options</dt><dd>Menu</dd>
    <dt>In the menu</dt><dd>L1 or R1 changes world, left and right on the D-pad change conditions, ✕ drops in, □ free ride, △ slopestyle, Create races everyone here</dd></dl></details>
@@ -105,6 +106,7 @@ dt{font-weight:600}dd{margin:0;color:var(--soft)}
    <dt>□</dt><dd>Punch, or indy grab in the air</dd>
    <dt>△</dt><dd>Tuck, or method grab in the air</dd>
    <dt>L1 / R1</dt><dd>Turn your upper body left or right. On rails and boxes, hold to spin or tap to slide sideways</dd>
+   <dt>V</dt><dd>Switch between first person and the outside view</dd>
    <dt>N</dt><dd>Mix into the next track</dd>
    <dt>M, Esc</dt><dd>Mute, menu</dd></dl></details></div>
  </div>
@@ -145,6 +147,7 @@ body.touch #legs{left:20px;margin:0;width:130px;text-align:left}
 #lift{right:14px;top:64px;display:grid;gap:4px;pointer-events:auto;text-shadow:none;background:#fff;padding:8px;border-radius:6px;z-index:2}
 #lift button{color:var(--ink);font:600 18px "Barlow Condensed","Arial Narrow",sans-serif;text-align:left;min-width:170px}
 body.city .mt,body.quiet:not(.city) #nx{display:none}body.city .two{grid-template-columns:1fr}#np{left:20px;top:100px;font-size:20px;opacity:0;transition:opacity .8s}body.touch #np{top:176px}body.pad #np{display:none}
+#gog{display:none;inset:0;box-shadow:inset 0 0 0 14px #0a0b0d,inset 0 0 90px 34px #0a0b0dcc;border-radius:22px;z-index:-1}body.fp #gog{display:block}
 #cue.tap{pointer-events:auto}
 #cue{left:0;right:0;bottom:22%;text-align:center;font-size:24px}
 #big{left:0;right:0;top:34%;text-align:center;font-size:130px;line-height:1}
@@ -199,7 +202,7 @@ body.pad #lift{top:58px;right:50%;transform:translateX(50%);grid-template-column
  <div id="spd"><span id="sv">0</span><small>mph</small></div>
  <div id="pts"><span id="pv">0</span><small>trick points</small></div>
  <div id="board"></div><div id="prog"></div>
- <div id="trick" role="status"></div><div id="cue"></div><div id="lift" hidden></div><div id="legs"><span>Leg pressure</span><b><i></i></b></div><div id="bal" style="opacity:0"><b></b><i></i><span></span></div><div id="twist" hidden><span>Twist</span><b><i></i></b></div><div id="big"></div><div id="np"></div>
+ <div id="trick" role="status"></div><div id="cue"></div><div id="lift" hidden></div><div id="legs"><span>Leg pressure</span><b><i></i></b></div><div id="bal" style="opacity:0"><b></b><i></i><span></span></div><div id="twist" hidden><span>Twist</span><b><i></i></b></div><div id="big"></div><div id="np"></div><div id="gog"></div>
  <div id="touch" hidden><div id="stick" aria-hidden="true"></div>
   <div id="ds"><div id="base" aria-hidden="true"><div id="knob"></div></div>
    <button class="sh" data-b="l1" aria-label="L1, turn upper body left">L1<span>Twist</span></button><button class="sh" data-b="r1" aria-label="R1, turn upper body right">R1<span>Twist</span></button>
@@ -209,7 +212,7 @@ body.pad #lift{top:58px;right:50%;transform:translateX(50%);grid-template-column
   <button data-k="grab" style="right:44px;bottom:112px">Grab</button>
   <button data-k="brake" style="right:132px;bottom:112px">Brake</button>
   <button data-k="punch" style="right:44px;bottom:200px">Punch</button></div>
- <nav><button id="liftB">Lift</button><button id="nx">Next track</button><button id="mute">Sound on</button><button id="reset">Reset</button><button id="quit">Menu</button></nav>
+ <nav><button id="liftB">Lift</button><button id="vw">First person</button><button id="nx">Next track</button><button id="mute">Sound on</button><button id="reset">Reset</button><button id="quit">Menu</button></nav>
 </div>
 <div id="done" hidden><div><h2 id="dh">Run complete</h2><p id="dp"></p>
  <table><thead><tr><th>Rider</th><th>Time</th><th>Tricks</th></tr></thead><tbody id="dt"></tbody></table>
@@ -840,7 +843,18 @@ function chase(dt){const v=P.v,sp=v.length();const d=sp>2?V(v.x,0,v.z).normalize
  if(camSnap){camP.copy(t);camL.copy(L);camSnap=false}else{const o=V(v.x,v.y*(P.ground?1:.9),v.z).multiplyScalar(dt);camP.add(o);camL.add(o);camP.lerp(t,1-Math.exp(-6*dt));camL.lerp(L,1-Math.exp(-7*dt))}
  const g2=H(camP.x,-camP.z)+.7;if(camP.y<g2)camP.y=g2;if(CITY){const q=C.wall(-camP.z)-.7,k=cx(-camP.z);camP.x=clamp(camP.x,k-q,k+q)}ribCam(dt);cam.position.copy(camP);shake=Math.max(0,shake-dt*2.6);const jt=calm?0:shake*.09+Math.max(0,sp-20)*.0011*(P.ground?1:.3);cam.position.x+=(Math.random()-.5)*jt;cam.position.y+=(Math.random()-.5)*jt;cam.lookAt(camL);camRoll=damp(camRoll,calm?0:-P.lean*.1,5,dt);cam.rotateZ(camRoll);
  const f=(W<Hh?74:60)+(calm?0:clamp(sp-8,0,36)*.8+(P.bo>0?9:0));cam.fov=damp(cam.fov,f,4,dt);cam.updateProjectionMatrix()}
-function poster(t){cam.up.set(0,1,0);const a=calm?.0:Math.sin(t*.13)*.16,w=W/Hh;const c=P.p;cam.fov=W<Hh?58:42;const d=W<700?5.6:5;cam.position.set(c.x+Math.sin(.42+a)*d,0,c.z+Math.cos(.42+a)*d);cam.position.y=Math.max(c.y+1.3,H(cam.position.x,-cam.position.z)+1);const sh=w>1.1?-1.25:w>.8?-.9:0;cam.lookAt(c.x+sh*Math.cos(.42+a),c.y+(W<Hh?-.55:.95),c.z+sh*-Math.sin(.42+a));cam.updateProjectionMatrix()}
+/* Through the goggles. The camera sits where the rider's eyes are and turns with him, so flips, spins, loops and leans are all seen from the
+   inside. A crash cuts to the outside view, since tumbling with him is no fun */
+let fpv=!!store.get('fpv',0),fpW=0;const fpQ=new T.Quaternion(),fpO=V(),fpH=V(),fpA=new T.Quaternion(),fpE=new T.Euler(0,0,0,'YXZ');
+function setView(v){fpv=!!v;store.set('fpv',fpv?1:0);fpW=0;if(!fpv)camSnap=!P.rib;$('vw').textContent=fpv?'Outside view':'First person'}
+function eyes(dt){const on=fpv&&!P.crash;me.head.visible=me.p.hood.visible=!on;document.body.classList.toggle('fp',on);if(!on){fpW=0;return}
+ me.root.updateMatrixWorld(true);me.head.getWorldPosition(fpH).sub(P.p);me.sp.getWorldQuaternion(fpQ);
+ /* he looks where he is going: into the turn, down the hill, and round with a spin, and he keeps his head more level than his body */
+ fpE.set(-.19-P.tuck*.03+(P.ground?0:-.05),P.spin+P.steer*.16-P.kick*.35,P.ground?P.lean*.52:0);fpQ.multiply(fpA.setFromEuler(fpE));
+ const k=fpW?1-Math.exp(-(P.ground&&!P.rib?16:34)*dt):1;if(!fpW)cam.userData.q=fpQ.clone();cam.userData.q.slerp(fpQ,k);if(!fpW)fpO.copy(fpH);else fpO.lerp(fpH,1-Math.exp(-(P.ground?14:40)*dt));fpW=1;
+ cam.quaternion.copy(cam.userData.q);const f=V(0,0,-1).applyQuaternion(cam.quaternion),u=V(0,1,0).applyQuaternion(cam.quaternion);cam.position.copy(P.p).add(fpO).addScaledVector(f,.1).addScaledVector(u,.07);
+ const sp=P.v.length(),j=calm?0:Math.max(0,sp-14)*.00022*(P.ground?1:.2)+shake*.02;cam.position.y+=(Math.random()-.5)*j;cam.fov=damp(cam.fov,(W<Hh?92:80)+(calm?0:clamp(sp-8,0,40)*.45+(P.bo>0?8:0)),5,dt);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
+function poster(t){cam.up.set(0,1,0);me.head.visible=me.p.hood.visible=true;document.body.classList.remove('fp');const a=calm?.0:Math.sin(t*.13)*.16,w=W/Hh;const c=P.p;cam.fov=W<Hh?58:42;const d=W<700?5.6:5;cam.position.set(c.x+Math.sin(.42+a)*d,0,c.z+Math.cos(.42+a)*d);cam.position.y=Math.max(c.y+1.3,H(cam.position.x,-cam.position.z)+1);const sh=w>1.1?-1.25:w>.8?-.9:0;cam.lookAt(c.x+sh*Math.cos(.42+a),c.y+(W<Hh?-.55:.95),c.z+sh*-Math.sin(.42+a));cam.updateProjectionMatrix()}
 
 /* ---------- friends ---------- */
 let room=null,myPeer=null,sendT=0,crewKey='';const num=(v,a,b)=>typeof v=='number'&&isFinite(v)?clamp(v,a,b):0;
@@ -917,7 +931,7 @@ function finish(){const t=G.t+G.miss*2;G.done={t};G.run=false;const pb=!G.best||
 function results(){$('hud').hidden=true;$('done').hidden=false;$('again2').style.display=G.slope?'none':'';if(G.slope){$('dh').textContent=G.pb?'New best score':'Slopestyle run';$('dp').textContent=`${G.score.toLocaleString()} points. Best: ${store.get('slope',0).toLocaleString()}.`;rows();return}$('dh').textContent=G.race&&other.size?'Race results':'Run complete';$('dp').textContent=`${gates.length-G.miss} of ${gates.length} gates${G.miss?`, ${G.miss*2} s added for misses`:', clean run'}. Best: ${fmt(G.best.t)}.`;rows()}
 function rows(){const L=[{n:nameOf(),t:G.done.t,sc:G.score,me:1,d:1}];if(G.race)for(const o of other.values())if(o.d.rid==G.race)L.push({n:o.d.n,t:o.d.t,sc:o.d.sc,d:o.d.st==2});if(G.slope)for(const o of other.values())if(o.d.m==2&&o.d.st)L.push({n:o.d.n,t:o.d.t,sc:o.d.sc,d:o.d.st==2});L.sort(G.slope?(a,b)=>b.sc-a.sc:(a,b)=>b.d-a.d||a.t-b.t);$('dt').replaceChildren(...L.map(r=>{const e=document.createElement('tr');if(r.me)e.className='me';for(const x of[r.n,r.d?fmt(r.t):'Still riding',r.sc.toLocaleString()]){const c=document.createElement('td');c.textContent=x;e.append(c)}return e}))}
 const balV=V();function balG(){const e=$('bal'),on=P.mm&&G.on&&!P.crash;if(on!=balG.on){balG.on=on;e.style.opacity=on?1:0}if(!on)return;
- balV.set(P.p.x,P.p.y+1,P.p.z).project(cam);const px=Math.min(150,Math.max(70,Hh*.13));const x=clamp((balV.x*.5+.5)*W+px,20,W-60),y=clamp((.5-balV.y*.5)*Hh-85,70,Hh-230);
+ balV.set(P.p.x,P.p.y+1,P.p.z).project(cam);const px=Math.min(150,Math.max(70,Hh*.13));const fp=fpv&&!P.crash,x=fp?W*.6:clamp((balV.x*.5+.5)*W+px,20,W-60),y=fp?Hh*.5-75:clamp((.5-balV.y*.5)*Hh-85,70,Hh-230);
  e.style.transform=`translate(${x|0}px,${y|0}px)`;e.className=(P.mm>0?'tail':'nose')+(P.bal*P.mm>.55?' risk':'');e.querySelector('i').style.transform=`translateY(${(P.bal*68).toFixed(1)}px)`;const t=P.mt.toFixed(1);if(e.lastChild.textContent!=t)e.lastChild.textContent=t}
 let twN=0;function twistG(){balG();const t=J.on&&P.ground&&Math.abs(P.tw)>.03?Math.round(P.tw*100):0;if(t==twN)return;twN=t;$('twist').hidden=!t;$('twist').querySelector('i').style.transform=`scaleX(${t/100})`}
 let legN=-1;function legs(){twistG();const l=Math.round(P.load*100);if(l==legN)return;legN=l;const e=$('legs');e.className=l>=100?'on full':l?'on':'';e.querySelector('i').style.transform=`scaleX(${l/100})`}
@@ -944,7 +958,7 @@ function pad(){let L;try{L=navigator.getGamepads?navigator.getGamepads():[]}catc
  if(now.l||now.r){const R1=now.r&&(!now.l||was.r),hand=R1?'r':'l';let g=K.g;if(pad.h!=hand)g=0;if(Math.hypot(J.ux,J.uy)>.5)g=pickGrab(J.ux,J.uy);else g=g||(R1?1:2);pad.h=hand;K.g=g;J.gr=1}else if(was.l||was.r){K.g=0;pad.h='';J.gr=0}
  for(const[k,i]of[['l_',14],['r_',15],['u_',12],['d_',13]]){now[k]=!raw&&B(i)>.5;if(now[k]!=!!was[k])press(k[0],now[k]?1:0)}
  if(now.sq!=!!was.sq&&G.on)press('p',now.sq?1:0);
- now.c=B(8)>.5;now.r3=B(11)>.5;if(hit_('r3')&&hear())mixTo(4);now.ci=B(raw?2:1)>.5;const inMenu=!$('menu').hidden&&!$('setup').hidden,inDone=!$('done').hidden;
+ now.c=B(8)>.5;now.r3=B(11)>.5;now.tp=B(17)>.5;if(hit_('tp')&&G.on)setView(!fpv);if(hit_('r3')&&hear())mixTo(4);now.ci=B(raw?2:1)>.5;const inMenu=!$('menu').hidden&&!$('setup').hidden,inDone=!$('done').hidden;
  if(inMenu){if(hit_('l')||hit_('r')){audio();setWorld(CITY?0:1)}else if(!CITY&&(hit_('l_')||hit_('r_')))cycleWx(now.l_?-1:1);else if(hit_('x'))startRun();else if(hit_('sq'))startFree();else if(hit_('t')&&!CITY)startSlope();else if(hit_('c')&&other.size)raceAll()}
  else if(inDone){if(hit_('x'))$('again').onclick();else if(hit_('c')&&other.size&&!G.slope)raceAll();else if(hit_('o')||hit_('ci'))menu()}
  else if(G.on){if(hit_('t')&&G.run)rescue();else if(hit_('ci'))joinRace();else if(hit_('c')&&G.free)dropAt(((G.spot||0)+1)%spots().length);else if(hit_('o'))menu()}
@@ -964,7 +978,7 @@ function tick(now,dt){U.uTime.value+=dt;const t=U.uTime.value;pad();
  /* ghost of the best run */
  const gr=G.best?.rec,show=G.on&&!G.race&&!G.free&&!G.slope&&gr&&(G.run||G.count>0)&&G.t*10<gr.length-1;ghostR.root.visible=!!show;if(show){const i=G.t*10|0,k=G.t*10-i,a=gr[i],b=gr[i+1];const p=V(lerp(a[0],b[0],k),lerp(a[1],b[1],k),lerp(a[2],b[2],k));animate(ghostR,a[7],1,dt);ghostR.s.lean=a[6];ghostR.s.body=a[8]||0;ghostR.s.bt=a[9]||0;ghostR.s.crouch=.35;const gn=CITY&&p.y-H(p.x,-p.z)>1.2?ribNear(p):null;ghostR.place(p,lA(a[3],b[3],k),gn?gn.n:normalAt(p.x,-p.z).clone(),lerp(a[4],b[4],k),lerp(a[5],b[5],k)+(a[7]&32?Math.PI:0),-a[6]*.75,gn?gn.t:null);ghostR.pose(t);ghostR.root.visible=p.distanceTo(cam.position)>4}
  friends(dt,now);fight(dt);legs();staleKeys();stepPuffs(dt);if(!CITY)moveChairs(t);
- if(G.on)chase(dt);else poster(t);
+ if(G.on){chase(dt);eyes(dt)}else poster(t);
  if(!CITY)hillTick(dt,t);if(CITY){cityTick(dt,t);idleBeat(t)}else for(const c of chunks){const d=Math.max(0,Math.abs(-cam.position.z-c.s-CH/2)-CH/2);const wd=(G.free||c.park)&&c.wide&&d<330;c.hi.visible=!wd&&d<170;if(c.wide)c.wide.visible=!!wd;c.lo.visible=!wd&&!c.hi.visible;c.near.visible=d<(q_<1?55:85);c.far.visible=!c.near.visible;if(wx=='storm'){const v=d<700;c.lo.visible&&=v;c.far.visible&&=v}}
  const F=V().subVectors(camL,camP);const fx=G.on?P.p.x+camV.x*30:P.p.x,fz=G.on?P.p.z+camV.z*30:P.p.z-12,q=124/2048*4;sun.target.position.set(Math.round(fx/q)*q,P.p.y-(G.on?9:2),Math.round(fz/q)*q);sun.position.copy(sun.target.position).addScaledVector(U.uSun.value,200);sun.target.updateMatrixWorld();
  sky.position.copy(cam.position);fm.uniforms.c.value.copy(cam.position);fm.uniforms.w.value.set(t*(wx=='storm'?3.2:.5),-t*(wx=='storm'?2.6:.8),t*(wx=='storm'?1.4:.2));coM.uniforms.sp.value=calm||!G.on?0:clamp((P.v.length()-13)/20,0,1.25);
@@ -984,12 +998,12 @@ addEventListener('keydown',e=>{if(!G.on||!$('done').hidden)return;if(isCmd(e)){i
  if(e.ctrlKey||(e.metaKey&&!cmd))return;const n=performance.now(),k=KM[e.code],g=GM[e.code];
  if(k||g){let h=held.get(e.code);if(e.repeat&&h){if(!h.rep)repWait=Math.max(repWait,n-h.at);h.rep=true;h.seen=n;h.till=0;if(cmd)h.cmdRep=true}else if(!e.repeat){held.set(e.code,h={at:n,seen:n,rep:false,withCmd:cmd,cmdRep:false,till:0});lastKey=e.code}
   if(k)press(k,1);else K.g=g;if(k||cmd)e.preventDefault();return}
- if(e.repeat||cmd)return;if(G.free&&e.code=='KeyL')$('liftB').onclick();else if(G.free&&/^Digit[1-7]$/.test(e.code))dropAt(e.code[5]-1);else if(e.code=='KeyJ')joinRace();else if(e.code=='KeyN'&&hear())mixTo(4);else if(e.code=='KeyR')G.run&&rescue();else if(e.code=='Escape')menu();else if(e.code=='KeyM')mute()});
+ if(e.repeat||cmd)return;if(G.free&&e.code=='KeyL')$('liftB').onclick();else if(G.free&&/^Digit[1-7]$/.test(e.code))dropAt(e.code[5]-1);else if(e.code=='KeyJ')joinRace();else if(e.code=='KeyV')setView(!fpv);else if(e.code=='KeyN'&&hear())mixTo(4);else if(e.code=='KeyR')G.run&&rescue();else if(e.code=='Escape')menu();else if(e.code=='KeyM')mute()});
 addEventListener('keyup',e=>{if(isCmd(e)){if(!cmd)return;cmd=false;press('j',0);const n=performance.now();for(const[c,h]of[...held]){if(c==lastKey)h.till=n+(h.cmdRep?250:(repWait||500)+150);else letGo(c)}return}letGo(e.code)});
 for(const n of['pointerdown','keydown'])addEventListener(n,()=>{if(AC?.state=='suspended')AC.resume()},true);
 addEventListener('blur',()=>{cmd=false;held.clear();for(const k in K)K[k]=0;ax=0});
 const mute=()=>{muted=!muted;store.set('mute',muted);if(snd){snd.m.gain.setTargetAtTime(muted?0:.8,AC.currentTime,.05);MU?.mg.gain.setTargetAtTime(muted?0:1,AC.currentTime,.05)}$('mute').textContent=muted?'Sound off':'Sound on'};$('mute').textContent=muted?'Sound off':'Sound on';
-$('ww').onclick=()=>setWorld(0);$('wc').onclick=()=>{audio();setWorld(1)};$('spA').onclick=()=>setSpk(1);$('spB').onclick=()=>setSpk(0);$('nx').onclick=()=>{mixTo(4);$('nx').blur()};$('mute').onclick=()=>{mute();$('mute').blur()};$('reset').onclick=()=>{if(G.run)rescue();$('reset').blur()};$('quit').onclick=menu;$('back').onclick=menu;$('drop').onclick=()=>startRun();$('free').onclick=startFree;$('slope').onclick=startSlope;$('liftB').onclick=()=>{$('lift').hidden=!$('lift').hidden;$('liftB').blur()};liftMenu();$('cue').onclick=joinRace;$('again').onclick=()=>G.slope?startSlope():startRun();$('raceB').onclick=$('again2').onclick=raceAll;
+$('ww').onclick=()=>setWorld(0);$('wc').onclick=()=>{audio();setWorld(1)};$('vw').textContent=fpv?'Outside view':'First person';$('vw').onclick=()=>{setView(!fpv);$('vw').blur()};$('spA').onclick=()=>setSpk(1);$('spB').onclick=()=>setSpk(0);$('nx').onclick=()=>{mixTo(4);$('nx').blur()};$('mute').onclick=()=>{mute();$('mute').blur()};$('reset').onclick=()=>{if(G.run)rescue();$('reset').blur()};$('quit').onclick=menu;$('back').onclick=menu;$('drop').onclick=()=>startRun();$('free').onclick=startFree;$('slope').onclick=startSlope;$('liftB').onclick=()=>{$('lift').hidden=!$('lift').hidden;$('liftB').blur()};liftMenu();$('cue').onclick=joinRace;$('again').onclick=()=>G.slope?startSlope():startRun();$('raceB').onclick=$('again2').onclick=raceAll;
 if(matchMedia('(pointer:coarse)').matches){document.body.classList.add('touch');$('touch').hidden=false}
 /* the on-screen stick: appears under the thumb, sideways steers, up and down tuck, brake and flip */
 let padOff=()=>{};
@@ -1508,7 +1522,7 @@ const MT={K:KICK,R:RAIL,gates,grid};
  size();for(let s=S0,i=0;s<S1;s+=CH,i++){const c={s,park:s+CH>PK.s0&&s<PK.s1};c.hi=new T.Mesh(strip(s,40),snowM);c.lo=new T.Mesh(strip(s,8),snowM);c.hi.receiveShadow=true;mtn.add(c.hi,c.lo);chunks.push(c);if(i%8==0){msg('Grooming the run',i/64*50|0);await nap()}}
  msg('Raising the peaks',52);await nap();buildRange();msg('Building the park',62);await nap();buildKickers();buildRails();for(const c of chunks)if(c.park)openChunk(c);buildPark();msg('Planting trees',70);await nap();plant();buildTrees();msg('Starting the lift',88);await nap();buildProps();buildLights();
  me=new Rider(jacket);ghostR=new Rider(7,true);track=new Track(1200);weather(wx);spawn(0,95);liftMenu();if(!spkOn)setSpk(0);const wantCity=store.get('world',0);
- $('load').hidden=true;$('setup').hidden=false;if(wantCity&&!location.hash.includes('test'))setWorld(1);window.__fc={PAs,RIBS,C,CU,setWorld,mixTo,MU:()=>MU,CARS,cityG,mtn,lamps,city:()=>CITY,weather,HL,SPK,UF,setSpk,PIPE,flipL,SPACES,space,spaceAt,snd_:()=>snd,pipeN:()=>pipeN,audio,strike,sing,CALLS,mix,snd:()=>snd,J,P,G,K,tick,draw,cam,startRun,other,onPeers,H,cx,wid,HITS,PK,JUMPS,PRAIL,pkY,railP,ground,startSlope,chunks,scene,startFree,dropAt,rescue,gates,grid,weather,press};
+ $('load').hidden=true;$('setup').hidden=false;if(wantCity&&!location.hash.includes('test'))setWorld(1);window.__fc={setView,PAs,RIBS,C,CU,setWorld,mixTo,MU:()=>MU,CARS,cityG,mtn,lamps,city:()=>CITY,weather,HL,SPK,UF,setSpk,PIPE,flipL,SPACES,space,spaceAt,snd_:()=>snd,pipeN:()=>pipeN,audio,strike,sing,CALLS,mix,snd:()=>snd,J,P,G,K,tick,draw,cam,startRun,other,onPeers,H,cx,wid,HITS,PK,JUMPS,PRAIL,pkY,railP,ground,startSlope,chunks,scene,startFree,dropAt,rescue,gates,grid,weather,press};
  if(!location.hash.includes('test'))requestAnimationFrame(t=>{last=t;frame(t)});net()})().catch(e=>{console.error(e);$('load').hidden=false;$('load').textContent='Something went wrong building the mountain. Reload to try again.'});
 }
 </script>
