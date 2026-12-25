@@ -625,10 +625,10 @@ const KINDS={rail:{m:[[1,.8,2],[2.756,1.5,1.5],[5.404,1.15,.95],[8.933,.65,.5],[
  box:{m:[[1,.8,.16],[1.83,.5,.12],[3.1,.28,.09],[6.2,.12,.05]],click:.3,body:.9,wet:.16},
  log:{m:[[1,1,.12],[2.35,.55,.08],[4.1,.22,.05]],click:.14,body:1,wet:.14}};
 const railSnd=q=>{const k=KINDS[q[4]]?q[4]:'rail';return{k,o:KINDS[k],f:k=='log'?165:k=='box'?215:clamp(5200/q[2],290,440)}};
-/* two recorded pipe hits, taken in turn. Wood keeps its built sound, and so does metal if they haven't loaded */
-const PIPE=[null,null];let pipeN=0;
-function loadPipes(){[1,2].forEach((n,i)=>fetch(`sfx/rail-${n}.mp3`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(a=>AC.decodeAudioData(a)).then(b=>{let at=0;const c=b.getChannelData(0);while(at<c.length&&Math.abs(c[at])<.02)at++;PIPE[i]={b,at:Math.max(0,at/b.sampleRate-.0008)}}).catch(()=>{}))}
-function pipeHit(k,v){const q=PIPE[pipeN%2];if(!q)return 0;if(v>=.3)pipeN++;const t=AC.currentTime,s=AC.createBufferSource(),l=AC.createBiquadFilter(),g=AC.createGain(),w=AC.createGain(),box=k=='box',soft=v<.3;s.buffer=q.b;s.playbackRate.value=(box?.86:1)*(1+(Math.random()-.5)*.05);
+/* four pipe hits, taken in turn, made by tools/make_rail_hits.py. Wood keeps its live sound, and so does metal until they load */
+const PIPE=[null,null,null,null];let pipeN=0;
+function loadPipes(){[1,2,3,4].forEach((n,i)=>fetch(`sfx/rail-${n}.mp3`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(a=>AC.decodeAudioData(a)).then(b=>{let at=0;const c=b.getChannelData(0);while(at<c.length&&Math.abs(c[at])<.02)at++;PIPE[i]={b,at:Math.max(0,at/b.sampleRate-.0008)}}).catch(()=>{}))}
+function pipeHit(k,v){const q=PIPE[pipeN%4];if(!q)return 0;if(v>=.3)pipeN++;const t=AC.currentTime,s=AC.createBufferSource(),l=AC.createBiquadFilter(),g=AC.createGain(),w=AC.createGain(),box=k=='box',soft=v<.3;s.buffer=q.b;s.playbackRate.value=(box?.86:1)*(1+(Math.random()-.5)*.05);
  /* a harder landing is louder and brighter, a box is duller and shorter, and stepping off only grazes it */
  l.type='lowpass';l.frequency.value=box?3800:soft?5200:lerp(9000,19000,clamp((v-.42)/.5,0,1));g.gain.value=v*(box?.75:1);if(box)g.gain.setTargetAtTime(.0001,t+.05,.11);w.gain.value=box?.12:.34;s.connect(l).connect(g).connect(snd.m);g.connect(w).connect(snd.echo);s.start(t,q.at);return 1}
 function strike(q,v,light=0){if(!snd||muted)return;const{k,o,f}=railSnd(q);if(light&&k!='rail')return;const rec=!light&&k!='log'&&pipeHit(k,v);if(rec&&v<.3)return;const t=AC.currentTime+.002,out=AC.createGain(),pan=AC.createStereoPanner?AC.createStereoPanner():AC.createGain();if(pan.pan)pan.pan.value=light?Math.random()*.5-.25:0;out.gain.value=v;out.connect(pan);pan.connect(snd.m);const w=AC.createGain();w.gain.value=o.wet;pan.connect(w).connect(snd.echo);

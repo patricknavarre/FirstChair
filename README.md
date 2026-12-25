@@ -17,7 +17,7 @@ Flat Tire, Leave the Lights On and Last Echo, by backroomsociety, made with Suno
 
 Browsers block audio files on a page opened straight from disk, so to hear the music, run `python3 -m http.server` in this folder and open `http://localhost:8000`.
 
-The recorded rail hits are not in this repository, so rails use a built-in sound. To add your own, save them as `sfx/rail-1.mp3` and `sfx/rail-2.mp3`.
+The rail hits are synthesized from scratch by `tools/make_rail_hits.py`, which models a struck steel tube. Change its numbers and run it again for a different pipe.
 
 ## Modes
 
