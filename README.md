@@ -6,11 +6,23 @@ A realistic 3D snowboarding game that runs in the browser. It is one HTML file w
 
 Open `index.html` in a browser. You need to be online, because Three.js and the fonts load from the web.
 
+## Worlds
+
+- **Mountain**: 2.5 km of snow with a bowl, forest, gully and slopestyle park. Conditions are bluebird, last light, storm and night, when floodlights line the run and your board glows
+- **Neon City**: a rainy night run on a hoverboard over rooftops, streets, a storm drain and an elevated line, with gaps to clear and taxis to dodge
+
+## Audio files
+
+The music and the recorded rail hits are not in this repository. Without them the game still runs: there is no music, and rails use a built-in sound. To add your own, serve the folder from a web server and put these files next to `index.html`:
+
+- `music/flat-tire.mp3`, `music/leave-the-lights-on.mp3`, `music/last-echo.mp3`. For other tracks, change the tempo and mix-out bar in `TRACKS`
+- `sfx/rail-1.mp3`, `sfx/rail-2.mp3`
+
 ## Modes
 
 - **Drop in**: a timed 2.5 km run with gates, racing the ghost of your best run
 - **Free ride**: the whole mountain, no clock
-- **Slopestyle**: three big kickers into six rows of rails and boxes, scored on tricks
+- **Slopestyle** (mountain only): three big kickers into six rows of rails and boxes, scored on tricks
 
 ## Controls
 
@@ -26,6 +38,7 @@ Open `index.html` in a browser. You need to be online, because Three.js and the 
 | Q, E, F | ○, □, △ in the air | Melon, indy and method grabs |
 | C | □ | Punch the nearest rider |
 | L, 1 to 7 | Lift button | Take the lift to a new spot in free ride |
+| N | Next track | Mix into the next track |
 | R / M / Esc | Buttons at the top | Reset, mute, menu |
 
 On Windows, use Space to jump.
@@ -37,16 +50,22 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 | Control | On snow | In the air | On rails |
 |---|---|---|---|
 | Left stick | Carve, forward to tuck, back to brake | Tweak the board | Rotate |
-| Right stick | Twist and wind up; back or forward for a tail or nose manual | Spin and flip | Lean |
+| Right stick | Wind up for a spin; back or forward for a tail or nose manual | Back or forward to flip | Lean |
 | R2 | Hold to load, let go to jump | | Hold, let go to jump off |
 | L2 + right stick left or right | Slash: kick the tail out and spray snow | | |
 | L2 + half circle on the right stick | Turn to switch and back | | |
 | L2 + left stick forward or back | Nose or tail butter | | |
-| L1 / R1 | | Left hand / right hand grab, varied with the left stick | |
+| L1 / R1 | | Grab, picked with the right stick | |
+
+**Spins** are set before takeoff. Wind the right stick one way, then flick it the other way at the lip: wind right, spin left. The longer you wind up, the more you spin.
+
+**Grabs**, by right stick direction while holding L1 or R1: forward nose, forward right japan, right method, back right stalefish, back tail, back left truck driver, left mute, forward left crail. Centred, L1 is a melon and R1 an indy.
+
+**Manuals** use a balance meter. Start one with the right stick, let it centre, then balance with small pushes. The orange end is a fall.
 
 Pull the right stick back on the way up a jump and push it forward at the lip to throw the rider over it for a bigger launch.
 
-□ punches, △ resets, ○ joins a friend's race, Create takes the lift in free ride and Options opens the menu.
+□ punches, △ resets, ○ joins a friend's race, Create takes the lift in free ride, R3 mixes into the next track and Options opens the menu. In the menu, L1 or R1 changes world and left or right on the D-pad changes conditions.
 
 ## Riding with friends
 
