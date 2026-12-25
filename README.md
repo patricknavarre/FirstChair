@@ -9,7 +9,7 @@ Open `index.html` in a browser. You need to be online, because Three.js and the 
 ## Worlds
 
 - **Mountain**: 2.5 km of snow with a bowl, forest, gully and slopestyle park. Conditions are bluebird, last light, storm and night, when floodlights line the run and your board glows
-- **Neon City**: a rainy night run on a hoverboard over rooftops, streets, a storm drain and an elevated line, with gaps to clear and taxis to dodge
+- **Neon City**: a rainy night run on a hoverboard over rooftops, streets, a storm drain and an elevated line, with big gaps, boost pads, taxis and two giant rails that launch you over breaks in the street. Blue arrows lead to optional magnetic side trips: loops, a corkscrew and a pipe you can ride upside down
 
 ## Music and sound
 
