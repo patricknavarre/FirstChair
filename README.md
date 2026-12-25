@@ -57,7 +57,7 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 | Control | On snow | In the air | On rails |
 |---|---|---|---|
 | Left stick | Carve, forward to tuck, back to brake | Back or forward to flip | Rotate |
-| Right stick | Wind up for a spin; back or forward for a tail or nose manual | Picks the grab | Lean |
+| Right stick | Wind up for a spin; back or forward for a tail or nose manual | Points the board left or right, tweaks the nose up or down; with L1 or R1, picks the grab | Lean |
 | R2 | Hold to load, let go to jump | | Hold, let go to jump off |
 | L2 + right stick left or right | Slash: kick the tail out and spray snow | | |
 | L2 + half circle on the right stick | Turn to switch and back | | |
