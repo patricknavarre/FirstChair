@@ -625,13 +625,31 @@ const KINDS={rail:{m:[[1,.8,2],[2.756,1.5,1.5],[5.404,1.15,.95],[8.933,.65,.5],[
  box:{m:[[1,.8,.16],[1.83,.5,.12],[3.1,.28,.09],[6.2,.12,.05]],click:.3,body:.9,wet:.16},
  log:{m:[[1,1,.12],[2.35,.55,.08],[4.1,.22,.05]],click:.14,body:1,wet:.14}};
 const railSnd=q=>{const k=KINDS[q[4]]?q[4]:'rail';return{k,o:KINDS[k],f:k=='log'?165:k=='box'?215:clamp(5200/q[2],290,440)}};
+/* What answers a sharp sound outdoors. Each place is a list of returns [seconds, level, spread in seconds, lowpass Hz, side], with quiet between
+   them, and a faint tail. Distance arrives later, softer and duller. Every response is scaled to the same energy, so send is in plain dB */
+const SPACES={
+ open:{send:-14,t:[[.009,.5,.002,5200,0],[.21,.34,.05,2300,-.7],[.37,.3,.08,1700,.8],[.68,.22,.14,1100,-.4],[1.12,.13,.22,800,.5]],tail:[.012,.9,900]},
+ trees:{send:-12,t:[[.007,.4,.002,4800,0],[.045,.3,.04,3600,-.8],[.075,.32,.05,3200,.8],[.14,.24,.08,2400,-.3],[.52,.12,.16,1100,.4]],tail:[.02,.55,1600]},
+ roof:{send:-13,t:[[.008,.55,.0015,7000,0],[.12,.36,.012,3400,-.9],[.19,.32,.016,2900,.9],[.44,.24,.05,1900,-.5],[.83,.16,.1,1300,.6]],tail:[.025,1.3,1300]},
+ street:{send:-10,t:[[.008,.5,.0015,8000,0],[.058,.5,.006,5200,-.95],[.071,.47,.007,4900,.95],[.127,.36,.012,3900,.8],[.149,.33,.014,3600,-.8],[.24,.25,.03,2700,-.4],[.41,.17,.06,1900,.5]],tail:[.05,1.25,1900]},
+ drain:{send:-8,t:[[.006,.6,.001,7000,0],[.031,.5,.003,4600,-.9],[.039,.48,.003,4400,.9],[.066,.42,.005,3900,.8],[.081,.38,.006,3500,-.8],[.115,.31,.01,3000,.4],[.16,.25,.016,2500,-.4]],tail:[.09,1.1,1700]}};
+function spaceIR(ctx,S){const sr=ctx.sampleRate,n=sr*2.4|0,ir=ctx.createBuffer(2,n,sr);let e=0;for(let c=0;c<2;c++){const d=ir.getChannelData(c),q=c?1:-1;
+  for(const[at,lv,sp,fc,sd]of S.t){const g=lv*(1+q*sd*.62)/Math.sqrt(sp*sr),i0=at*(1+q*.004)*sr|0,m=Math.min(n-i0,sp*5*sr|0),k=1-Math.exp(-6.283*fc/sr);let a=0,b=0;for(let i=0;i<m;i++){const x=i/sr/sp;a+=k*((Math.random()*2-1)*Math.min(1,x*4+.15)*Math.exp(-x)-a);b+=k*(a-b);d[i0+i]+=b*g*Math.sqrt(9000/fc)}}
+  const[tl,rt,tf]=S.tail,k=1-Math.exp(-6.283*tf/sr);let a=0,b=0;for(let i=0;i<n;i++){const t=i/sr;a+=k*(Math.random()*2-1-a);b+=k*(a-b);d[i]+=b*tl*.06*Math.min(1,t/.16)*Math.exp(-6.9*t/rt/2)*Math.min(1,(n-i)/(sr*.2))}
+  for(let i=0;i<n;i++)e+=d[i]*d[i]}
+ const g=1/Math.sqrt(e/2);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]*=g}return ir}
+const spaceAt=(x,s)=>{const a=areaOf(x,s);return CITY?a=='Storm drain'?'drain':s<437||a=='Harbour plaza'?'roof':'street':a=='Forest'||a=='Trees'||a=='Gully'?'trees':'open'};
+/* a place is only built the first time it is heard */
+function space(ctx,name,to,bank){if(!bank[name]){const c=ctx.createConvolver(),g=ctx.createGain();c.normalize=false;c.buffer=spaceIR(ctx,SPACES[name]);g.gain.value=10**(SPACES[name].send/20);c.connect(g).connect(to);bank[name]=c}return bank[name]}
+const spaceNow=()=>space(AC,spaceAt(P.p.x,-P.p.z),snd.m,snd.sp||(snd.sp={}));
+/* you hear it from a few metres away in open air: a touch less top, and slightly to the side the board is on */
 /* four pipe hits, taken in turn, made by tools/make_rail_hits.py. Wood keeps its live sound, and so does metal until they load */
 const PIPE=[null,null,null,null];let pipeN=0;
 function loadPipes(){[1,2,3,4].forEach((n,i)=>fetch(`sfx/rail-${n}.mp3`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(a=>AC.decodeAudioData(a)).then(b=>{let at=0;const c=b.getChannelData(0);while(at<c.length&&Math.abs(c[at])<.02)at++;PIPE[i]={b,at:Math.max(0,at/b.sampleRate-.0008)}}).catch(()=>{}))}
 function pipeHit(k,v){const q=PIPE[pipeN%4];if(!q)return 0;if(v>=.3)pipeN++;const t=AC.currentTime,s=AC.createBufferSource(),l=AC.createBiquadFilter(),g=AC.createGain(),w=AC.createGain(),box=k=='box',soft=v<.3;s.buffer=q.b;s.playbackRate.value=(box?.86:1)*(1+(Math.random()-.5)*.05);
  /* a harder landing is louder and brighter, a box is duller and shorter, and stepping off only grazes it */
- l.type='lowpass';l.frequency.value=box?3800:soft?5200:lerp(9000,19000,clamp((v-.42)/.5,0,1));g.gain.value=v*(box?.75:1);if(box)g.gain.setTargetAtTime(.0001,t+.05,.11);w.gain.value=box?.12:.34;s.connect(l).connect(g).connect(snd.m);g.connect(w).connect(snd.echo);s.start(t,q.at);return 1}
-function strike(q,v,light=0){if(!snd||muted)return;const{k,o,f}=railSnd(q);if(light&&k!='rail')return;const rec=!light&&k!='log'&&pipeHit(k,v);if(rec&&v<.3)return;const t=AC.currentTime+.002,out=AC.createGain(),pan=AC.createStereoPanner?AC.createStereoPanner():AC.createGain();if(pan.pan)pan.pan.value=light?Math.random()*.5-.25:0;out.gain.value=v;out.connect(pan);pan.connect(snd.m);const w=AC.createGain();w.gain.value=o.wet;pan.connect(w).connect(snd.echo);
+ l.type='lowpass';l.frequency.value=box?3800:soft?5200:lerp(7500,16000,clamp((v-.42)/.5,0,1));g.gain.value=v*(box?.75:1)*.9;if(box)g.gain.setTargetAtTime(.0001,t+.05,.11);w.gain.value=box?.7:1;{const a=AC.createBiquadFilter();a.type='highshelf';a.frequency.value=5000;a.gain.value=-3.5;s.connect(l).connect(g).connect(a).connect(snd.m);a.connect(w).connect(spaceNow())}s.start(t,q.at);return 1}
+function strike(q,v,light=0){if(!snd||muted)return;const{k,o,f}=railSnd(q);if(light&&k!='rail')return;const rec=!light&&k!='log'&&pipeHit(k,v);if(rec&&v<.3)return;const t=AC.currentTime+.002,out=AC.createGain(),pan=AC.createStereoPanner?AC.createStereoPanner():AC.createGain();if(pan.pan)pan.pan.value=light?Math.random()*.5-.25:0;out.gain.value=v;out.connect(pan);pan.connect(snd.m);const w=AC.createGain();w.gain.value=light?.6:o.wet/.42;pan.connect(w).connect(spaceNow());
  const hard=light?.5:clamp(.45+v*.5,.4,1),bend=1+(Math.random()-.5)*.012;
  if(!rec)for(const[i,[mul,a,d]]of o.m.entries()){if(light&&i<1)continue;for(const det of k=='rail'&&!light?[-1.1,1.3]:[0]){const c=AC.createOscillator(),g=AC.createGain(),len=d*(light?.3:.75+Math.random()*.4),amp=a*.2*(i>2?hard:1)*(.8+Math.random()*.4)/(k=='rail'&&!light?1.5:1);c.frequency.setValueAtTime(f*mul*bend*1.008+det,t);c.frequency.exponentialRampToValueAtTime(f*mul*bend+det,t+.05);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.0012+i*.0002);g.gain.exponentialRampToValueAtTime(.0004,t+len);c.connect(g).connect(out);c.start(t);c.stop(t+len+.02)}}
  const n=(vol,ty,fr,Q,len)=>{const c=AC.createBufferSource(),l=AC.createBiquadFilter(),g=AC.createGain();c.buffer=snd.b;l.type=ty;l.frequency.value=fr;l.Q.value=Q;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0005,t+len);c.connect(l).connect(g).connect(out);c.start(t,Math.random()*3);c.stop(t+len+.02)};
@@ -1352,7 +1370,7 @@ const MT={K:KICK,R:RAIL,gates,grid};
  size();for(let s=S0,i=0;s<S1;s+=CH,i++){const c={s,park:s+CH>PK.s0&&s<PK.s1};c.hi=new T.Mesh(strip(s,40),snowM);c.lo=new T.Mesh(strip(s,8),snowM);c.hi.receiveShadow=true;mtn.add(c.hi,c.lo);chunks.push(c);if(i%8==0){msg('Grooming the run',i/64*50|0);await nap()}}
  msg('Raising the peaks',52);await nap();buildRange();msg('Building the park',62);await nap();buildKickers();buildRails();for(const c of chunks)if(c.park)openChunk(c);buildPark();msg('Planting trees',70);await nap();plant();buildTrees();msg('Starting the lift',88);await nap();buildProps();buildLights();
  me=new Rider(jacket);ghostR=new Rider(7,true);track=new Track(1200);weather(wx);spawn(0,95);liftMenu();if(!spkOn)setSpk(0);const wantCity=store.get('world',0);
- $('load').hidden=true;$('setup').hidden=false;if(wantCity&&!location.hash.includes('test'))setWorld(1);window.__fc={C,CU,setWorld,mixTo,MU:()=>MU,CARS,cityG,mtn,lamps,city:()=>CITY,weather,HL,SPK,UF,setSpk,PIPE,pipeN:()=>pipeN,audio,strike,sing,CALLS,mix,snd:()=>snd,J,P,G,K,tick,draw,cam,startRun,other,onPeers,H,cx,wid,HITS,PK,JUMPS,PRAIL,pkY,railP,ground,startSlope,chunks,scene,startFree,dropAt,rescue,gates,grid,weather,press};
+ $('load').hidden=true;$('setup').hidden=false;if(wantCity&&!location.hash.includes('test'))setWorld(1);window.__fc={C,CU,setWorld,mixTo,MU:()=>MU,CARS,cityG,mtn,lamps,city:()=>CITY,weather,HL,SPK,UF,setSpk,PIPE,SPACES,space,spaceAt,snd_:()=>snd,pipeN:()=>pipeN,audio,strike,sing,CALLS,mix,snd:()=>snd,J,P,G,K,tick,draw,cam,startRun,other,onPeers,H,cx,wid,HITS,PK,JUMPS,PRAIL,pkY,railP,ground,startSlope,chunks,scene,startFree,dropAt,rescue,gates,grid,weather,press};
  if(!location.hash.includes('test'))requestAnimationFrame(t=>{last=t;frame(t)});net()})().catch(e=>{console.error(e);$('load').hidden=false;$('load').textContent='Something went wrong building the mountain. Reload to try again.'});
 }
 </script>

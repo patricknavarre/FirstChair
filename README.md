@@ -17,7 +17,7 @@ Flat Tire, Leave the Lights On and Last Echo, by backroomsociety, made with Suno
 
 Browsers block audio files on a page opened straight from disk, so to hear the music, run `python3 -m http.server` in this folder and open `http://localhost:8000`.
 
-The rail hits are synthesized from scratch by `tools/make_rail_hits.py`, which models a struck steel tube. Change its numbers and run it again for a different pipe.
+The rail hits are synthesized from scratch by `tools/make_rail_hits.py`, which models a struck steel tube. Change its numbers and run it again for a different pipe. The files are dry: the game adds the outdoors live, with different echoes for open snow, trees, rooftops, streets and the storm drain (`SPACES` in `index.html`).
 
 ## Modes
 

@@ -39,7 +39,7 @@ def hit(seed, f0, where, ring, bounce):
                     ff = f * (1 + det * r.uniform(.0006, .0022))
                     bend = 1 + .006 * np.exp(-u / .02)
                     ph = 2 * np.pi * np.cumsum(ff * bend) / SR
-                    pan = r.uniform(-.3, .3)
+                    pan = r.uniform(-.09, .09)
                     w = np.sin(ph + r.uniform(0, 6.28)) * np.exp(-u / (decay * r.uniform(.85, 1.15))) * on * a * level * .5
                     dry[:, 0] += w * (1 - pan)
                     dry[:, 1] += w * (1 + pan)
@@ -51,13 +51,10 @@ def hit(seed, f0, where, ring, bounce):
     dry += thud[:, None]
     dry /= np.abs(dry).max()
     y = .6 * dry + .4 * np.tanh(dry * 3)
-    # a little open air around it
-    for d, g, side in ((.011, .14, 0), (.017, .12, 1), (.029, .07, 0), (.037, .06, 1)):
-        k = int(d * SR)
-        y[k:, side] += band(dry[:-k, 1 - side], 200, 4500) * g
+    # kept dry: the game adds the outdoors around it, depending on where you are
     y = np.stack([band(y[:, c], 60, 9500) for c in (0, 1)], 1)
     fade = int(.35 * SR)
-    y[-fade:] *= np.linspace(1, 0, fade)[:, None] ** .75
+    y[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 1.5
     return y
 
 
