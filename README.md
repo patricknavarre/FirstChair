@@ -62,7 +62,7 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 
 **Grabs**, by right stick direction while holding L1 or R1: forward nose, forward right japan, right method, back right stalefish, back tail, back left truck driver, left mute, forward left crail. Centred, L1 is a melon and R1 an indy.
 
-**Manuals** use a balance meter. Start one with the right stick, let it centre, then balance with small pushes. The orange end is a fall.
+**Manuals** use a balance meter. The board rises with the right stick, so ease it in and out to stay near the middle. The orange end is a fall, and letting go sets the board down.
 
 Pull the right stick back on the way up a jump and push it forward at the lip to throw the rider over it for a bigger launch.
 

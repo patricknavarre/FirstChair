@@ -73,7 +73,7 @@ dt{font-weight:600}dd{margin:0;color:var(--soft)}
   <p id="padS" role="status">Controller: press any button to connect</p>
   <details id="padD"><summary>PS5 controller</summary><dl>
    <dt>Left stick</dt><dd>The board. Carve left and right, push forward to tuck, pull back to brake. On a rail, rotate the rider: hold to keep spinning, let go to settle sideways or straight. In the air it tweaks the board under you</dd>
-   <dt>Right stick</dt><dd>Your upper body. On snow, hold it left or right to wind up, then flick it the other way at the lip to throw the spin: wind right, spin left. The further and longer you wind up, to about a second, the more you spin. Pull back for a tail manual or push forward for a nose manual, then let it centre and balance with small pushes: keep the marker away from the orange end or you fall. Tip it the other way to set the board down. In the air it no longer turns you: back is a backflip and forward a front flip. Let the stick centre after takeoff before you flip. On a rail, lean your body left or right, which also carries you off that side</dd>
+   <dt>Right stick</dt><dd>Your upper body. On snow, hold it left or right to wind up, then flick it the other way at the lip to throw the spin: wind right, spin left. The further and longer you wind up, to about a second, the more you spin. Pull back for a tail manual or push forward for a nose manual. The board rises with the stick, so ease it in and out to keep the marker near the middle. Too far, into the orange, and you fall. Let go and the board sets down. In the air it no longer turns you: back is a backflip and forward a front flip. Let the stick centre after takeoff before you flip. On a rail, lean your body left or right, which also carries you off that side</dd>
    <dt>Off a jump</dt><dd>Pull the right stick back on the way up, then push it forward as you reach the lip. Throwing your body over it launches you higher and further</dd>
    <dt>R2</dt><dd>Hold to load your legs, let go to jump</dd>
    <dt>L2</dt><dd>With the right stick left or right, slash: the tail kicks out and throws snow. With a half circle on the right stick, bottom to top or top to bottom, turn the board to switch and back. With the left stick forward or back, butter on the nose or tail, then either stick sideways swings it around. If you wobble, let go</dd>
@@ -92,7 +92,7 @@ dt{font-weight:600}dd{margin:0;color:var(--soft)}
    <dt>S or ↓</dt><dd>Brake, or backflip in the air</dd>
    <dt>C</dt><dd>Punch the nearest rider and knock them down</dd>
    <dt>⌘ or Space</dt><dd>Hold to load your legs, let go to jump. A fuller gauge jumps higher. On Windows, use Space. Never press Q or W while holding ⌘: that closes the browser</dd>
-   <dt>B + ↓ or ↑</dt><dd>Manual: ride on the tail or the nose. Keep B down and balance with ↓ and ↑. Press them in the air to land in one</dd>
+   <dt>B + ↓ or ↑</dt><dd>Manual: ride on the tail or the nose. Keep B down and tap the same arrow to balance. Let go of B to set the board down</dd>
    <dt>B + ↓ + ←</dt><dd>Butter: balance on the front of the board</dd>
    <dt>B + ↓ + →</dt><dd>Butter on the back. Add Z or X to swing the board around. If you start to wobble, let go or you will fall</dd>
    <dt>Q, E, F</dt><dd>Melon, indy and method grabs in the air</dd>
@@ -130,7 +130,7 @@ dt{font-weight:600}dd{margin:0;color:var(--soft)}
 #twist{left:50%;bottom:78px;width:230px;margin-left:-115px;text-align:center;font-size:18px;line-height:1.1}
 #twist b{display:block;position:relative;height:16px;margin-top:5px;border:2px solid #fff;border-radius:4px;background:linear-gradient(#fff,#fff) 25% 0/2px 100% no-repeat,linear-gradient(#fff,#fff) 50% 0/2px 100% no-repeat,linear-gradient(#fff,#fff) 75% 0/2px 100% no-repeat,#15181a80;box-shadow:0 1px 5px #0006}
 #twist i{position:absolute;left:50%;top:2px;bottom:2px;width:calc(50% - 2px);border-radius:1px;background:var(--hi);transform-origin:left;transform:scaleX(0)}
-#bal{left:0;top:0;width:18px;height:150px;border:2px solid #fff;border-radius:5px;background:#15181a80;box-shadow:0 1px 6px #0007}
+#bal{transition:opacity .1s;left:0;top:0;width:18px;height:150px;border:2px solid #fff;border-radius:5px;background:#15181a80;box-shadow:0 1px 6px #0007}
 #bal::before,#bal::after{content:"";position:absolute;left:2px;right:2px;height:22%;border-radius:2px}
 #bal::before{top:2px}#bal::after{bottom:2px}
 #bal.tail::after,#bal.nose::before{background:var(--hi)}#bal.tail::before,#bal.nose::after{background:#ffffff66}
@@ -199,7 +199,7 @@ body.pad #lift{top:58px;right:50%;transform:translateX(50%);grid-template-column
  <div id="spd"><span id="sv">0</span><small>mph</small></div>
  <div id="pts"><span id="pv">0</span><small>trick points</small></div>
  <div id="board"></div><div id="prog"></div>
- <div id="trick" role="status"></div><div id="cue"></div><div id="lift" hidden></div><div id="legs"><span>Leg pressure</span><b><i></i></b></div><div id="bal" hidden><b></b><i></i><span></span></div><div id="twist" hidden><span>Twist</span><b><i></i></b></div><div id="big"></div><div id="np"></div>
+ <div id="trick" role="status"></div><div id="cue"></div><div id="lift" hidden></div><div id="legs"><span>Leg pressure</span><b><i></i></b></div><div id="bal" style="opacity:0"><b></b><i></i><span></span></div><div id="twist" hidden><span>Twist</span><b><i></i></b></div><div id="big"></div><div id="np"></div>
  <div id="touch" hidden><div id="stick" aria-hidden="true"></div>
   <div id="ds"><div id="base" aria-hidden="true"><div id="knob"></div></div>
    <button class="sh" data-b="l1" aria-label="L1, turn upper body left">L1<span>Twist</span></button><button class="sh" data-b="r1" aria-label="R1, turn upper body right">R1<span>Twist</span></button>
@@ -693,20 +693,18 @@ function land(){const v=P.v,n=normalAt(P.p.x,-P.p.z),vn=v.dot(n),hd=Math.atan2(-
   if(pts){pts=Math.round(pts*(1+.4*(kinds.length-1))*(.7+P.airT*.25)/10)*10;G.score+=pts;const t=kinds.join(' ');say(t[0].toUpperCase()+t.slice(1),`+${pts}   ${P.airT.toFixed(1)} s air`);tone(660,.09,.25,990)}}
  if(half%2)P.sw=1-P.sw;P.yaw=v.x*v.x+v.z*v.z>1?hd:P.yaw;P.spin=0;P.sv=0;P.flip=0;P.fv=0;P.airT=0;P.grabT=0;P.gl={};P.plan=null;P.pop=0;P.ground=true;P.squash=Math.min(1,imp/9)}
 function bail(t){P.crash=1.9;P.plan=null;P.tw=0;P.mm=0;P.grind=null;P.ground=false;P.body=P.bt=P.btT=P.btA=P.btX=P.shf=P.pit=0;P.load=0;rumble(1,1,380);P.cs.set(3+Math.random()*4,Math.random()*5-2.5,Math.random()*4-2);P.v.multiplyScalar(.55);P.v.y=Math.max(P.v.y,2.2);say(t||'Wipeout');hit(1,120,.5);tone(110,.4,.25,35);shake=calm?0:1.2;for(let i=0;i<70;i++){const a=Math.random()*6.28,r=Math.random();puff(P.p.x,P.p.y+.3,P.p.z,P.v.x*.5+Math.cos(a)*r*4,r*4,P.v.z*.5+Math.sin(a)*r*4,1,.4+r*.5,.5)}}
-/* The manual meter. bal runs from -1 (tipped fully forward) to 1 (fully back). The rider tips by himself, faster the further he is
-   off centre and the longer the manual has lasted; carving and rough snow shake him. Tip past the raised end and he falls, tip the
-   other way and the board is set down, which ends the manual and keeps the points */
-const MAN={tip:1.5,tipMax:4,shake:.8,shakeMax:2.4,hard:14,push:4.8,damp:1.5,grace:.55,hop:.35};let manN=0;
-function manualOn(m,key){Object.assign(P,{mm:m,mk:key?1:0,mg:MAN.grace,mt:0,mh:0,bal:m*(.1+Math.random()*.12)*(Math.random()<.5?1:-1),bv:0,ms:Math.random()*99});manN++;hit(.14,420,.09)}
-function manualOff(){P.mm=0;P.btL=1;J.fl=1}
-function balance(dt){let y=clamp(J.uy+(P.mk?K.d-K.u:0),-1,1);
- /* the push that started it does not count until the stick has come back, or a moment has passed */
- if(P.mg>0){P.mg-=dt;if(Math.abs(y)<.3)P.mg=0;else y=0}
- P.mt+=dt;const h=Math.min(1,P.mt/MAN.hard),n=noise(P.mt*1.15+P.ms,3.7)+.5*noise(P.mt*2.9,P.ms);
- P.bv+=(lerp(MAN.tip,MAN.tipMax,h)*P.bal+n*lerp(MAN.shake,MAN.shakeMax,h)*(1+Math.abs(P.steer)*.7)+y*MAN.push)*dt;P.bv*=Math.exp(-MAN.damp*dt);P.bal+=P.bv*dt;
- const e=P.bal*P.mm;if(e>=1){bail(P.mm>0?'Fell off the back':'Over the nose');return 1}
- if(e<=-1){hit(.3,240,.14);rumble(.2,.3,80);manualOff();return 2}
- if(Math.abs(P.bal)>.7&&(P.mr=(P.mr||0)-dt)<0){P.mr=.14;rumble(.08,.28*Math.abs(P.bal),60)}return 0}
+/* Manuals. The stick sets how high the end of the board comes up, so it rises, holds and settles with your thumb, and letting go puts it
+   down. There is a sweet spot part of the way up. The longer you hold it the less the board wants to stay there: too high and you fall,
+   too low and it touches down. lift is the height, 0 on the snow, .6 balanced, 1.2 over the back */
+const MAN={mid:.6,fall:1.2,spring:26,damp:8.4,tip:12,tipMax:46,shake:8,shakeMax:24,hard:18,on:.35,off:.2,grace:.9,hop:.35};let manN=0;
+function manualOn(m,key){Object.assign(P,{mm:m,mk:key?1:0,mg:0,mt:0,mh:0,lift:Math.max(0,P.bt*m/1.1),lv:0,ky:.45,bal:-m,ms:Math.random()*99});manN++}
+function manualOff(){if(P.mm&&P.ground&&P.lift>.15){hit(.06+.16*Math.min(1,P.lift),300,.11);rumble(.1,.12+.2*P.lift,60)}P.mm=0;P.btL=1}
+function balance(dt){const m=P.mm;if(P.mk){const d=(K.d-K.u)*m;P.ky=damp(P.ky,d>0?1:d<0?0:.45,d?5:4,dt)}
+ const y=P.mk?P.ky:J.uy*m;P.mg+=dt;/* a hard pull at the start brings it up to balance, not straight over */let to=clamp((y-MAN.off)/(1-MAN.off),0,1)*1.02;to=Math.min(to,lerp(.68,1.02,ss(.45,MAN.grace,P.mg)));
+ const up=P.lift>.08;P.mt=up?P.mt+dt:0;const h=Math.min(1,P.mt/MAN.hard),n=noise(P.mt*1.1+P.ms,3.7)+.5*noise(P.mt*2.6,P.ms);
+ P.lv+=(MAN.spring*(to-P.lift)+lerp(P.lift<MAN.mid?MAN.tip*.45:MAN.tip,MAN.tipMax,h)*(P.lift-MAN.mid)+(up?n*Math.min(1,P.mt/1.2)*lerp(MAN.shake,MAN.shakeMax,h)*(1+Math.abs(P.steer)*.6):0)-MAN.damp*P.lv)*dt;P.lift+=P.lv*dt;if(P.lift<0){P.lift=0;P.lv=Math.max(0,P.lv)}
+ const e=(P.lift-MAN.mid)/MAN.mid;P.bal=clamp(e,-1,1)*m;if(P.lift>=MAN.fall){J.fl=1;bail(m>0?'Fell off the back':'Over the nose');return 1}
+ if(e>.5&&(P.mr=(P.mr||0)-dt)<0){P.mr=.12;rumble(.05,.3*e,60)}return 0}
 const BAL={hold:4.5,swing:14,warn:.65};
 const LOAD={rate:1,min:1.9,full:4.1},popOf=l=>LOAD.min+l*LOAD.full;
 const BODY={alone:.35,carve:.6,twist:.95};
@@ -760,13 +758,12 @@ function step(dt){const g=9.81,p=P.p,v=P.v;const kx=K.r-K.l+ax;let inp=clamp(kx+
  /* L2 with the board stick forward or back is a butter on that end; L2 with the body stick sideways is a slash (see kick below) */
  if(!J.b)P.jb=0;else if(P.ground&&!P.grind&&v.lengthSq()>4){J.m=0;const a=Math.abs(J.ly);if(a>(P.jb?.55:.35)&&a>Math.abs(J.lx)*.8)P.jb=Math.sign(J.ly);else if(P.jb&&Math.hypot(J.lx,J.ly)<.15)P.jb=0;if(P.jb){but=P.jb;man=0}}
  /* right stick back or forward is a manual on the tail or the nose; a flip still held at landing does not count */
- {const y=J.uy,a=Math.abs(y);if(a<.3)J.fl=0;J.m=!J.b&&!J.fl&&!(P.tt>0&&y<0)&&P.ground&&!P.grind&&v.lengthSq()>4&&a>(J.m?.35:.5)&&(J.m||a>Math.abs(J.ux)*.8)?Math.sign(y):0;if(J.m&&!but)man=J.m}
- /* once up, a manual stays up by itself: from here the same stick or keys balance it. It rides over small hops */
- if(man&&!P.mm&&P.ground)manualOn(man,!J.m);
- if(P.mm){P.mh=P.ground?0:P.mh+dt;if(but||P.grind||v.lengthSq()<=4||P.mh>MAN.hop||!P.ground&&(P.lip||P.pop)||P.mk&&!(K.b||pad.g==2||tb)){manualOff();man=0}else{man=P.mm;if(P.ground){const q=balance(dt);if(q==1)return;if(q)man=0}}}
+ {const y=J.uy,a=Math.abs(y);if(a<.3)J.fl=0;J.m=!J.b&&!J.fl&&!(P.tt>0&&y<0)&&P.ground&&!P.grind&&v.lengthSq()>4&&a>(J.m?MAN.off:MAN.on)&&(J.m||a>Math.abs(J.ux)*.9)?Math.sign(y):0;if(J.m&&!but)man=J.m}
+ if(man&&P.ground&&man!=P.mm&&(!P.mm||J.m)){if(P.mm)manualOff();manualOn(man,!J.m)}
+ if(P.mm){P.mh=P.ground?0:P.mh+dt;if(but||P.grind||v.lengthSq()<=4||P.mh>(P.lip?.32:.5)||!P.ground&&P.pop||(P.mk?!(K.b||pad.g==2||tb):J.uy*P.mm<MAN.off)){manualOff();man=0}else{if(P.ground&&balance(dt))return;man=P.lift>.08?P.mm:0}}else man=0;
  const end=but||man;
- P.brake=damp(P.brake,P.ground&&!end&&Math.abs(P.bt)<.15?brk:0,8,dt);const wob=but?ss(BAL.warn,1,P.btX)*Math.sin(U.uTime.value*15+s*.4):0;P.bt=damp(P.bt,end*(man?.8+.3*P.bal*man:1)*(1+wob*.45),end?8:9,dt);
- if(end){if(but){inp=J.b?J.lx*.9:0;P.btL=1}else inp*=.5;if(!P.btT)P.btR=0;P.btS=end;P.man=man?1:0;P.btT+=dt;if(!man)P.btX+=dt/BAL.hold;if(P.btX>=1){bail('Lost your balance');return}}else{P.btX=Math.max(0,P.btX-dt);if(P.btT)butterEnd()}
+ P.brake=damp(P.brake,P.ground&&!end&&Math.abs(P.bt)<.15?brk:0,8,dt);const wob=but?ss(BAL.warn,1,P.btX)*Math.sin(U.uTime.value*15+s*.4):0;P.bt=P.mm?P.mm*P.lift*1.1:damp(P.bt,end*(1+wob*.45),end?8:9,dt);
+ if(end){if(but){inp=J.b?J.lx*.9:0;P.btL=1}else inp*=1-.5*Math.min(1,P.lift*2);if(!P.btT)P.btR=0;P.btS=end;P.man=man?1:0;P.btT+=dt;if(!man)P.btX+=dt/BAL.hold;if(P.btX>=1){bail('Lost your balance');return}}else{P.btX=Math.max(0,P.btX-dt);if(P.btT)butterEnd()}
  {if(P.ground&&!P.grind)stance(dt,end);else if(P.grind)P.pvB=P.pvOn=0;const ub=P.ground&&J.md==2||J.gr&&!P.ground?0:J.ux,b=clamp(K.br-K.bl+(P.grind?0:ub),-1,1);P.lb=damp(P.lb,P.grind?J.ux:0,P.grind?8:5,dt);P.body=damp(P.body,b,b?7:4.5,dt);const kt=J.b&&P.ground&&!P.grind&&!end?ub*ss(1.5,6,v.length()):0,k0=P.kick;P.kick=damp(P.kick,kt,Math.abs(kt)>Math.abs(k0)?11:6,dt);if(Math.abs(P.kick)>.45&&Math.abs(k0)<=.45&&P.ground&&!P.grind)slash(1)}
  if(P.grind){const r=P.grind,sp=Math.hypot(v.x,v.z),ns=s+sp*dt;P.gT+=dt;const tan=V().subVectors(railP(r,Math.min(ns+.3,r[0]+r[2]+.3)),railP(r,ns)).normalize();const nv=Math.max(4,v.length()+(-tan.y*g-.6)*dt);v.copy(tan).multiplyScalar(nv);railP(r,ns,p);
   /* the left stick, or Z and X (L1 and R1 on a phone), spin the rider on the rail; let go and it settles sideways or straight, whichever is closer. Near the end it straightens for the landing. The arrows only tip it sideways while held */
@@ -803,7 +800,9 @@ function step(dt){const g=9.81,p=P.p,v=P.v;const kx=K.r-K.l+ax;let inp=clamp(kx+
   const gr=K.g&&P.airT>.12;P.grab=damp(P.grab,gr?1:0,10,dt);if(gr){if(P.gk!=K.g&&P.grab>.5)P.grab=.35;P.gk=K.g;P.grabT+=dt;P.gl[K.g]=(P.gl[K.g]||0)+dt}P.lean=damp(P.lean,kw[2]*tw*Math.cos(P.spin+(P.sw?Math.PI:0)),5,dt);P.steer=damp(P.steer,0,4,dt);P.edge=0;P.n.lerp(V(0,1,0).lerp(n,.75).normalize(),1-Math.exp(-3*dt));
   /* letting go a moment after leaving a lip still counts */
   if(K.j)P.load=Math.min(1,P.load+dt*LOAD.rate);else{if(P.load>.05&&P.airT<.14&&!P.pop){v.y+=popOf(P.load)*.8;P.pop=1}P.load=0}
+  for(const r of !CITY&&p.x<-90?PRAIL:RAIL){const a=-p.z-r[0];if(a<-16||a>1.5||P.crash)continue;const d=railP(r,Math.max(-p.z,r[0])).x-p.x,q=Math.abs(d);if(q>2||q<.02||inp*d<-.35)continue;const k=ss(2,1.2,q)*ss(-16,-9,a);p.x+=d*(1-Math.exp(-6*k*dt));v.x*=Math.exp(-2.5*k*dt)}
   for(const r of !CITY&&p.x<-90?PRAIL:RAIL)if(-p.z>r[0]-.3&&-p.z<r[0]+r[2]-1){const rp=railP(r,-p.z),y=rp.y;if(Math.abs(p.x-rp.x)>(r.path?Math.max(1.1,r.w+.6):.75))continue;const e=-p.z<r[0]+2.5&&!P.pop;if(p.y<y+(e?.9:.12)&&p.y>y-.75&&(e||v.y<3.5)){const vy=Math.min(0,v.y-(H(p.x,-p.z)-H(p.x,-p.z-1))*-v.z);P.grind=r;P.plan=null;P.tw=0;P.gT=0;P.gB=0;P.gQ=0;P.gS=Math.round(P.spin/Math.PI)*Math.PI;P.flip=P.fv=0;P.load=0;rumble(.25,.7,130);strike(r,clamp(.42-vy*.055,.42,.95));J.rf=Math.abs(J.lx)<.3?1:0;break}}
+  if(P.mm)J.uf=0;/* only a real flip makes you recentre the stick */if(gap<=0&&Math.abs(P.flip)<.6&&J.md!=2)J.fl=0;
   if(!P.grind&&gap<=0){p.y=h;const b=P.pvB,q=P.spin;if(P.airT<.35&&(b||J.md==2)){P.spin=0;land();P.spin=q}else{if(b){P.spin=b;P.pvB=0}land()}}else if(gap<.6)P.grab=damp(P.grab,0,12,dt)}
  if(!P.crash){const X=Math.floor(p.x/8),Z=Math.floor((-p.z+200)/8);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const o of grid.get((X+i+500)*10000+Z+j)||[]){const d=Math.hypot(o[0]-p.x,o[1]+p.z);if(d<o[2]+.28&&p.y<ground(o[0],o[1])+o[3]*.9){const nx=(p.x-o[0])/d||1,nz=(p.z+o[1])/d,q=v.x*nx+v.z*nz,sp=v.length();p.x=o[0]+nx*(o[2]+.32);p.z=-o[1]+nz*(o[2]+.32);if(q<0){v.x-=nx*q*1.5;v.z-=nz*q*1.5}if(sp>5){bail(CITY?o[3]<1.5?'Parked car':o[3]<2?'Rooftop unit':'Post':o[3]>4?'Tree':'Rock');return}}else if(d<2.6&&o[3]>4&&P.v.length()>12&&!o.w){o.w=1;setTimeout(()=>o.w=0,900);hit(.28,500,.3,'bandpass',.8)}}}
  if(CITY&&!P.crash)cityStep(dt);if(-p.z>S1-90||-p.z<-40)rescue()}
@@ -843,7 +842,7 @@ function fight(dt){pu.t+=dt;if(P.crash)pu.live=false;
  if(pu.live&&pu.t>.08){const n=nearest(PUNCH.reach);if(n){pu.live=false;pu.hits++;pu.to=n.k;pu.wait={k:n.k,t:0};hit(.8,160,.18);shake=calm?0:Math.max(shake,.35)}else if(pu.t>.35)pu.live=false}
  if(pu.wait){pu.wait.t+=dt;const o=other.get(pu.wait.k);if(o&&o.d.f&2){say('Knocked down '+o.d.n);pu.wait=null}else if(!o||pu.wait.t>1.5)pu.wait=null}
  const pd=document.body.classList.contains('pad');if(pd&&P.ground!==hud.g){hud.g=P.ground;for(const[b,g,a]of[['tri','Tuck','Method'],['sq','Punch','Indy'],['o','Butter','Melon']])document.querySelector(`#ds [data-b=${b}] span`).textContent=P.ground?g:a}
- const c=G.run&&!P.crash&&pu.t>PUNCH.cool?nearest(PUNCH.lunge):null,tx=invite?(J.on?'○':document.body.classList.contains('touch')?'Tap':'J')+` to join ${invite.n}'s race`:G.free&&still>4?J.on?'△ for the run, Create for the lift':(document.body.classList.contains('touch')?'Reset for the run, Lift for a new spot':'R for the run, L for the lift'):P.mm&&manN<4?(J.on&&!P.mk?'Balance with the right stick':document.body.classList.contains('touch')?'Balance with the stick up and down':'Balance with ↑ and ↓'):P.btT&&P.btX>BAL.warn?'Losing balance, let go!':c?(J.on?'□ to punch ':document.body.classList.contains('touch')?(pd?'□ to punch ':'Punch '):'C to punch ')+c.o.d.n:'';if($('cue').textContent!=tx){$('cue').textContent=tx;$('cue').className=invite?'tap':''}}
+ const c=G.run&&!P.crash&&pu.t>PUNCH.cool?nearest(PUNCH.lunge):null,tx=invite?(J.on?'○':document.body.classList.contains('touch')?'Tap':'J')+` to join ${invite.n}'s race`:G.free&&still>4?J.on?'△ for the run, Create for the lift':(document.body.classList.contains('touch')?'Reset for the run, Lift for a new spot':'R for the run, L for the lift'):P.mm&&manN<4?(J.on&&!P.mk?'Ease the right stick to balance':document.body.classList.contains('touch')?'Ease the stick to balance':`Tap ${P.mm>0?'↓':'↑'} to balance`):P.btT&&P.btX>BAL.warn?'Losing balance, let go!':c?(J.on?'□ to punch ':document.body.classList.contains('touch')?(pd?'□ to punch ':'Punch '):'C to punch ')+c.o.d.n:'';if($('cue').textContent!=tx){$('cue').textContent=tx;$('cue').className=invite?'tap':''}}
 /* each player decides on their own screen whether a hit on them counts */
 function takeHit(d){if(!G.run||P.crash||U.uTime.value<pu.safe)return;const x=P.p.x-d.p[0],z=P.p.z-d.p[2];if(Math.hypot(x,z)>16)return;bail('Knocked down by '+d.n);const away=V(x,0,z);if(away.lengthSq()<.01)away.set(1,0,0);P.v.addScaledVector(away.normalize(),2.5);pu.safe=U.uTime.value+P.crash+PUNCH.safe}
 async function net(){if(!window.claude?.use){crew();return}try{const r=await window.claude.use('room');if(!r){crew();return}room=r;const gone=()=>{room=null;for(const[,o]of other)scene.remove(o.rider.root,o.tr.m);other.clear();crewKey='';crew()};r.onPeers(onPeers,gone);crewKey='';crew()}catch{crew()}}
@@ -892,9 +891,9 @@ function menu(){padOff();setFree(false);G.on=false;G.run=false;G.done=null;G.cou
 function finish(){const t=G.t+G.miss*2;G.done={t};G.run=false;const pb=!G.best||t<G.best.t;if(pb){G.best={t,sc:G.score,rec:G.rec};store.set(CITY?'bestCity':'best',G.best)}G.fin=1.8;G.pb=pb;tone(523,.16,.5);setTimeout(()=>tone(784,.16,.7),140);say(fmt(t),pb?'Your best run':'');}
 function results(){$('hud').hidden=true;$('done').hidden=false;$('again2').style.display=G.slope?'none':'';if(G.slope){$('dh').textContent=G.pb?'New best score':'Slopestyle run';$('dp').textContent=`${G.score.toLocaleString()} points. Best: ${store.get('slope',0).toLocaleString()}.`;rows();return}$('dh').textContent=G.race&&other.size?'Race results':'Run complete';$('dp').textContent=`${gates.length-G.miss} of ${gates.length} gates${G.miss?`, ${G.miss*2} s added for misses`:', clean run'}. Best: ${fmt(G.best.t)}.`;rows()}
 function rows(){const L=[{n:nameOf(),t:G.done.t,sc:G.score,me:1,d:1}];if(G.race)for(const o of other.values())if(o.d.rid==G.race)L.push({n:o.d.n,t:o.d.t,sc:o.d.sc,d:o.d.st==2});if(G.slope)for(const o of other.values())if(o.d.m==2&&o.d.st)L.push({n:o.d.n,t:o.d.t,sc:o.d.sc,d:o.d.st==2});L.sort(G.slope?(a,b)=>b.sc-a.sc:(a,b)=>b.d-a.d||a.t-b.t);$('dt').replaceChildren(...L.map(r=>{const e=document.createElement('tr');if(r.me)e.className='me';for(const x of[r.n,r.d?fmt(r.t):'Still riding',r.sc.toLocaleString()]){const c=document.createElement('td');c.textContent=x;e.append(c)}return e}))}
-const balV=V();function balG(){const e=$('bal'),on=P.mm&&G.on&&!P.crash;if(e.hidden==!!on)e.hidden=!on;if(!on)return;
+const balV=V();function balG(){const e=$('bal'),on=P.mm&&G.on&&!P.crash;if(on!=balG.on){balG.on=on;e.style.opacity=on?1:0}if(!on)return;
  balV.set(P.p.x,P.p.y+1,P.p.z).project(cam);const px=Math.min(150,Math.max(70,Hh*.13));const x=clamp((balV.x*.5+.5)*W+px,20,W-60),y=clamp((.5-balV.y*.5)*Hh-85,70,Hh-230);
- e.style.transform=`translate(${x|0}px,${y|0}px)`;e.className=(P.mm>0?'tail':'nose')+(Math.abs(P.bal)>.6?' risk':'');e.querySelector('i').style.transform=`translateY(${(P.bal*68).toFixed(1)}px)`;const t=P.mt.toFixed(1);if(e.lastChild.textContent!=t)e.lastChild.textContent=t}
+ e.style.transform=`translate(${x|0}px,${y|0}px)`;e.className=(P.mm>0?'tail':'nose')+(P.bal*P.mm>.55?' risk':'');e.querySelector('i').style.transform=`translateY(${(P.bal*68).toFixed(1)}px)`;const t=P.mt.toFixed(1);if(e.lastChild.textContent!=t)e.lastChild.textContent=t}
 let twN=0;function twistG(){balG();const t=J.on&&P.ground&&Math.abs(P.tw)>.03?Math.round(P.tw*100):0;if(t==twN)return;twN=t;$('twist').hidden=!t;$('twist').querySelector('i').style.transform=`scaleX(${t/100})`}
 let legN=-1;function legs(){twistG();const l=Math.round(P.load*100);if(l==legN)return;legN=l;const e=$('legs');e.className=l>=100?'on full':l?'on':'';e.querySelector('i').style.transform=`scaleX(${l/100})`}
 let hudT=0;function hud(now){if(now-hudT<80)return;hudT=now;if(G.free){$('tm').textContent=areaOf(P.p.x,-P.p.z);$('gt').textContent=`${Math.max(0,Math.round(P.p.y-Yb(S1-130)))} m above the ${CITY?'harbour':'valley'}`}else if(G.slope){$('tm').textContent=slopeSpot(-P.p.z);$('gt').textContent=`Best ${store.get('slope',0).toLocaleString()}`}else{$('tm').textContent=fmt(G.t);$('gt').textContent=`Gate ${Math.min(G.gate,gates.length)} of ${gates.length}${G.miss?`, ${G.miss} missed`:''}`}$('sv').textContent=Math.round(P.v.length()*2.237);$('pv').textContent=G.score.toLocaleString();
