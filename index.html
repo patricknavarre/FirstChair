@@ -1203,7 +1203,7 @@ function buildBase(){const g=new T.Group(),y=ground(LB.x,LB.s),top=chairs.ly(LB.
 let RL=null;const HI={l:0,t:0},hiL=()=>HI.l*clamp(HI.t/14,0,1),hiK=()=>1-.085*hiL(),SHOT=[[LB.s-7,.62,.3,8.5],[1395,-.55,.35,9],[150,2.1,.9,7.5]];/* where each stretch starts, the angle and height it is seen from, seconds */
 const liftUI=()=>{const on=RL&&RL.i>=0,b=document.body.classList;b.toggle('riding',!!on);if(!on)return;const t=b.contains('touch');$('tokeB').textContent=(J.on?'□  ':t?'':'C  ')+(RL.n>2?'You are good':RL.n?'Get more lifted':'Get lifted');$('tokeB').disabled=RL.n>2||RL.sm>0;$('skipB').textContent=(J.on?'✕  ':t?'':'Space  ')+'Skip to the top'};
 function cut(fn){if(RL.cut)return;RL.cut={t:.38,fn};$('fade').style.opacity=1}
-function rideLift(next){if(RL||CITY)return;audio();RL={i:-1,t:0,v:5,n:0,sm:0,a:0,p:0,next,tw:0,cut:null};cut(()=>{setRace(false);setTop(false);setFree(false);Object.assign(G,{on:true,run:false,count:0,done:null,race:null,fin:0,t:0});K.d=0;$('done').hidden=true;$('hud').hidden=false;$('big').textContent='';spawn(0,14);shotOf(0)})}
+function rideLift(next){if(RL||CITY)return;audio();if(MU?.on)regs()[regN%2].load().catch(()=>{});RL={i:-1,t:0,v:5,n:0,sm:0,a:0,p:0,next,tw:0,cut:null};cut(()=>{setRace(false);setTop(false);setFree(false);Object.assign(G,{on:true,run:false,count:0,done:null,race:null,fin:0,t:0});K.d=0;$('done').hidden=true;$('hud').hidden=false;$('big').textContent='';spawn(0,14);shotOf(0)})}
 function shotOf(i){RL.i=i;RL.t=0;chP=((upD(SHOT[i][0]))%LOOP+LOOP)%LOOP;RL.snap=1;liftUI();seat(0)}
 function endLift(){if(!RL)return;RL=null;me.s.sit=me.s.smk=0;me.lk=0;$('fade').style.opacity=0;liftUI();P.ground=true;camSnap=true;document.body.classList.remove('fp')}
 const skipLift=()=>{if(RL&&RL.i>=0)liftDone()},liftDone=()=>cut(()=>{const n=RL.next;endLift();G.on=false;n()});
@@ -1233,8 +1233,14 @@ function liftCam(dt){const [,a0,h0]=SHOT[RL.i],lx=clamp(J.ux+J.lx+K.r-K.l,-1,1),
  else{RL.a+=lx*1.9*dt;RL.p=clamp(RL.p-ly*1.6*dt,-1.2,2.6);const a=Math.atan2(_u.x,_u.z)+a0+RL.a+(calm?0:RL.t*.035),d=W<Hh?6:4.9;cam.position.set(P.p.x+Math.sin(a)*d,P.p.y+1.1+h0-RL.p*1.1,P.p.z+Math.cos(a)*d);const h=H(cam.position.x,-cam.position.z)+.8;if(cam.position.y<h)cam.position.y=h;cam.fov=W<Hh?70:56;cam.lookAt(P.p.x+_u.x*.2,P.p.y+1.15,P.p.z+_u.z*.2)}
  camP.copy(cam.position);camL.copy(P.p);RL.snap=0;me.lk=fp?-RL.a:0;cam.updateProjectionMatrix();cam.updateMatrixWorld()}
 /* how it feels: the world runs a bit slow, breathes, glows and loses its top end, and it all fades as it wears off */
-let hiWas=0;function hiTick(dt,t){if(G.run)HI.t=Math.max(0,HI.t-dt);if(!HI.t&&!RL&&HI.l){HI.l=0;say('Back to earth')}const ready=RL&&(RL.sm&&RL.sm<2.6||RL.i<0),h=ready?hiWas:damp(hiWas,CITY?0:hiL(),1.4,dt),q=h>.004;if(!q&&!hiWas)return;hiWas=q?h:0;const w=hiWas;
- coM.uniforms.bl.value=(CITY?.95:night?.8:.5)*(1+.42*w);const m=calm||!G.on?0:w;cam.zoom=1+.022*m*Math.sin(t*.8);if(m)cam.rotateZ(Math.sin(t*.57)*.016*m);cam.updateProjectionMatrix();if(MU?.hz)MU.hz.frequency.setTargetAtTime(20000*Math.pow(.42,w),AC.currentTime,.1)}
+/* the reggae belongs to being lifted: it drifts in on the exhale, the two tracks trade places while it lasts, and the track you were on
+   comes back from where it left off as it wears off */
+let regN=0;const regs=()=>MU.D.filter(d=>d.T.fo);
+function hiMusic(){const M=MU;if(!M||!M.on||M.off||CITY)return;const up=HI.l>0&&!(RL&&RL.sm&&RL.sm<2.5);if(up&&!M.ret&&!M.cur.T.fo&&!(M.mix&&M.mix.b.T.fo)){const X=M.mix;if(X){const k=X.sw?X.b:X.a,o=X.sw?X.a:X.b,t=AC.currentTime;M.mix=null;M.cur=k;k.eq.gain.setTargetAtTime(0,t,.1);k.g.gain.setTargetAtTime(1,t,.1);o.g.gain.setTargetAtTime(0,t,.08);setTimeout(()=>{if(M.cur!=o&&!(M.mix&&M.mix.b==o))o.el.pause()},450)}
+  const R_=regs();M.ret=M.cur;mixTo(4,R_[regN++%R_.length]);if(M.mix)M.ret.res=1}
+ else if(!HI.l&&M.ret&&!M.mix){const b=M.ret;M.ret=null;if(M.cur.T.fo)mixTo(16,b)}}
+let hiWas=0;function hiTick(dt,t){if(G.run)HI.t=Math.max(0,HI.t-dt);if(!HI.t&&!RL&&HI.l){HI.l=0;say('Back to earth')}hiMusic();const ready=RL&&(RL.sm&&RL.sm<2.6||RL.i<0),h=ready?hiWas:damp(hiWas,CITY?0:hiL(),1.4,dt),q=h>.004;if(!q&&!hiWas)return;hiWas=q?h:0;const w=hiWas;
+ coM.uniforms.bl.value=(CITY?.95:night?.8:.5)*(1+.42*w);const m=calm||!G.on?0:w;cam.zoom=1+.022*m*Math.sin(t*.8);if(m)cam.rotateZ(Math.sin(t*.57)*.016*m);cam.updateProjectionMatrix();if(MU?.hz)MU.hz.frequency.setTargetAtTime(20000*Math.pow(.72,w),AC.currentTime,.1)}
 const onLift=p=>!CITY&&-p.z>25&&-p.z<LB.s&&chairs.ly&&Math.abs(p.x-liftX(-p.z)-3)<1.8&&Math.abs(p.y-chairs.ly(-p.z)+3.29)<.9;
 const atLift=()=>!CITY&&!TOP&&Math.hypot(P.p.x-LB.x-3,-P.p.z-LB.s+5)<9.5&&!P.crash;
 
@@ -1323,8 +1329,8 @@ const _ls=V(),_lr=V(),PAs={g:.2,f:3000,p:0};
    the next one down the hill takes over before it can drop. Only leaving the run for a while lets it fade into the distance. It stays in
    the middle on the run, and leans towards the speakers only from far away */
 function speakers(dt){const M=MU;if(!M||!M.pa||!M.on)return;const t=AC.currentTime,p=G.on?P.p:cam.position;let q=null,d=1e9;for(const k of SPK){const e=Math.hypot(k[0]-p.x,k[1]-p.y,k[2]-p.z)/k[3];if(e<d){d=e;q=k}}
- const g=TOP?.8:.95/(1+(d/48)**2),f=TOP?11000:clamp(15000*Math.exp(-d/75),900,13000),up=g>PAs.g;PAs.g=damp(PAs.g,g,up?2.6:.14,dt);PAs.f=damp(PAs.f,f,f>PAs.f?2.6:.14,dt);
- _lr.setFromMatrixColumn(cam.matrixWorld,0);const x=TOP?0:_ls.set(q[0]-p.x,0,q[2]-p.z).normalize().dot(_lr);PAs.p=damp(PAs.p,x*.3*clamp((d-75)/120,0,1),.7,dt);
+ const g=(TOP||RL||HI.l)?.8:.95/(1+(d/48)**2),f=(TOP||RL||HI.l)?11000:clamp(15000*Math.exp(-d/75),900,13000),up=g>PAs.g;PAs.g=damp(PAs.g,g,up?2.6:.14,dt);PAs.f=damp(PAs.f,f,f>PAs.f?2.6:.14,dt);
+ _lr.setFromMatrixColumn(cam.matrixWorld,0);const x=(TOP||RL||HI.l)?0:_ls.set(q[0]-p.x,0,q[2]-p.z).normalize().dot(_lr);PAs.p=damp(PAs.p,x*.3*clamp((d-75)/120,0,1),.7,dt);
  const v=M.pa.v[0];v.g.gain.setTargetAtTime(PAs.g,t,.08);v.lp.frequency.setTargetAtTime(PAs.f,t,.1);v.p.pan.setTargetAtTime(PAs.p,t,.15)}
 function setSpk(on){spkOn=on?1:0;store.set('spk',spkOn);$('spA').setAttribute('aria-pressed',!!on);$('spB').setAttribute('aria-pressed',!on);document.body.classList.toggle('quiet',!on);if(!CITY){if(on){audio();musicOn()}else musicOff()}}
 /* ================================================================================================================
@@ -1576,11 +1582,11 @@ function musicOn(){if(!AC||!hear())return;if(MU){if(MU.pa)MU.pa.sg.gain.setTarge
 function musicOff(){if(!MU)return;MU.off=1;for(const d of MU.D)setTimeout(()=>{if(MU.off)d.el.pause()},700)}
 function nowPlaying(n){const e=$('np');e.textContent=n;e.style.opacity=1;clearTimeout(nowPlaying.t);nowPlaying.t=setTimeout(()=>e.style.opacity=0,6000)}
 const beatsAt=(d)=>{const m=d.T.m,t=d.el.currentTime;if(!m)return(t-(d.T.o||0))*d.T.bpm/60;let i=0;while(i<m.length-2&&t>=m[i+1])i++;return 8*(i+(t-m[i])/(m[i+1]-m[i]))+8};
-function mixTo(bars){const M=MU;if(!M||!M.on||M.mix)return;const a=M.cur,b=M.D[(M.D.indexOf(a)+1)%M.D.length];M.mix={a,b,bars,st:0,slow:!!(a.T.fo||b.T.fo)};b.load().then(()=>{if(M.mix)M.mix.st=1}).catch(()=>{M.mix=null;a.el.loop=true})}
+function mixTo(bars,to){const M=MU;if(!M||!M.on||M.mix)return;const a=M.cur,b=to||(HI.l&&M.ret&&a.T.fo?regs().find(d=>d!=a):M.D[(M.D.indexOf(a)+1)%M.D.length]);M.mix={a,b,bars,st:0,slow:!!(a.T.fo||b.T.fo)};b.load().then(()=>{if(M.mix)M.mix.st=1}).catch(()=>{M.mix=null;a.el.loop=true})}
 function music(dt){const M=MU;if(!M||!AC)return;const t=AC.currentTime,S=(p,v,c)=>p.setTargetAtTime(v,t,c),a=M.cur;
  if(M.on&&!M.off){if(!M.mix&&(a.T.fo?a.el.currentTime>=a.T.fo:beatsAt(a)>=a.T.out*4-2))mixTo(16);
   const X=M.mix;if(X&&X.st&&X.slow){/* a slow fade: one track drifts away and the next comes up underneath the end of it */const A=X.a,B=X.b,D=X.bars>8?12:6;
-    if(X.st==1){X.t=0;X.st=2;B.el.currentTime=0;B.el.playbackRate=1;B.g.gain.cancelScheduledValues(t);B.g.gain.value=0;B.eq.gain.value=0}
+    if(X.st==1){X.t=0;X.st=2;if(B.res)B.res=0;else B.el.currentTime=0;B.el.playbackRate=1;B.g.gain.cancelScheduledValues(t);B.g.gain.value=0;B.eq.gain.value=0}
     X.t+=Math.min(dt,.1);const x=clamp(X.t/D,0,1);S(A.g.gain,Math.cos(Math.min(1,x/.75)*Math.PI/2)**1.4,.08);if(x>.5&&!X.sw){X.sw=1;B.el.play().catch(()=>{});nowPlaying(B.T.n)}if(X.sw)S(B.g.gain,Math.sin((x-.5)*Math.PI),.08);
     if(x>=1){A.el.pause();A.g.gain.value=0;A.el.playbackRate=1;S(B.g.gain,1,.1);B.back=0;M.cur=B;M.mix=null;M.D[(M.D.indexOf(B)+1)%M.D.length].load().catch(()=>{})}}
    else if(X&&X.st){const A=X.a,B=X.b,ba=beatsAt(A);
