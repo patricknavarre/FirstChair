@@ -50,8 +50,8 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 
 | Control | On snow | In the air | On rails |
 |---|---|---|---|
-| Left stick | Carve, forward to tuck, back to brake | Tweak the board | Rotate |
-| Right stick | Wind up for a spin; back or forward for a tail or nose manual | Back or forward to flip | Lean |
+| Left stick | Carve, forward to tuck, back to brake | Back or forward to flip | Rotate |
+| Right stick | Wind up for a spin; back or forward for a tail or nose manual | Picks the grab | Lean |
 | R2 | Hold to load, let go to jump | | Hold, let go to jump off |
 | L2 + right stick left or right | Slash: kick the tail out and spray snow | | |
 | L2 + half circle on the right stick | Turn to switch and back | | |
@@ -59,6 +59,8 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 | L1 / R1 | | Grab, picked with the right stick | |
 
 **Spins** are set before takeoff. Wind the right stick one way, then flick it the other way at the lip: wind right, spin left. The longer you wind up, the more you spin.
+
+**Flips** are on the left stick. Hold it forward into the jump and flick it back for a big backflip, two or three times round with enough air. Push it back gently for one slow backflip. Do the opposite for front flips.
 
 **Grabs**, by right stick direction while holding L1 or R1: forward nose, forward right japan, right method, back right stalefish, back tail, back left truck driver, left mute, forward left crail. Centred, L1 is a melon and R1 an indy.
 
