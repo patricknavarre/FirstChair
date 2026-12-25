@@ -26,7 +26,7 @@ A racer who goes down lets out the Wilhelm scream, from [Freesound sound 64940](
 - **Drop in**: a timed 2.5 km run with gates, racing the ghost of your best run
 - **The Peak** (mountain only): a summit high over the valley with cliffs, a couloir and a speed trap at the bottom. Race AI racers down it, or ride alone for top speed
 - **Chair 1** (mountain only): a chairlift you ride back up from the valley, in free ride or from the results screen. Choose "Get lifted" on the way and the reggae drifts in and the next run is a bit slower until it wears off
-- **Mammoth**: a world of its own, inspired by the real mountain (unofficial, on terrain made for the game). Take the gondola from Main Lodge past McCoy Station to the summit, then drop off the Peak
+- **Mammoth**: a world of its own, inspired by the real mountain (unofficial, on terrain made for the game). Take the gondola from Main Lodge past McCoy Station to the summit, then drop off the Peak The run sweeps across a wide face with side hits all the way down, splits around the couloir (take the wide shoulder instead), and has two cuts straight through the trees that are quicker if you don't hit one
 - **Skis or snowboard**: pick either in the menu. Same physics, with poles you plant and push with
 - **Wolf Creek**: a third world, inspired by the real ski area in Colorado (unofficial, simplified and steeper). Four runs off the Treasure Stoke chair: Glory Hole, Tranquility, Alberta Face and Treasure Falls. Each run is timed, with your best kept
 - **Race**: against 1 to 10 AI racers, or alone. On the mountain it's a boardercross course of rolling banks, rollers and jumps. In Neon City it's the whole street, gaps, giant rails, taxis and all. You can punch racers to knock them down
@@ -78,6 +78,8 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 Pull the right stick back on the way up a jump and push it forward at the lip to throw the rider over it for a bigger launch.
 
 □ punches, △ resets, ○ joins a friend's race, Create takes the lift in free ride, pressing the touchpad switches between first person and the outside view, R3 mixes into the next track and Options opens the menu. In the menu, L1 or R1 changes world and left or right on the D-pad changes conditions.
+
+Push the two sticks apart, or towards each other, to stop dead and stay stopped. Push the left stick forward to go again.
 
 ## Riding with friends
 
