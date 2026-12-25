@@ -19,9 +19,12 @@ Browsers block audio files on a page opened straight from disk, so to hear the m
 
 The rail hits are synthesized from scratch by `tools/make_rail_hits.py`, which models a struck steel tube. Change its numbers and run it again for a different pipe. The files are dry: the game adds the outdoors live, with different echoes for open snow, trees, rooftops, streets and the storm drain (`SPACES` in `index.html`).
 
+A racer who goes down screams. Put a recording at `sfx/wilhelm.mp3` to choose the scream; without one, the game makes its own.
+
 ## Modes
 
 - **Drop in**: a timed 2.5 km run with gates, racing the ghost of your best run
+- **Boardercross** (mountain only): a race down a course of rolling banks, rollers and jumps, against 1 to 10 AI racers or alone. You can punch racers to knock them down
 - **Free ride**: the whole mountain, no clock
 - **Slopestyle** (mountain only): three big kickers into six rows of rails and boxes, scored on tricks
 
