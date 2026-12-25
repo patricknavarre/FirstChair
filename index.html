@@ -244,16 +244,13 @@ const C=(()=>{/* breaks in the road: start, length, drop */const GAP=[[96,17,5.2
  const cg=s=>{if(s<0)return .02;for(const[a,l,d]of GAP)if(s>=a&&s<a+l)return d/l;if(s<402)return lerp(.24,.17,ss(20,60,s));if(s<436)return .5;let g=.21;for(const[a,l]of X){const k=ss(a-7,a+2,s)*(1-ss(a+l-1.5,a+l+1.5,s)),h=ss(a+l-1.5,a+l+1.5,s)*(1-ss(a+l+34,a+l+50,s));g=lerp(g,.015,k);g=lerp(g,.37,h)}for(const[a,l]of ST)g=lerp(g,.5,ss(a-.8,a+.8,s)*(1-ss(a+l-2,a+l+1,s)));g=lerp(g,.05,ss(2505,2600,s));return g*(1-ss(436,446,s)*0)};
  const D=.5,N=6400,T_=new Float64Array(N+3);let y=0;const i0=300;for(let i=i0+1;i<N+3;i++){T_[i]=T_[i-1]-cg((i-i0-.5)*D)*D}for(let i=i0-1;i>=0;i--)T_[i]=T_[i+1]+.02*D;
  const Y=s=>{const f=clamp(s/D+i0,0,N+1.999),i=f|0;return lerp(T_[i],T_[i+1],f-i)};
- const K0=[[81,0,14.9,1.7,25],[173,0,14.9,1.7,25],[271,0,14.9,1.9,25],[518,-5.5,14,3.1,9],[626,5,15,3.6,11],[830,0,15.9,2.5,30],[1052,6,15,3.5,11],[1428,0,15,3.4,13],[1552,-5,15,3.6,10],[1718,0,16,4.2,13],[1984,0,15.9,2.6,30],[2166,0,16,4.4,13],[2388,0,17,4.8,13]];
+ const K0=[[81,0,14.9,1.7,25],[173,0,14.9,1.7,25],[271,0,14.9,1.9,25],[518,-5.5,14,3.1,9],[626,5,15,3.6,11],[830,0,15.9,2.9,30],[1052,6,15,3.5,11],[1428,0,15,3.4,13],[1552,-5,15,3.6,10],[1718,0,16,4.2,13],[1984,0,15.9,3.1,30],[2166,0,16,4.4,13],[2388,0,17,4.8,13]];
  /* giant rails: abs gives the line through the air at k of the way along, starting and ending over the middle of the road */
  const big=(q,L,n,f)=>Object.assign([q,0,L,.7,'rail'],{n,mul:3,big:1,w:.5,abs:k=>{const a=q+L*k,[x,y]=f(k);return[C.cx(a)+x,Y(a)+.7+y,-a]}}),hump=(k,a,b)=>k<=a||k>=b?0:.5*(1-Math.cos(6.2832*(k-a)/(b-a)));
  const R=[[466,7,24,.6,'box'],[575,-7,26,.7,'rail'],big(758,87,'Skyhook',k=>[5*Math.sin(k*6.2832)*ss(0,.12,k)*(1-ss(.8,1,k)),13*hump(k,.03,.8)+6*ss(.55,.97,k)]),
   [1000,7,30,.7,'box'],[1186,0,40,.8,'rail'],[1276,-4,34,.7,'box'],[1376,4,34,.8,'rail'],[1518,-6,24,.7,'box'],[1650,5,20,.9,'rail'],[1650,-4,20,.9,'rail'],
   big(1842,155,'The coaster',k=>[7*Math.sin(k*9.4248)*ss(0,.1,k)*(1-ss(.86,1,k)),16*hump(k,.02,.44)+13*hump(k,.34,.8)+7*ss(.7,.98,k)]),[2090,-5,22,.9,'rail'],[2090,5,22,.9,'rail'],[2300,-7,32,.7,'box'],[2440,0,36,.8,'rail']];
- /* side trips on magnetic track: a loop, a pipe that swings over the street, a corkscrew in the drain, a double loop, a big loop */
- const RB=[{n:'Side loop',k:'loop',s:548,e:602,w:3.2,u0:8.2,u1:-1,d:-1,R:11.5,q:1,pts:400},{n:'The pipe',k:'tube',s:1026,e:1140,w:4.4,u0:-7.5,u1:-5,sx:13,up:13,pts:600},{n:'Corkscrew',k:'cork',s:1222,e:1330,w:3.6,u0:7.5,u1:7.5,R:5,q:1,pts:500},{n:'Double loop',k:'loop',s:1590,e:1642,w:3.2,u0:8.4,u1:2,d:-1,R:10.5,q:2,pts:800},{n:'Mega loop',k:'loop',s:2298,e:2368,w:4,u0:5.5,u1:-3,d:-1,R:19,q:1,pts:800}];
- /* boost pads: start, across, length, half width */
- const B=[[250,0,8,3],[452,0,8,4],[526,8.2,8,2.4],[606,5,8,3],[738,0,8,3],[806,-7,9,3],[806,0,9,3],[806,7,9,3],[1006,-7.5,8,2.6],[1032,6,8,3],[1204,7.5,7,2.4],[1408,0,9,4],[1568,8.4,8,2.4],[1700,0,9,4],[1824,0,8,3],[1958,-7,9,3],[1958,0,9,3],[1958,7,9,3],[2146,0,9,4],[2274,5.5,9,2.8],[2366,-3,9,3.4]];
+ const RB=[],B=[];
  const K=[...K0,...R.map(r=>[r[0]-4.3,r[1],4,r[3]+.12,r.big?3.2:2])];
  const gapAt=q=>{for(const g of GAP)if(q>g[0]&&q<g[0]+g[1])return g};
  const gates=[60,150,245,350,500,614,700,920,1040,1160,1262,1400,1545,1700,1815,2070,2280].map((s,i)=>({s,u:s<402?0:[0,-5,4,0,0,-3,4,0,2,3,-5,0,3,0,-4,5,-4][i]}));
@@ -262,7 +259,7 @@ const C=(()=>{/* breaks in the road: start, length, drop */const GAP=[[96,17,5.2
   g(x,s){const y=Y(s),a=Math.abs(x-this.cx(s));if(s<403){for(const q of GAP)if(s>q[0]&&s<q[0]+q[1])return y-34;return y}const gp=gapAt(s);if(gp)return y-46;const d=this.dr(s);return y+(d?ss(7,17.6,a)*5.6*d:0)+(s>437?.15*ss(12.7,12.95,a)*(1-d):0)},
   safe(s){for(const q of GAP)if(s>q[0]-7&&s<q[0]+q[1]+6)return q[0]+q[1]+12;return s},
   lip:(s,r)=>X.some(q=>s>q[0]+q[1]-r&&s<q[0]+q[1]+3)||GAP.some(q=>s>q[0]-r&&s<q[0]+1),
-  SP:[['Rooftops',14,0],['Side loop',505,8.2],['Skyhook rail',722,0],['The pipe',985,-7.5],['Storm drain',1175,3],['Double loop',1545,8.4],['The coaster',1808,0],['Big drop',2125,0],['Mega loop',2256,5.5]],
+  SP:[['Rooftops',14,0],['Main street',470,0],['Skyhook rail',722,0],['Storm drain',1118,0],['Elevated line',1505,0],['The coaster',1808,0],['Big drop',2125,0]],
   area:s=>s<403?'Rooftops':s<437?'Fire escape':s<1130?'Main street':s<1490?'Storm drain':s<2062?'Elevated line':s<2500?'Lower strip':'Harbour plaza'}})();
 const S0=-150,S1=3050,FIN=2500,CH=50;
 const grade=s=>s<0?.12:lerp(.12,.36,ss(0,70,s))-.05*ss(1480,1560,s)+.07*ss(2230,2280,s)-.33*ss(2500,2640,s)+.22*ss(2780,2900,s)+.055*Math.sin(s/88)*ss(60,200,s)*(1-ss(2400,2520,s));
@@ -1334,7 +1331,7 @@ function car(b,l,x,s,c,side){const y=side?0:C.Y(s),pi=side?0:Math.atan2(C.Y(s+2)
 
 /* ---------- riding rules that only the city has ---------- */
 function cityStep(dt){const p=P.p,v=P.v,s=-p.z,L=C.wall(s),u=p.x-cx(s);
- const g=C.GAP.find(q=>s>q[0]-6&&s<q[0]+q[1]+8);if(g&&p.y<C.Y(s)-7){say('Missed the gap');hit(.9,120,.5);const n=g[0]+g[1]+12;p.set(cx(n),0,-n);p.y=H(p.x,n);v.set(0,-3,-14);P.yaw=0;Object.assign(P,{ground:true,grind:null,spin:0,sv:0,flip:0,fv:0,fl:null,airT:0,plan:null,lean:0,bo:0});camSnap=true;return}
+ const g=C.GAP.find(q=>s>q[0]-6&&s<q[0]+q[1]+8);const far=g&&g[0]+g[1];if(g&&(p.y<C.Y(s)-7||!P.ground&&s>far-1.3&&s<far&&p.y<C.Y(far)-1.4)){say('Missed the gap');hit(.9,120,.5);const n=g[0]+g[1]+12;p.set(cx(n),0,-n);p.y=H(p.x,n);v.set(0,-3,-14);P.yaw=0;Object.assign(P,{ground:true,grind:null,spin:0,sv:0,flip:0,fv:0,fl:null,airT:0,plan:null,lean:0,bo:0});camSnap=true;return}
  if(Math.abs(u)>L){const q=Math.sign(u),n=v.x*q;p.x=cx(s)+q*L;if(n>0){v.x-=q*n*1.3;if(n>13){bail('Wall');return}if(n>2){hit(clamp(n/12,.1,.6),420,.2);rumble(.3,.2,90)}}}
  for(const c of CARS)if(Math.abs(s-c.s)<1.45&&Math.abs(p.x-c.x)<2.6&&p.y<c.y+1.35&&p.y>c.y-2){v.x+=c.d*5;bail('Taxi!');horn(1);return}}
 function roadPads(){if(!P.ground||P.grind)return;const s=-P.p.z,u=P.p.x-cx(s);for(const b of C.B)if(s>=b[0]&&s<b[0]+b[2]&&Math.abs(u-b[1])<b[3]+.5){if(!(P.bo>.55))boost();return}}
@@ -1513,7 +1510,7 @@ function padMesh(){for(const[s0,u,L,w]of C.B)grid2(Math.ceil(L)+1,5,(i,j)=>{cons
 const padB=padM.clone();padB.uniforms={...CU};padB.fragmentShader=padM.fragmentShader.replace('vec3(1.,.25,.02),vec3(1.,.85,.2)','vec3(0.,.25,1.),vec3(.3,.95,1.)');
 /* the giant rails */
 function bigRail(r,lit,glow,pool){const N=Math.round(r[2]/3),q=[];for(let i=0;i<=N;i++)q.push(railP(r,r[0]+r[2]*i/N));const cv=new T.CatmullRomCurve3(q);lit.add(new T.TubeGeometry(cv,N*2,.24,10),0xc4cad8);const c=[0xff2e88,0x19e3ff];for(const e of[-1,1]){const g=q.map((p,i)=>p.clone().add(V(e*.3,-.16,0)));glow.add(new T.TubeGeometry(new T.CatmullRomCurve3(g),N*2,.055,5),hdr(c[e>0?1:0],3.2))}
- for(let i=2;i<N;i+=5){const p=q[i],s=-p.z,h=p.y-C.Y(s);if(h<1.5||C.gapAt(s))continue;for(const e of[-1,1]){const g=new T.CylinderGeometry(.1,.16,Math.hypot(h,3.4),8);g.rotateZ(e*Math.atan2(3.4,h));g.translate(p.x+e*1.7,p.y-h/2-.2,p.z);lit.add(g,0x3a3f4e)}const t=new T.TorusGeometry(1.5,.07,6,30);t.translate(p.x,p.y,p.z);glow.add(t,hdr(c[i%2],2));if(h<9)pool(p.x-cx(s),s,7,c[i%2],.6)}}
+ for(let i=2;i<N;i+=5){const p=q[i],s=-p.z,h=p.y-C.Y(s);if(h<1.5||C.gapAt(s))continue;for(const e of[-1,1]){const g=new T.CylinderGeometry(.1,.16,Math.hypot(h,3.4),8);g.rotateZ(e*Math.atan2(3.4,h));g.translate(p.x+e*1.7,p.y-h/2-.2,p.z);lit.add(g,0x3a3f4e)}if(h<9)pool(p.x-cx(s),s,7,c[i%2],.6)}}
 
 const MT={K:KICK,R:RAIL,gates,grid};
 /* ---------- boot ---------- */
