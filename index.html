@@ -314,7 +314,7 @@ let RAIL=[[770,9,13,.55,'log'],[1662,-1,14,.6,'rail'],[1700,-17,12,.55,'box'],[1
 for(const r of RAIL)KICK.push([r[0]-4.3,r[1],4,r[3]+.12,2]);
 function kickAt(k,x,s){const t=(s-k[0])/k[2];if(t<0||t>1)return 0;const a=Math.abs(x-cx(s)-k[1]);if(a>k[4]/2+.7)return 0;return k[3]*(t*t*.85+t*.15)*(1-ss(k[4]/2-.2,k[4]/2+.7,a))}
 function H(x,s){let k=0;for(const q of KICK)if(s>=q[0]&&s<=q[0]+q[2]){const v=kickAt(q,x,s);if(v>k)k=v}return ground(x,s)+(inPark(x,s)?Math.max(k,parkF(x,s)):k)}
-const _n=V();function normalAt(x,s,o=_n){const e=.5,h=H(x,s);const dx=(H(x+e,s)-H(x-e,s))/(2*e),ds=(h-H(x,s-e))/e;return o.set(-dx,1,ds).normalize()}
+const _n=V();function normalAt(x,s,o=_n){const e=.5,h=H(x,s);const dx=(H(x+e,s)-H(x-e,s))/(2*e),ds=CITY&&C.gapAt(s-e)&&!C.gapAt(s)?(H(x,s+e)-h)/e:(h-H(x,s-e))/e;return o.set(-dx,1,ds).normalize()}
 /* world: x right, y up, z = -s (downhill is -z) */
 
 /* ---------- renderer ---------- */
