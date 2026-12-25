@@ -27,6 +27,7 @@ A racer who goes down lets out the Wilhelm scream, from [Freesound sound 64940](
 - **The Peak** (mountain only): a summit high over the valley with cliffs, a couloir and a speed trap at the bottom. Race AI racers down it, or ride alone for top speed
 - **Chair 1** (mountain only): a chairlift you ride back up from the valley, in free ride or from the results screen. Choose "Get lifted" on the way and the reggae drifts in and the next run is a bit slower until it wears off
 - **The gondola** (the Peak): glass cabins from the valley, past a halfway station, to the summit. Your first trip to the Peak goes this way, and you can take it again from the results screen
+- **Skis or snowboard**: pick either in the menu. Same physics, with poles you plant and push with
 - **Wolf Creek**: a third world, inspired by the real ski area in Colorado (unofficial, simplified and steeper). Four runs off the Treasure Stoke chair: Glory Hole, Tranquility, Alberta Face and Treasure Falls. Each run is timed, with your best kept
 - **Race**: against 1 to 10 AI racers, or alone. On the mountain it's a boardercross course of rolling banks, rollers and jumps. In Neon City it's the whole street, gaps, giant rails, taxis and all. You can punch racers to knock them down
 - **Free ride**: the whole mountain, no clock
