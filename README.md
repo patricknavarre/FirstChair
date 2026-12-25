@@ -1,6 +1,6 @@
 # First chair
 
-A realistic 3D snowboarding game that runs in the browser. It is one HTML file with no build step, drawn with [Three.js](https://threejs.org).
+A realistic 3D snowboarding game that runs in the browser. It is one HTML file plus its music, with no build step, drawn with [Three.js](https://threejs.org).
 
 ## Play
 
@@ -11,12 +11,13 @@ Open `index.html` in a browser. You need to be online, because Three.js and the 
 - **Mountain**: 2.5 km of snow with a bowl, forest, gully and slopestyle park. Conditions are bluebird, last light, storm and night, when floodlights line the run and your board glows
 - **Neon City**: a rainy night run on a hoverboard over rooftops, streets, a storm drain and an elevated line, with gaps to clear and taxis to dodge
 
-## Audio files
+## Music and sound
 
-The music and the recorded rail hits are not in this repository. Without them the game still runs: there is no music, and rails use a built-in sound. To add your own, serve the folder from a web server and put these files next to `index.html`:
+Flat Tire, Leave the Lights On and Last Echo, by backroomsociety, made with Suno. The game beat-matches them and mixes from one to the next.
 
-- `music/flat-tire.mp3`, `music/leave-the-lights-on.mp3`, `music/last-echo.mp3`. For other tracks, change the tempo and mix-out bar in `TRACKS`
-- `sfx/rail-1.mp3`, `sfx/rail-2.mp3`
+Browsers block audio files on a page opened straight from disk, so to hear the music, run `python3 -m http.server` in this folder and open `http://localhost:8000`.
+
+The recorded rail hits are not in this repository, so rails use a built-in sound. To add your own, save them as `sfx/rail-1.mp3` and `sfx/rail-2.mp3`.
 
 ## Modes
 
