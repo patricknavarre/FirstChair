@@ -64,7 +64,7 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 | Control | On snow | In the air | On rails |
 |---|---|---|---|
 | Left stick | Carve, forward to tuck, back to brake | Back or forward to flip | Rotate |
-| Right stick | Moves the rider: sideways winds up for a spin, back and forward shifts his weight | Points the board left or right, tweaks the nose up or down; with L1 or R1, picks the grab | Lean |
+| Right stick | Moves the rider: sideways winds up for a spin, back and forward shifts his weight. Against a carve, it kicks the tail out and sprays snow | Points the board left or right, tweaks the nose up or down; with L1 or R1, picks the grab | Lean |
 | R2 | Hold to load, let go to jump | | Hold, let go to jump off |
 | L2 + right stick back or forward | Tail or nose manual | | |
 | L2 + right stick left or right | Slash: kick the tail out and spray snow | | |
@@ -84,7 +84,7 @@ Pull the right stick back on the way up a jump and push it forward at the lip to
 
 □ punches, △ resets, ○ joins a friend's race, Create takes the lift in free ride, pressing the touchpad goes through the views (far, close behind the rider, first person), R3 mixes into the next track and Options opens the menu. In the menu, L1 or R1 changes world and left or right on the D-pad changes conditions.
 
-Push the two sticks apart, or towards each other, to stop dead and stay stopped. Push the left stick forward to go again.
+Carve one way and push the right stick the other to kick the tail out and spray snow. Push both sticks all the way apart, or towards each other, and keep them there to stop dead and stay stopped. Push the left stick forward to go again.
 
 With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slopestyle and ○ boardercross. On Mammoth, Create starts at the summit.
 
