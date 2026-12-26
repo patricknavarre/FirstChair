@@ -13,7 +13,7 @@ Open `index.html` in a browser. You need to be online, because Three.js and the 
 
 ## Music and sound
 
-Flat Tire, Leave the Lights On, Last Echo, Tech Closer, Still Here When It Slows Down, Powder Reggae and Powder Reggae 2, by backroomsociety, made with Suno. The game beat-matches the dance tracks and mixes from one to the next. The reggae tracks are much slower, so they fade in and out instead.
+Flat Tire, Leave the Lights On, Last Echo, Tech Closer, Still Here When It Slows Down, Powder Reggae, Powder Reggae 2 and Island Breeze Dub, by backroomsociety, made with Suno. The game beat-matches the dance tracks and mixes from one to the next. The reggae tracks are much slower, so they fade in and out instead.
 
 Browsers block audio files on a page opened straight from disk, so to hear the music, run `python3 -m http.server` in this folder and open `http://localhost:8000`.
 
@@ -88,7 +88,7 @@ With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slo
 
 **On the big jumps** the rider checks his speed between hits, so hands off lands you just past the knuckle. Tuck to go deeper, and load and release R2 at the lip to go higher.
 
-**Rails** move and push back. A crooked landing, a kink or a sideways lean tips you, and small corrections with the right stick hold you up. Push the right stick back or forward for a tail or nose press. Steel is quick and twitchy, boxes are slower and steadier, logs drag.
+**Rails** are physics, with nothing pulling you on. The ramps stop short, so you line up straight, come in around 25 mph, load R2 and let go at the lip. Your sideways drift, spin and speed all come onto the rail with you: too crooked and you slide off the side, too low and you catch the nose, too much speed or pop and you overshoot. On the rail you are a weight balanced over a narrow support. Lean against the tip with the right stick, a little. Steel is quick and twitchy, boxes are wide and slippery, logs drag.
 
 ## Full screen on a phone
 
@@ -104,3 +104,7 @@ Play at https://patricknavarre.github.io/FirstChair/. Nobody needs an account.
 4. Finishing, or pressing Menu, takes you back to the lobby. The room closes when the person who opened it leaves.
 
 Players' browsers connect directly to each other with WebRTC, so people in a room can technically see each other's IP address. [PeerJS](https://peerjs.com) (MIT, in `lib/`) and its free public server introduce the browsers. Some strict work or school networks block this kind of connection. AI racers are left out of rooms.
+
+## The speakers
+
+On the snow the music comes out of real places: poles down every run, each a source with its own distance, delay, direction and air loss, with echoes off the mountain behind them. The settings are in `PAQ` in `index.html`: `near` (level by a speaker), `roll` (how fast it fades with distance), `air` (how far the highs carry), `wet` (the mountain's answer), `wind` (how much speed masks it) and `bend` (pitch bend as you pass).
