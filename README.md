@@ -119,6 +119,10 @@ Players' browsers connect directly to each other with WebRTC, so people in a roo
 
 `sfx/shin.mp3` is an original recording for a leg meeting a rail, a pipe or the metal edge of a box. Hard hits are loud, a knock on the way past is quiet. Turn it with `SHIN.level` in `index.html`.
 
+## Falling
+
+`sfx/fall.mp3` is an original recording for a body meeting the snow after a jump. It plays once a fall, louder and lower the harder he lands. Turn it with `FALL.level` in `index.html`.
+
 ## The speakers
 
 On the snow the music comes out of real places: poles down every run, each a source with its own distance, direction and air loss, with a soft echo off the mountain behind them. They are lined up in time and the nearest one owns the sound, so the beat only lands once. The settings are in `PAQ` in `index.html`: `near` (level by a speaker), `roll` (how fast it fades with distance), `air` (how far the highs carry), `own` (how firmly the nearest speaker takes over), `wet` (the mountain's answer), `wind` (how much speed masks it) and `bend` (pitch bend as you pass).
