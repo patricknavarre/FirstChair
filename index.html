@@ -1953,11 +1953,12 @@ function hillTick(dt,t){music(dt);speakers(dt);idleBeat(t);if(!night){if(uGc[0].
 /* The same decks, played through cabinets on the light poles, with a soft answer from the far side of the valley */
 let spkOn=store.get('spk',1)?1:0;const hear=()=>CITY||!!spkOn;
 /* ================================================================================================================
-   THE SPEAKERS, FOR REAL. Every cabinet on the mountain is a source in space. You hear the four nearest, each with its own distance, its own
-   delay (sound takes a third of a second to cross 110 m), the highs the air has eaten, and the side it is on. Behind them all is the
+   THE SPEAKERS, FOR REAL. Every cabinet on the mountain is a source in space. You hear the four nearest, each with its own distance,
+   the highs the air has eaten, and the side it is on. They are lined up in time the way a venue lines up its delay towers, so the beat only ever
+   lands once, and the nearest one owns the sound (own) until you are close to halfway to the next. Behind them all is the
    mountain: slaps off the rock faces and a long dark tail. All the numbers worth turning are in PAQ
    ================================================================================================================ */
-const PAQ={near:1.35,ref:9,roll:.95,air:120,wet:.35,wind:.38,behind:.5,bend:.03,pocket:.4};
+const PAQ={near:1.75,ref:9,roll:.95,air:120,wet:.19,wind:.38,behind:.5,bend:.03,pocket:.4,own:4,late:.018};
 const SPL={main:SPK,peak:[],wolf:[]},spkList=()=>TOP&&!WOLF&&(!VEN||VEN.id=='ms')?SPL.both||SPL.peak:VEN?VEN.spk||[]:WOLF?SPL.wolf:SPK;
 /* a pole with two cabinets, one looking up the run and one across it */
 function spkPole(G_,list,x,s,y,cx_,add=true){const vm=vm_('fr',{vertexColors:true,roughness:.8}),d=cx_>x?1:-1,p=[[new T.CylinderGeometry(.07,.1,6.4,10).translate(0,2.7,0),0x59646b],[GB(.5,.09,.09,.2*d,5.3,0),0x59646b]];for(const a of[d*1.15,d*2.2]){const q=new T.Matrix4().makeRotationY(a).setPosition(.34*d*Math.abs(Math.sin(a))+.05*d,5.45,-Math.cos(a)*-.3),b=(w,h,l,X,Y,Z,c)=>p.push([GB(w,h,l,X,Y,Z).applyMatrix4(q),c]);b(.46,.74,.42,0,0,0,0x15181a);b(.38,.62,.03,0,0,.215,0x2c3338);p.push([new T.CylinderGeometry(.15,.15,.02,18).rotateX(Math.PI/2).translate(0,-.13,.235).applyMatrix4(q),0x0c0e10],[GB(.3,.15,.02,0,.2,.235).applyMatrix4(q),0x0c0e10])}
@@ -1965,10 +1966,10 @@ function spkPole(G_,list,x,s,y,cx_,add=true){const vm=vm_('fr',{vertexColors:tru
 /* along one side of a run and then the other */
 function spkRun(G_,list,a,b,step,cx_,off,g){let e=1;for(let s=a;s<=b;s+=step,e=-e){const c=cx_(s),x=c+e*off(s);if(list.some(q=>Math.hypot(q[0]-x,-q[2]-s)<step*.6))continue;spkPole(G_,list,x,s,g(x,s),c)}}
 /* the answer from the mountain. rock: how hard the far walls throw it back. Snow and trees drink the highs, so it is dark and gets darker */
-const AIRS={peak:{rock:1,len:4.2,dec:1.25,hf:3400,e:[[190,.5],[340,.8],[520,.95],[760,.7],[1080,.5],[1510,.32],[2050,.18]]},open:{rock:.75,len:3.4,dec:1.6,hf:3000,e:[[230,.6],[410,.75],[690,.55],[1020,.34],[1480,.2]]},wood:{rock:.4,len:2.4,dec:2.5,hf:2300,e:[[70,.7],[130,.6],[260,.4],[610,.25],[980,.12]]}},IRS={};
+const AIRS={peak:{rock:.45,len:2.8,dec:1.9,hf:3400,e:[[190,.5],[340,.8],[520,.95],[760,.7],[1080,.5],[1510,.32],[2050,.18]]},open:{rock:.34,len:2.4,dec:2.2,hf:3000,e:[[230,.6],[410,.75],[690,.55],[1020,.34],[1480,.2]]},wood:{rock:.2,len:1.8,dec:3,hf:2300,e:[[70,.7],[130,.6],[260,.4],[610,.25],[980,.12]]}},IRS={};
 function mtnIR(k){if(IRS[k])return IRS[k];const A=AIRS[k],sr=AC.sampleRate,n=sr*A.len|0,ir=AC.createBuffer(2,n,sr);let E=0;for(let c=0;c<2;c++){const d=ir.getChannelData(c),x=new Float32Array(n);
   /* each face is a ragged wall, not a mirror: a burst of small arrivals, wider the further off it is, and a little earlier in one ear */
-  for(const[ms,g]of A.e){const w=(14+ms*.11)/1e3,m=90,t0=(ms+(c?1:-1)*(ms*.013+3)*(ms%3-1))/1e3;for(let i=0;i<m;i++){const u=Math.random(),at=(t0+u*w)*sr|0;if(at<n)x[at]+=(Math.random()*2-1)*g*A.rock*Math.exp(-u*2.2)*.62}}
+  for(const[ms,g]of A.e){const w=(14+ms*.11)/1e3,m=90,t0=(ms+(c?1:-1)*(ms*.013+3)*(ms%3-1))/1e3;for(let i=0;i<m;i++){const u=Math.random(),at=(t0+u*w)*sr|0;if(at<n)x[at]+=(Math.random()*2-1)*g*A.rock*Math.exp(-u*2.2-ms/650)*.62}}
   for(let i=sr*.03|0;i<n;i++){const t=i/sr;x[i]+=(Math.random()*2-1)*.034*Math.exp(-t*A.dec)*Math.min(1,(t-.03)/.16)}
   let a=0,b=0,h=0;for(let i=0;i<n;i++){const t=i/sr,f=1-Math.exp(-6.283*(420+A.hf*Math.exp(-t*1.5))/sr);a+=f*(x[i]-a);b+=f*(a-b);h+=.018*(b-h);d[i]=(b-h)*Math.min(1,(n-i)/(sr*.3));E+=d[i]*d[i]}}
  const g=1/Math.sqrt(E/2);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]*=g}return IRS[k]=ir}
@@ -1982,13 +1983,13 @@ function buildPA(M){const B=(type,f,q,g)=>{const b=AC.createBiquadFilter();b.typ
  const sg=G_(CITY?0:1);out.connect(sg).connect(M.mg);M.pa={v,sg,out,cv,cw,cab,pk,dry,air:''}}
 const _lf=V(),_lr=V(),_lu=V(),_ld=V(),PAs={g:0,f:0,d:0};
 function speakers(dt){const M=MU;if(!M||!M.pa||!M.on||CITY)return;const A=M.pa,t=AC.currentTime,on=G.on,p=on?P.p:cam.position,L=spkList(),S=(q,v,c)=>q.setTargetAtTime(v,t,c),k=airOf();if(A.air!=k){A.air=k;A.cv.buffer=mtnIR(k)}
- cam.matrixWorld.extractBasis(_lr,_lu,_lf);const lob=RL&&RL.g&&RL.i==4,D=[];for(const q of L){const d=Math.hypot(q[0]-p.x,q[1]-p.y-1,q[2]-p.z);if(d<520)D.push([d/q[3],q,d])}D.sort((a,b)=>a[0]-b[0]);const top=D.slice(0,4),sp=on&&!RL?P.v.length():0,wd=clamp((sp-6)/30,0,1);PAs.g=0;PAs.d=top[0]?top[0][2]:999;
- for(const v of A.v){let h=top.find(o=>o[1]==v.q);if(!h){S(v.g.gain,0,.07);S(v.se.gain,0,.07);v.w-=dt;if(v.w>0)continue;h=top.find(o=>!A.v.some(z=>z.q==o[1]));if(!h){v.q=null;continue}v.q=h[1];v.dl=h[2]/343;v.d.delayTime.cancelScheduledValues(t);v.d.delayTime.setValueAtTime(v.dl,t);v.ot=0}
+ cam.matrixWorld.extractBasis(_lr,_lu,_lf);const lob=RL&&RL.g&&RL.i==4,D=[];for(const q of L){const d=Math.hypot(q[0]-p.x,q[1]-p.y-1,q[2]-p.z);if(d<520)D.push([d/q[3],q,d])}D.sort((a,b)=>a[0]-b[0]);const top=D.slice(0,4),sp=on&&!RL?P.v.length():0,wd=clamp((sp-6)/30,0,1);PAs.g=0;PAs.d=top[0]?top[0][2]:999;let sum=0;for(const h of top)sum+=h[3]=Math.pow(Math.max(PAQ.ref,h[2]),-PAQ.own);const late=d=>PAQ.late*(1-Math.exp(-d/90));
+ for(const v of A.v){let h=top.find(o=>o[1]==v.q);if(!h){S(v.g.gain,0,.07);S(v.se.gain,0,.07);v.w-=dt;if(v.w>0)continue;h=top.find(o=>!A.v.some(z=>z.q==o[1]));if(!h){v.q=null;continue}v.q=h[1];v.dl=late(h[2]);v.d.delayTime.cancelScheduledValues(t);v.d.delayTime.setValueAtTime(v.dl,t);v.ot=0}
   v.w=.32;const q=v.q,d=on?h[2]:Math.min(h[2],38);
-  /* riding at a speaker bends its pitch up and away bends it down, the way it does past a real one, held to a little under a semitone */v.dl+=clamp(h[2]/343-v.dl,-PAQ.bend*dt,PAQ.bend*dt);S(v.d.delayTime,v.dl,.04);
+  /* a few thousandths of a second between near and far is width, not an echo */v.dl+=clamp(late(h[2])-v.dl,-PAQ.bend*dt,PAQ.bend*dt);S(v.d.delayTime,v.dl,.04);
   /* is there a hill in the way? */if((v.ot-=dt)<0){v.ot=.2;let b=0;for(const f of[.25,.5,.75]){const x=lerp(p.x,q[0],f),z=lerp(p.z,q[2],f);b=Math.max(b,H(x,-z)-lerp(p.y+1.6,q[1],f))}v.oc=lob?0:clamp(b/3,0,1)}
-  const dx=q[0]-p.x,dz=q[2]-p.z,l=Math.hypot(dx,dz)||1,fc=q[4]?(-dx*q[4]/l*.6+dz/l*.4+1)/2:.75,face=lerp(PAQ.behind,1,ss(.1,.7,fc)),r=Math.max(PAQ.ref,d)/PAQ.ref,g=PAQ.near*Math.pow(r,-PAQ.roll)*lerp(.65,1,face)*(1-.6*v.oc)*(1-PAQ.wind*wd),f=clamp(15000*Math.exp(-d/PAQ.air)*face*(1-.86*v.oc)*(1-.42*wd),420,15000);
-  S(v.g.gain,g,.09);S(v.lp.frequency,f,.09);S(v.hp.frequency,40+Math.min(130,d*.7),.2);S(v.se.gain,.62*Math.pow(r,-.6)*(1-.3*v.oc)*(1-PAQ.wind*.8*wd),.15);PAs.g=Math.max(PAs.g,g);if(h==top[0])PAs.f=f;
+  const dx=q[0]-p.x,dz=q[2]-p.z,l=Math.hypot(dx,dz)||1,fc=q[4]?(-dx*q[4]/l*.6+dz/l*.4+1)/2:.75,face=lerp(PAQ.behind,1,ss(.1,.7,fc)),r=Math.max(PAQ.ref,d)/PAQ.ref,g=PAQ.near*Math.pow(r,-PAQ.roll)*lerp(.65,1,face)*(1-.6*v.oc)*(1-PAQ.wind*wd)*(v.sh=h[3]/sum),f=clamp(15000*Math.exp(-d/PAQ.air)*face*(1-.86*v.oc)*(1-.42*wd),420,15000);
+  S(v.g.gain,g,.09);S(v.lp.frequency,f,.09);S(v.hp.frequency,40+Math.min(130,d*.7),.2);S(v.se.gain,v.sh*.62*Math.pow(r,-.6)*(1-.3*v.oc)*(1-PAQ.wind*.8*wd),.15);PAs.g=Math.max(PAs.g,g);if(h==top[0])PAs.f=f;
   _ld.set(dx,q[1]-p.y-1.6,dz).normalize();const X=_ld.dot(_lr),Y=_ld.dot(_lu),Z=_ld.dot(_lf),n=v.p;if(n.positionX){S(n.positionX,X*2,.05);S(n.positionY,Y*2,.05);S(n.positionZ,Z*2,.05)}else n.setPosition(X,Y,Z)}
  /* shut in the cabin, the mountain is outside */const cb=RL&&RL.g&&RL.i>=0&&RL.i<4?1-(RL.door||0):0;S(A.cab.frequency,lerp(20000,520,Math.min(1,cb*1.3)),.15);S(A.dry.gain,lerp(1,.4,cb),.15);S(A.cw.gain,PAQ.wet*lerp(1,.3,cb)*(lob?.3:1),.2);S(A.pk.gain,RL&&RL.i>=0&&RL.i<4&&HI.l>0?PAQ.pocket:0,.5)}
 function setSpk(on){spkOn=on?1:0;store.set('spk',spkOn);$('spA').setAttribute('aria-pressed',!!on);$('spB').setAttribute('aria-pressed',!on);document.body.classList.toggle('quiet',!on);if(!CITY){if(on){audio();musicOn()}else musicOff()}}
