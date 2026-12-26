@@ -72,7 +72,7 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 | L2 + left stick forward or back | Nose or tail butter | | |
 | L1 / R1 | | Grab, picked with the right stick | |
 
-**Spins** are set before takeoff. Wind the right stick one way, then flick it the other way at the lip: wind right, spin left. The longer you wind up, the more you spin.
+**Spins** are set before takeoff. Wind the right stick one way, then flick it the other way at the lip: wind right, spin left. The longer you wind up, the more you spin. How long you hold R2 sets the jump: a quick tap is enough for a 180, a quarter load for a 360, half to clear a small kicker, and a full load for the biggest gaps.
 
 **Flips** are on the left stick. Hold it forward into the jump and flick it back for a big backflip, two or three times round with enough air. Push it back gently for one slow backflip. Do the opposite for front flips.
 
