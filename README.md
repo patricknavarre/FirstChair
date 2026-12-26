@@ -115,6 +115,10 @@ Players' browsers connect directly to each other with WebRTC, so people in a roo
 
 `sfx/tree.mp3` is an original recording that plays for each tree you pass close to. It starts early so its loudest moment lands as the trunk goes by, on that side, and neighbouring trees never share a pitch. The settings are in `TREE` in `index.html`: `level`, `reach` (how close counts, in metres) and `near` and `wide` (how far the pitch moves, in semitones).
 
+## Hitting steel
+
+`sfx/shin.mp3` is an original recording for a leg meeting a rail, a pipe or the metal edge of a box. Hard hits are loud, a knock on the way past is quiet. Turn it with `SHIN.level` in `index.html`.
+
 ## The speakers
 
 On the snow the music comes out of real places: poles down every run, each a source with its own distance, direction and air loss, with a soft echo off the mountain behind them. They are lined up in time and the nearest one owns the sound, so the beat only lands once. The settings are in `PAQ` in `index.html`: `near` (level by a speaker), `roll` (how fast it fades with distance), `air` (how far the highs carry), `own` (how firmly the nearest speaker takes over), `wet` (the mountain's answer), `wind` (how much speed masks it) and `bend` (pitch bend as you pass).
