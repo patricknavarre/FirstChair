@@ -90,7 +90,7 @@ With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slo
 
 **On the big jumps** the rider checks his speed between hits, so hands off lands you just past the knuckle. Tuck to go deeper, and load and release R2 at the lip to go higher.
 
-**Rails** are physics, with nothing pulling you on. The ramps stop short, so you line up straight, come in around 25 mph, load R2 and let go at the lip. Your sideways drift, spin and speed all come onto the rail with you: too crooked and you slide off the side, too low and you catch the nose, too much speed or pop and you overshoot. On the rail you are a weight balanced over a narrow support. Lean against the tip with the right stick, a little. Steel is quick and twitchy, boxes are wide and slippery, logs drag.
+**Rails** are physics, with nothing pulling you on. The ramps stop short, so you line up straight, come in around 25 mph, load R2 and let go at the lip. Your sideways drift, spin and speed all come onto the rail with you: too crooked and you slide off the side, too low and you catch the nose, too much speed or pop and you overshoot. You can also hit them from the side: come in on a slant, pop just before it, and the board slides up on top. Cross too fast and you tap it and carry on over. On the rail you are a weight balanced over a narrow support. Lean against the tip with the right stick, a little. Steel is quick and twitchy, boxes are wide and slippery, logs drag.
 
 ## Full screen on a phone
 
