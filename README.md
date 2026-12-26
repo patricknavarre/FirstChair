@@ -42,8 +42,9 @@ A racer who goes down lets out the Wilhelm scream, from [Freesound sound 64940](
 | Keyboard | Phone, held sideways | What it does |
 |---|---|---|
 | ← → or A / D | Stick | Steer, or spin in the air |
-| ↑ or W | Stick up, △ | Tuck. In the air, the stick front flips |
-| ↓ or S | Stick down | Brake, or backflip in the air |
+| ↑ or W | Stick up, △ | Tuck. In the air, the stick goes over the nose |
+| ↓ or S | Stick down | Brake, or over the tail in the air |
+| B + ← or → in the air | | Backflip or front flip |
 | Z / X | L1 / R1 | Twist your upper body. Hold to spin on rails |
 | ⌘ or Space | ✕ | Hold to load your legs, let go to jump |
 | B + ↓ or ↑ | ○ + stick down or up | Tail or nose manual |
@@ -63,7 +64,7 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 
 | Control | On snow | In the air | On rails |
 |---|---|---|---|
-| Left stick | Carve, forward to tuck, back to brake | Back or forward to flip | Rotate |
+| Left stick | Carve, forward to tuck, back to brake | Flips, see below | Rotate |
 | Right stick | Moves the rider: sideways winds up for a spin, back and forward shifts his weight. Against a carve, it kicks the tail out and sprays snow | Points the board left or right, tweaks the nose up or down; with L1 or R1, picks the grab | Lean |
 | R2 | Hold to load, let go to jump | | Hold, let go to jump off |
 | L2 + right stick back or forward | Tail or nose manual | | |
@@ -74,7 +75,7 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 
 **Spins** are set before takeoff. Wind the right stick one way, then flick it the other way at the lip: wind right, spin left. The longer you wind up, the more you spin. How long you hold R2 sets the jump: a quick tap is enough for a 180, a quarter load for a 360, half to clear a small kicker, and a full load for the biggest gaps.
 
-**Flips** are on the left stick. Hold it forward into the jump and flick it back for a big backflip, two or three times round with enough air. Push it back gently for one slow backflip. Do the opposite for front flips.
+**Flips** are on the left stick. Load R2, hold the stick one way into the jump, and flick it the other way as you let go. The rider goes over the way you throw it. Side to side takes him over his heels or toes: in regular, right to left is a backflip and left to right is a front flip, and riding switch they swap. Back to front goes over the nose (a tamedog), front to back over the tail (a wildcat). On skis, side to side is a lincoln loop. A big load with about two seconds of air makes it a double, three a triple. Holding the stick gently forward or back in the air gives one slow flip.
 
 **Grabs**, by right stick direction while holding L1 or R1: forward nose, forward right japan, right method, back right stalefish, back tail, back left truck driver, left mute, forward left crail. Centred, L1 is a melon and R1 an indy.
 
