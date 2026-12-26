@@ -1495,7 +1495,7 @@ function buildPeak(){if(topBuilt)return;topBuilt=true;const was=TOP;TOP=true;con
  /* summit cairn and flag, and where it ends */
  const mt=c=>new T.MeshStandardMaterial({color:c,roughness:.7,side:T.DoubleSide}),put=(g,m,x,y,z)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;topG.add(o)};{const x=TP.cx(4)-5,y=TP.g(x,4);put(new T.CylinderGeometry(.04,.05,4,8),mt(0x24282b),x,y+2,-4);put(new T.PlaneGeometry(1.7,1),mt(0xf2541b),x+.88,y+3.4,-4);for(let i=0;i<6;i++)put(rg,rm,x+Math.sin(i)*.8,y+.1,-4+Math.cos(i)*.8)}
  {const s=TP.s1,x=TP.cx(s),w=30,y=TP.g(x,s),m=mt(0xe2341d),f=new T.MeshStandardMaterial({map:sign('SPEED TRAP',w,2.4,'#e2341d','#fff',80),roughness:.6});for(const e of[-1,1])put(new T.CylinderGeometry(.5,.6,11,14),m,x+e*w/2,y+4.5,-s);put(new T.BoxGeometry(w+1,2.4,.6),[m,m,m,m,f,f],x,y+9.6,-s)}
- buildGond();buildLobby();spkRun(topG,SPL.peak,30,2400,145,TPK.cx,q=>TPK.hw(q)+5,TPK.g);for(const[x,q]of TPK.ST)spkPole(topG,SPL.peak,x+(x<TPK.cx(q)?11:-11),q+16,TPK.g(x+(x<TPK.cx(q)?11:-11),q+16),TPK.cx(q));SPL.peak.push([TPK.ST[2][0],TPK.ST[2][2]+4.4,-TPK.ST[2][1]+3,1]);buildBigK();buildTopTrees();buildPeakLights();topG.traverse(o=>{for(const m of[].concat(o.material||[]))floodlit(m);if(o.material?.isMeshStandardMaterial)o.material.envMapIntensity=WX[wx].env});grid=g0;TOP=was;buildVen(VENS.ms);{const g1=grid,t1=TOP,p1=TP;grid=topGrid;TOP=true;TP=TPK;buildVillage();buildVChair();grid=g1;TOP=t1;TP=p1}SPL.both=[...SPL.peak,...VENS.ms.spk,...VIL.spk]}
+ buildGond();buildLobby();spkRun(topG,SPL.peak,30,2400,145,TPK.cx,q=>TPK.hw(q)+5,TPK.g);for(const[x,q]of TPK.ST)spkPole(topG,SPL.peak,x+(x<TPK.cx(q)?11:-11),q+16,TPK.g(x+(x<TPK.cx(q)?11:-11),q+16),TPK.cx(q));SPL.peak.push([TPK.ST[2][0],TPK.ST[2][2]+4.4,-TPK.ST[2][1]+3,1]);buildBigK();buildTopTrees();buildPeakLights();topG.traverse(o=>{for(const m of[].concat(o.material||[]))floodlit(m);if(o.material?.isMeshStandardMaterial)o.material.envMapIntensity=WX[wx].env});grid=g0;TOP=was;buildVen(VENS.ms);{const g1=grid,t1=TOP,p1=TP;grid=topGrid;TOP=true;TP=TPK;buildVillage();buildLowLights();buildVChair();grid=g1;TOP=t1;TP=p1}SPL.both=[...SPL.peak,...VENS.ms.spk,...VIL.spk]}
 function setTop(on){const v=on&&on.venue?on:null,w=on=='w'||!!v&&v.home==2;on=!!on;const W_=on&&w&&!v;if(TOP==on&&WOLF==W_&&VEN==v)return;if(v){if(w)buildWolf();if(v.id=='ms')buildPeak();buildVen(v)}VEN=null;WOLF=false;TP=v||(w?WP:TPK);if(W_){TOP=WOLF=true;buildWolf()}else if(on&&!v)buildPeak();TOP=on;VEN=v;const pk_=on&&!w&&(!v||v.id=='ms');for(const q of Object.values(VENS))if(q.G)q.G.visible=q==v||pk_&&q.id=='ms';topG.visible=pk_;wolfG.visible=on&&w;if(wolfG.near)wolfG.near.visible=!v;mtn.visible=(!on||!w)&&!CITY;SK=v?{x:v.x0,hw:v.W,start:v.start,end:v.s1}:SKD;G.top=false;liftMenu();if(on){KICK=[];RAIL=v?v.rails:[];gates=[];grid=v?v.grid:w?wolfGrid:topGrid}else{const S_=CITY?C:MT;KICK=S_.K;RAIL=S_.R;gates=S_.gates;grid=S_.grid}}
 let topV=0,topIn=0;
 function startPeak(at=0){if(CITY)return;const b=$('peak');b.textContent='Climbing…';setTimeout(()=>{b.textContent='Drop in at the summit';startRun(null,3);setTop(true);G.top=true;G.ct=0;CR=PC;gateG.visible=false;topV=0;const s=6,n=aiOn&&!LOB.on?aiN:0,L=[];for(let i=0;i<=n;i++)L.push((i-n/2)*2.3);const mine=L.splice(L.length>>1,1)[0]||0;for(let i=0;i<n;i++){const a=new Racer(i);a.reset(L[i]);a.pose(.016);AIS.push(a)}pu.safe=0;P.p.set(cx(s)+mine,0,-s);P.p.y=H(P.p.x,s);P.yaw=0;camSnap=true},30)}
@@ -2085,18 +2085,21 @@ document.addEventListener('visibilitychange',()=>{if(wkL)awake()});document.addE
 /* Every lamp on the hill is a row in a small texture. The snow, trees and riders look up the lamps on either side of them and add their
    light, so the whole run can be lit without the engine carrying a hundred lights */
 const FL={d:42,s0:-20,n:64,h:11.5},HL=[],SPK=[],uGp=[0,1,2,3].map(()=>new T.Vector3(0,-1e4,0)),uGc=[0,1,2,3].map(()=>new T.Color(0));
-const flT=new T.DataTexture(new Float32Array(FL.n*2*4*4),FL.n*2,4,T.RGBAFormat,T.FloatType),UF={uNt:{value:0},uFm:{value:0},uFl:{value:flT},uGp:{value:uGp},uGc:{value:uGc}};
+const flT=new T.DataTexture(new Float32Array(FL.n*2*4*5),FL.n*2,5,T.RGBAFormat,T.FloatType),UF={uNt:{value:0},uFm:{value:0},uFl:{value:flT},uGp:{value:uGp},uGc:{value:uGc}};
 /* ---------- night lights on Mammoth ----------
    Tall masts, one about every 66 m, swapping sides, with a second one only where the run is very wide or splits round the shoulder.
    Each lights a pool and there is dark between them. FM.pow is how bright, FM.d how far apart */
-const FM={d:66,h:15.5,pow:1.15,wide:44,s1:2470,L:[]};
+const FM={d:66,h:15.5,pow:1.15,wide:44,s1:2470,L:[],vh:8.6,vp:1150,px:-1960,glow:[]};
+/* one lamp in the table the snow reads. Below the lodge the park and the village lie side by side, so the park has a row of its own */
+const lampCell=s=>Math.floor((s-FL.s0)/FM.d+.34);
+function setLamp(L,i,q,x,s,e,w,c,h,g){const A=flT.image.data,y=g(x,s),r=x>FM.px&&s>2300?s<2580?[3,4]:[4]:[3];for(const k of r)A.set([x,y+h,-s,-e*(Math.floor(w)+(c?.5:0))],(k*FL.n*2+i*2+q)*4);L.push([x,y,s,-e,c]);solid(x,s,h>10?.26:.14,h);flT.needsUpdate=true}
 const FLG=`uniform float uNt,uFm;uniform highp sampler2D uFl;uniform vec3 uGp[4],uGc[4];
 vec3 flood(vec3 w,vec3 n,float sh){vec3 c=vec3(0.);if(uNt<=0.)return c;
  for(int i=0;i<4;i++){vec3 d=uGp[i]-w;float r=length(d);if(r<9.)c+=uGc[i]*exp(-r*1.15)*mix(.35+.65*max(dot(n,d/max(r,.01)),0.),1.,sh);}
  float rn=length(uGp[0]-w);
  /* Mammoth: one lamp or two to a stretch, thrown across the run and a little down it */
- if(uFm>0.){float k=floor((-w.z-(${FL.s0.toFixed(1)}))/${FM.d.toFixed(1)});
-  for(int i=-1;i<3;i++)for(int q=0;q<2;q++){int id=int(k)+i;if(id<0||id>=${FL.n})continue;vec4 L=texelFetch(uFl,ivec2(id*2+q,3),0);if(L.w==0.)continue;
+ if(uFm>0.){int row=w.x>${FM.px.toFixed(1)}&&-w.z>2400.?4:3;float k=floor((-w.z-(${FL.s0.toFixed(1)}))/${FM.d.toFixed(1)});
+  for(int i=-1;i<3;i++)for(int q=0;q<2;q++){int id=int(k)+i;if(id<0||id>=${FL.n})continue;vec4 L=texelFetch(uFl,ivec2(id*2+q,row),0);if(L.w==0.)continue;
    vec3 d=L.xyz-w;float r2=dot(d,d);float a=1.-r2/7900.;if(a<=0.)continue;vec3 l=d*inversesqrt(r2);
    float nl=dot(n,l);nl=mix(max(nl*.6+.4,0.)*.75,max(nl,0.),sh);if(nl<=0.)continue;
    float sp=.16+.84*smoothstep(.15,.93,dot(-l,normalize(vec3(sign(L.w)*.78,-.6,-.28))));
@@ -2146,11 +2149,12 @@ function buildPeakLights(){const A=flT.image.data,L=FM.L,K=TPK,rnd=i=>{const v=M
  const line=(x,s)=>{const[a,b,c]=K.ST;for(const[p,q]of[[a,b],[b,c]]){const dx=q[0]-p[0],ds=q[1]-p[1],t=clamp(((x-p[0])*dx+(s-p[1])*ds)/(dx*dx+ds*ds),0,1);if(Math.hypot(x-p[0]-dx*t,s-p[1]-ds*t)<8)return true}return K.ST.some(q=>Math.hypot(x-q[0],s-q[1])<28)};
  const bad=(x,s,e,hl,own)=>{if(K.CL.some(c=>s>c[0]-5&&s<c[0]+c[1]+6)||K.laneD(x,s)<9||line(x,s)||L.some(o=>Math.hypot(o[0]-x,o[2]-s)<24))return 1;if(hl.some(q=>q[1]==e&&s>q[0]-14&&s<q[0]+q[2]+16))return 1;if((own?K.off1(x,s):K.off2(x,s))<1.2)return 1;
   for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((grid.get(gk(x+a*4,s+b*4))||[]).some(o=>Math.hypot(o[0]-x,o[1]-s)<o[2]+1.8))return 1;return 0};
- const cell=s=>Math.floor((s-FL.s0)/FM.d+.34),lamp=(i,q,x,s,e,w,c)=>{const y=K.g(x,s);A.set([x,y+FM.h,-s,-e*(Math.floor(w)+(c?.5:0))],(3*FL.n*2+i*2+q)*4);L.push([x,y,s,-e,c]);solid(x,s,.26,FM.h)};
+ const cell=lampCell,lamp=(i,q,x,s,e,w,c)=>setLamp(L,i,q,x,s,e,w,c,FM.h,K.g);
  const put=(i,q,cx_,hw_,hl,pref,own,at)=>{if(A[(3*FL.n*2+i*2+q)*4+3])return true;const s0=at??FL.s0+(i+.5)*FM.d+(rnd(i+q*40)-.5)*7;for(const ds of[0,5,-5,9,-9])for(const e of[pref,-pref])for(const o of[1.6,4]){const s=s0+ds,x=cx_(s)+e*(hw_(s)+o);if(s<7||s>FM.s1||bad(x,s,e,hl,own))continue;lamp(i,q,x,s,e,(2100+hw_(s)*62)*(.88+.24*rnd(i*3+q)),rnd(i*7+q*3)<.3?1:0);return true}return false};
  /* one beside every big kicker, and one at each end of the village chair */for(const q of K.BK)put(cell(q.s+q.L-6),1,K.cx,K.hw,K.HL,-q.e,0,q.s+q.L-6);for(const[x,s,e]of[[VL.x+13,VL.s1-8,1],[VL.x-13,VL.s0+4,-1]])lamp(cell(s),0,x,s,e,4300,0);
  let miss=0;for(let i=0;i<FL.n;i++){const s=FL.s0+(i+.5)*FM.d;if(s<7||s>FM.s1)continue;const e=i%2?1:-1;if(!put(i,0,K.cx,K.hw,K.HL,e,0))miss++;if(K.on2(s)&&s>K.LN[0].b&&K.off1(K.cx2(s),s)>14)put(i,1,K.cx2,()=>K.hw2,K.HB,-e,1);else if(K.hw(s)>=FM.wide)put(i,1,K.cx,K.hw,K.HL,-e,0)}FM.miss=miss;flT.needsUpdate=true;
- const G_=FM.G=new T.Group();topG.add(G_);const st=new T.MeshStandardMaterial({color:0x59636a,metalness:.55,roughness:.55}),dk=new T.MeshStandardMaterial({color:0x15181b,roughness:.6}),M=new T.Matrix4(),Q=new T.Quaternion(),up=V(0,1,0),H=FM.h;
+ masts(L)}
+function masts(L){const G_=new T.Group();topG.add(G_);const st=new T.MeshStandardMaterial({color:0x59636a,metalness:.55,roughness:.55}),dk=new T.MeshStandardMaterial({color:0x15181b,roughness:.6}),M=new T.Matrix4(),Q=new T.Quaternion(),up=V(0,1,0),H=FM.h;
  const inst=(g,m,l,fn,sh)=>{const I=new T.InstancedMesh(g,m,l.length);l.forEach((p,i)=>{fn(p);I.setMatrixAt(i,M)});I.frustumCulled=false;I.castShadow=!!sh;G_.add(I);return I};
  /* a tapered steel mast on a concrete foot, orange pad at rider height, a crossarm, four heads */
  inst(new T.CylinderGeometry(.1,.23,H+1.4,12),st,L,p=>M.makeTranslation(p[0],p[1]+H/2-.5,-p[2]),1);
@@ -2160,9 +2164,22 @@ function buildPeakLights(){const A=flT.image.data,L=FM.L,K=TPK,rnd=i=>{const v=M
  const heads=L.flatMap(p=>[-1.45,-.5,.5,1.45].map(z=>[...p,z])),hq=p=>{Q.setFromEuler(new T.Euler(0,(p[3]>0?0:Math.PI)+p[3]*(.3+p[5]*.12),-.62,'YXZ'));M.compose(V(p[0]+p[3]*.34,p[1]+H+.12,-p[2]+p[5]),Q,V(1,1,1))};
  inst(new T.BoxGeometry(.24,.5,.72),dk,heads,hq);inst(new T.BoxGeometry(.03,.4,.62).translate(.135,0,0),poleOn,heads,hq);
  /* the glare, and the beam where it catches the frost in the air */
- const hg=new T.BufferGeometry();hg.setAttribute('position',new T.Float32BufferAttribute(L.flatMap(l=>[l[0]+l[3]*.5,l[1]+H+.1,-l[2]]),3));hg.setAttribute('c',new T.Float32BufferAttribute(L.flatMap(l=>l[4]?[.74,.87,1]:[1,.83,.6]),3));const hp=FM.hp=new T.Points(hg,haloM);hp.frustumCulled=false;G_.add(hp);
- FM.cone=inst(new T.CylinderGeometry(.6,11,24,20,1,true).translate(0,-12,0).rotateZ(.85),coneM,L,l=>{Q.setFromAxisAngle(up,l[3]>0?.3:Math.PI-.3);M.compose(V(l[0]+l[3]*.45,l[1]+H,-l[2]),Q,V(1,1,1))});peakNight()}
-function peakNight(){UF.uFm.value=TOP&&!WOLF?FM.pow:0;if(FM.hp)FM.hp.visible=FM.cone.visible=night}
+ const hg=new T.BufferGeometry();hg.setAttribute('position',new T.Float32BufferAttribute(L.flatMap(l=>[l[0]+l[3]*.5,l[1]+H+.1,-l[2]]),3));hg.setAttribute('c',new T.Float32BufferAttribute(L.flatMap(l=>l[4]?[.74,.87,1]:[1,.83,.6]),3));const hp=new T.Points(hg,haloM);hp.frustumCulled=false;G_.add(hp);
+ const co=inst(new T.CylinderGeometry(.6,11,24,20,1,true).translate(0,-12,0).rotateZ(.85),coneM,L,l=>{Q.setFromAxisAngle(up,l[3]>0?.3:Math.PI-.3);M.compose(V(l[0]+l[3]*.45,l[1]+H,-l[2]),Q,V(1,1,1))});FM.glow.push(hp,co);peakNight()}
+function peakNight(){UF.uFm.value=TOP&&!WOLF?FM.pow:0;for(const o of FM.glow)o.visible=night}
+/* the park gets the same masts, outside the fence, with one more across from each kicker. The street gets short warm lamps between the houses */
+function buildLowLights(){const v=VENS.ms,g=v.g,A=flT.image.data,L=[],S=[],hit_=(x,s,m)=>{for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((grid.get(gk(x+a*4,s+b*4))||[]).some(o=>Math.hypot(o[0]-x,o[1]-s)<o[2]+m))return true;return false},used=(k,i,q)=>A[(k*FL.n*2+i*2+q)*4+3];
+ const put=(s0,q,pref,w)=>{const i=lampCell(s0);if(used(4,i,q))return true;for(const e of[pref,-pref])for(const ds of[0,3,-3,6,-6])for(const o of[5.6,8.8,11.5]){const s=s0+ds,x=v.cx(s)+e*(v.W+o);if(hit_(x,s,1.1)||L.some(p=>Math.hypot(p[0]-x,p[2]-s)<20)||s>v.s1-56&&o<8||e<0&&s>v.s1+4)continue;setLamp(L,i,q,x,s,e,w,Math.sin(i*5.3+q*2)>.45?1:0,FM.h,g);return true}return false};
+ FM.pm=0;v.jumps.forEach((j,k)=>{if(!put(v.s0+j[0]+j[1]+8,1,k%2?1:-1,3600))FM.pm++});for(let i=lampCell(2612);;i++){const s=FL.s0+(i+.5)*FM.d;if(s>v.s1+34)break;const n=L.find(p=>Math.abs(p[2]-s)<34);if(!put(s,0,n?Math.sign(v.x0-n[0]):i%2?1:-1,3500))FM.pm++}
+ /* the flat at the lodge, and the way over to the village */for(const[x0,s0,e]of[[v.x0+33,2532,1],[TPK.vx(2612)-20,2612,-1],[TPK.vx(2712)+20,2712,1]])for(const d of[0,5,-5,9]){const s=s0+d;if(hit_(x0,s,1.1))continue;const i=lampCell(s),r=x0>FM.px?4:3,q=used(r,i,0)?1:0;if(used(r,i,q))continue;setLamp(L,i,q,x0,s,e,3400,0,FM.h,TPK.g);break}
+ masts(L);
+ /* the street */const V_=VIL,cr=(x,s)=>{const u=x-V_.X0;if(V_.rails.some(q=>Math.abs(u-q[1])<2.4&&s>q[0]-18&&s<q[0]+q[2]+14))return true;return V_.B.some(q=>Math.abs(x-q.x)<q.w+(q.bank?3:.7)&&s>q.s-(q.bank?q.R+1:1.5)&&s<q.s+q.L+2)||hit_(x,s,1.4)};FM.vm=0;
+ for(let i=lampCell(V_.S0+4);;i++){const c=FL.s0+(i+.5)*FM.d;if(c>V_.S0+672)break;for(const q of[0,1]){if(used(3,i,q))continue;const e0=(i+q)%2?1:-1,s0=c+(q?14:-17);let ok=0;for(const ds of[0,3,-3,6,-6,9,-9])for(const e of[e0,-e0])for(const a of[9,10.4,7.6,12,14,21.5]){if(ok)break;const s=s0+ds,x=V_.X0+e*a;if(cr(x,s)||S.some(p=>Math.hypot(p[0]-x,p[2]-s)<17))continue;setLamp(S,i,q,x,s,e,FM.vp,0,FM.vh,V_.snow);ok=1}if(!ok)FM.vm++}}
+ FM.pl=L;FM.vl=S;const G_=new T.Group(),h=FM.vh,mt=(c,o)=>new T.MeshStandardMaterial({color:c,roughness:.6,...o}),ir=mt(0x1d2529,{metalness:.5}),lit=new T.MeshBasicMaterial({color:0xffd59a}),M=new T.Matrix4(),R=new T.Matrix4();topG.add(G_);
+ const inst=(g,m,sh)=>{const I=new T.InstancedMesh(g,m,S.length);S.forEach((p,i)=>I.setMatrixAt(i,M.makeTranslation(p[0],p[1],-p[2]).multiply(R.makeRotationY(p[3]>0?0:Math.PI))));I.frustumCulled=false;I.castShadow=!!sh;G_.add(I);return I};
+ const W0=0xffffff,parts=[[new T.CylinderGeometry(.07,.11,h+.9,10).translate(0,h/2-.1,0),W0],[new T.CylinderGeometry(.2,.26,.9,10).translate(0,.25,0),W0],[GB(1.1,.07,.07,.5,h+.2,0),W0],[new T.CylinderGeometry(.03,.03,.3,6).translate(.95,h+.05,0),W0],[new T.ConeGeometry(.36,.26,12).translate(.95,h-.12,0),W0]];inst(fuse(parts),ir,1);
+ const bulb=inst(new T.SphereGeometry(.17,12,8).translate(.95,h-.33,0),lit);inst(new T.SphereGeometry(.165,12,8).translate(.95,h-.33,0),mt(0xe9e4d6));
+ const hg=new T.BufferGeometry();hg.setAttribute('position',new T.Float32BufferAttribute(S.flatMap(l=>[l[0]+l[3]*.95,l[1]+h-.35,-l[2]]),3));hg.setAttribute('c',new T.Float32BufferAttribute(S.flatMap(()=>[.62,.47,.29]),3));const hp=new T.Points(hg,haloM);hp.frustumCulled=false;G_.add(hp);FM.glow.push(bulb,hp);peakNight()}
 
 function buildLights(){const A=flT.image.data,poles=[];
  const place=(row,i,q,x,s,w)=>{for(let j=0;j<5;j++){const c=(grid.get(gk(x,s))||[]).some(o=>Math.hypot(o[0]-x,o[1]-s)<o[2]+1.6);if(!c)break;s+=2.2}if(Math.abs(x-liftX(s))<9||liftNear(x,s))return;const y=ground(x,s),h=FL.h;A.set([x,y+h,-s,w],(row*FL.n*2+i*2+q)*4);HL.push([x,y+h,-s,(i+q)%2,q?-1:1]);poles.push([x,y,s,q?-1:1]);solid(x,s,.3,h)};

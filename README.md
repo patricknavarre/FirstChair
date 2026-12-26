@@ -122,7 +122,7 @@ At the Main Lodge on Mammoth the run splits: straight on is the park, left is th
 
 Five big kickers sit on the summit run: below the summit, in the couloir, below it, on the wall and on the big drop. Each has a dyed lip, a gap dug out of the snow and a down ramp to land on, with room to go round. Their sizes are in `BK` in `index.html`.
 
-At night, tall masts light the summit run in pools with dark between. `FM.pow` is how bright they are and `FM.d` is how far apart.
+At night, tall masts light the summit run in pools with dark between, and carry on down the park with a pair at each kicker. The village street has short warm lamps between the houses. `FM.pow` is how bright all of it is, `FM.d` is how far apart the masts stand, and `FM.vp` is the street lamps alone.
 
 ## The wind
 
