@@ -29,6 +29,7 @@ A racer who goes down lets out the Wilhelm scream, from [Freesound sound 64940](
 - **Mammoth**: a world of its own, inspired by the real mountain (unofficial, on terrain made for the game). Take the gondola from Main Lodge past McCoy Station to the summit, then drop off the Peak. At the summit you see yourself arrive through the eyes of the liftie. The run sweeps across a wide face with side hits all the way down, splits around the couloir (take the wide shoulder instead), and has two cuts straight through the trees that are quicker if you don't hit one
 - **Skis or snowboard**: pick either in the menu. Same physics, with poles you plant and push with
 - **Wolf Creek**: a third world, inspired by the real ski area in Colorado (unofficial, simplified and steeper). Four runs off the Treasure Stoke chair: Glory Hole, Tranquility, Alberta Face and Treasure Falls. Each run is timed, with your best kept
+- **The Main Park** is part of Mammoth: ride from the summit, cross the flat at Main Lodge and go under the DROP IN gate, or turn right for the gondola. At the bottom, wait for the chair back up the park or press Create for the gondola to the summit
 - **Mammoth slopestyle**: a contest course with four rows of rails and boxes and four kickers with 60 to 70 ft gaps and steep landings, ending on the money booter, judged out of 100 in front of a crowd
 - **Wolf Creek slopestyle**: 60, 65 and 70 ft kickers and four rows, with logs, a culvert and a barn wall
 - **Boardercross** on both mountains: banked bends, rollers and tables against the AI racers
