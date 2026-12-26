@@ -95,6 +95,8 @@ With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slo
 
 **Rails** are physics, with nothing pulling you on. The ramps stop short, so you line up straight, come in around 25 mph, load R2 and let go at the lip. Your sideways drift, spin and speed all come onto the rail with you: too crooked and you slide off the side, too low and you catch the nose, too much speed or pop and you overshoot. You can also hit them from the side: come in on a slant, pop just before it, and the board slides up on top. Cross too fast and you tap it and carry on over. On the rail you are a weight balanced over a narrow support. Lean against the tip with the right stick, a little. Steel is quick and twitchy, boxes are wide and slippery, logs drag.
 
+**Coming in crooked or too fast** never throws you upward. If you are slow or straight enough the board turns onto the rail and rides it. If not, it slides flat across the top and off the far side.
+
 ## Full screen on a phone
 
 On Android and iPad, the first button that starts a run fills the screen, and the button with four corners turns it on and off. iPhones only allow it for games opened from the Home Screen: in the browser, tap Share, then Add to Home Screen, and open First chair from the new icon.
