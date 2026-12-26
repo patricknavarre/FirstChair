@@ -968,7 +968,7 @@ function step_(dt){const g=9.81,p=P.p,v=P.v;const kx=K.r-K.l+ax;let inp=clamp(kx
   const pow=clamp(off/8,0,1),dr=(pace(p.x,s,sp,f.y)+(TOP&&!WOLF&&!VEN?lerp(.0062,.0041,P.tuck):CITY?lerp(.0021,.0014,P.tuck):inPark(p.x,s)?lerp(.0038,.0026,P.tuck):lerp(.0030,.0020,P.tuck))*sp*sp+Math.max(0,sp-(TOP&&!WOLF&&!VEN?68:38))*.3+.2+pow*(1.1+sp*.075)+P.brake*(P.stop?24:13)+Math.abs(P.steer)*sp*(TOP&&!WOLF&&!VEN?.085:.05)+kA*kA*(SLASH.scrub+sp*.06)+Math.abs(Math.sin(P.spin))*1.6);const L=v.length();if(L>0)v.multiplyScalar(Math.max(0,L-dr*dt)/L);
   if(sp<6&&!brk)v.addScaledVector(f,(tk?4:1.6)*dt);if(!brk&&f.y<-.04)v.addScaledVector(f,(tk?4.2:3)*clamp(-f.y*6,0,1)*(1-ss(9,TOP&&!WOLF&&!VEN?26:CITY?25:23,sp))*(1-Math.min(1,Math.abs(P.steer)*.6))*dt);
   P.lean=damp(P.lean,clamp(turn*sp*.044*(1-.6*bA)+P.kick*.16+wob*1.1,-.95,.95),9,dt);
-  let pop=0;if(K.j)P.load=Math.min(1,P.load+dt*LOAD.rate);else if(P.load>0){pop=popOf(P.load)*railPop()*(TOP&&!WOLF&&!VEN&&!inPark(p.x,s)?.55:1);P.load=0}
+  let pop=0;if(K.j)P.load=Math.min(1,P.load+dt*LOAD.rate);else if(P.load>0){pop=popOf(P.load)*railPop()*(TOP&&!WOLF&&!VEN&&!inPark(p.x,s)?lerp(1,.78,P.load):1);P.load=0}
   vn=v.dot(n);p.addScaledVector(v,dt);const h=H(p.x,-p.z),n2=normalAt(p.x,-p.z).clone(),sep=v.dot(n2);
   if(pop){v.addScaledVector(n,-Math.min(0,vn)).addScaledVector(n,pop);p.y=Math.max(p.y,h+.03);P.ground=false;P.pop=1;P.airT=0;if(P.btT)butterEnd();P.btA=0;freshU=freshD=0;P.sv=windUp(2);P.lip=1;launch(.5);takeTwist();J.uf=Math.abs(J.uy)<.3?1:0;hit(.35,260,.12)}
   else if(p.y>h&&(sep>.16||p.y-h>.5)){P.ground=false;P.airT=0;P.tk=0;J.pr=0;P.btA=0;freshU=freshD=0;P.sv=windUp(1.2);P.lip=sep>1.2&&(sep>3||lipAhead())?1:0;if(P.lip)launch(1);takeTwist();J.uf=Math.abs(J.uy)<.3?1:0}
