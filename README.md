@@ -119,7 +119,7 @@ Players' browsers connect directly to each other with WebRTC, so people in a roo
 
 `sfx/shin.mp3` is an original recording for a leg meeting a rail, a pipe or the metal edge of a box. Hard hits are loud, a knock on the way past is quiet. Turn it with `SHIN.level` in `index.html`.
 
-`sfx/slide.mp3` is an original recording of the hit and first moment of a slide, for landing on a steel rail or pipe at speed. `ZIP.level` sets how loud it is and `ZIP.fast` how fast counts, in metres a second. Slower landings use the four `rail` hits.
+`sfx/slide-medium.mp3` and `sfx/slide-quick.mp3` are original recordings of the hit and the start of a slide, for landing on a steel rail or pipe with speed. Medium runs from about 13 mph, quick takes over around 30, and in between either can play. `ZIP` in `index.html` holds the level and the speeds. Slower landings use the four `rail` hits.
 
 ## Falling
 
