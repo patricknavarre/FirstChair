@@ -116,6 +116,14 @@ Players' browsers connect directly to each other with WebRTC, so people in a roo
 
 At the Main Lodge on Mammoth the run splits: straight on is the park, left is the village. Everything along its street rides. Snow drifts lead up on to the roofs, the roofs are spaced so you can jump from one to the next, and the deck railings run level and then down the steps. There are street rails that go down, up and over, and a hotel and a village hall to drop off the end of. Walls are solid. It is also in the free ride drop list.
 
+**The village chair** starts on the flat below the last house. Follow the sign to the right, ride in and it takes you back up over the roofs to the top of the street. Create or U takes the gondola to the summit instead.
+
+## Big kickers and night lights on Mammoth
+
+Five big kickers sit on the summit run: below the summit, in the couloir, below it, on the wall and on the big drop. Each has a dyed lip, a gap dug out of the snow and a down ramp to land on, with room to go round. Their sizes are in `BK` in `index.html`.
+
+At night, tall masts light the summit run in pools with dark between. `FM.pow` is how bright they are and `FM.d` is how far apart.
+
 ## The wind
 
 `sfx/wind.mp3` is an original recording and the background of every mountain. It is stronger up high, softer in the trees and the valley, up in a storm, and shut out by the gondola doors. Turn it with `WIND.level` in `index.html`. To swap it, run `python3 tools/make_wind_loop.py your.wav sfx/wind.mp3` and put the loop length it prints in `WIND.len`.
