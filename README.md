@@ -107,6 +107,10 @@ Play at https://patricknavarre.github.io/FirstChair/. Nobody needs an account.
 
 Players' browsers connect directly to each other with WebRTC, so people in a room can technically see each other's IP address. [PeerJS](https://peerjs.com) (MIT, in `lib/`) and its free public server introduce the browsers. Some strict work or school networks block this kind of connection. AI racers are left out of rooms.
 
+## The wind
+
+`sfx/wind.mp3` is an original recording and the background of every mountain. It is stronger up high, softer in the trees and the valley, up in a storm, and shut out by the gondola doors. Turn it with `WIND.level` in `index.html`. To swap it, run `python3 tools/make_wind_loop.py your.wav sfx/wind.mp3` and put the loop length it prints in `WIND.len`.
+
 ## The speakers
 
 On the snow the music comes out of real places: poles down every run, each a source with its own distance, direction and air loss, with a soft echo off the mountain behind them. They are lined up in time and the nearest one owns the sound, so the beat only lands once. The settings are in `PAQ` in `index.html`: `near` (level by a speaker), `roll` (how fast it fades with distance), `air` (how far the highs carry), `own` (how firmly the nearest speaker takes over), `wet` (the mountain's answer), `wind` (how much speed masks it) and `bend` (pitch bend as you pass).
