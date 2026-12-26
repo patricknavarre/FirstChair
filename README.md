@@ -121,6 +121,10 @@ Players' browsers connect directly to each other with WebRTC, so people in a roo
 
 `sfx/slide-medium.mp3` and `sfx/slide-quick.mp3` are original recordings of the hit and the start of a slide, for landing on a steel rail or pipe with speed. Medium runs from about 13 mph, quick takes over around 30, and in between either can play. `ZIP` in `index.html` holds the level and the speeds. Slower landings use the four `rail` hits.
 
+## Landing
+
+`sfx/land.mp3` holds six original recordings of a board or skis coming down on snow, a second apart. Which one plays depends on how hard and how fast the landing is, and never the same one twice running. `LAND` in `index.html` holds the level and each take's range. `tools/make_landings.py` splits a longer recording into that file.
+
 ## Falling
 
 `sfx/fall.mp3` is an original recording for a body meeting the snow after a jump. It plays once a fall, louder and lower the harder he lands. Turn it with `FALL.level` in `index.html`.
