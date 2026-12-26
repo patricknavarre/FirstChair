@@ -1806,7 +1806,7 @@ const railSoon=(x,s)=>{if(CITY)return false;const L=!TOP&&x<-90?PRAIL:TOP&&!VEN?
 /* on the run-in, with the stick at rest, he looks down the rail and rides at it. That is all the help there is */
 function railEye(dt){if(CITY||!P.ground||Math.abs(P.steer)>.12||Math.abs(P.body)>.2)return;const x=P.p.x,s=-P.p.z;for(const r of railList()){const d=r[0]-s;if(d<3||d>26)continue;const q=railP(r,r[0]+1,_r0),dx=q.x-x;if(Math.abs(dx)>.95)continue;const yd=Math.atan2(-dx,d+1);P.yaw+=clamp(wrap(yd-P.yaw),-.12,.12)*(1-Math.exp(-5*dt));return}}
 /* an ollie on to a rail is a small thing */
-const railPop=()=>{if(CITY)return 1;const s=-P.p.z;for(const r of railList()){const d=r[0]-s;if(d>0&&d<9&&Math.abs(P.p.x-railP(r,r[0],_r0).x)<1.6)return .85}return 1};
+const railPop=()=>{if(CITY)return 1;const s=-P.p.z;for(const r of railList()){const d=r[0]-s;if(d>0&&d<9&&Math.abs(P.p.x-railP(r,r[0],_r0).x)<1.6)return .85*(1.9+4.1*P.load)/popOf(P.load)}return 1};
 
 /* every wide feature is solid, whatever state you are in. From above you slide on it, and off it. From inside or below you are put out of its side */
 function railSolid(dt){if(CITY||P.grind||RL)return;const p=P.p,v=P.v,s=-p.z;for(const r of railList()){if(!wideOf(r)||s<r[0]-.1||s>r[0]+r[2]+.1)continue;const q=clamp(s,r[0],r[0]+r[2]),c=railP(r,q,_r0),dx=p.x-c.x;if(Math.abs(dx)>3)continue;const a=tiltAt(r,q),W_=rHalf(r)*Math.cos(a)+.04;if(Math.abs(dx)>W_)continue;const y=c.y+(r.dy||0)-dx*Math.tan(a),d=y-p.y;if(d<=0)continue;
