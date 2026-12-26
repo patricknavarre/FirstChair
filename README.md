@@ -110,6 +110,10 @@ Play at https://patricknavarre.github.io/FirstChair/. Nobody needs an account.
 
 Players' browsers connect directly to each other with WebRTC, so people in a room can technically see each other's IP address. [PeerJS](https://peerjs.com) (MIT, in `lib/`) and its free public server introduce the browsers. Some strict work or school networks block this kind of connection. AI racers are left out of rooms.
 
+## The village
+
+At the Main Lodge on Mammoth the run splits: straight on is the park, left is the village. Everything along its street rides. Snow drifts lead up on to the roofs, the roofs are spaced so you can jump from one to the next, and the deck railings run level and then down the steps. There are street rails that go down, up and over, and a hotel and a village hall to drop off the end of. Walls are solid. It is also in the free ride drop list.
+
 ## The wind
 
 `sfx/wind.mp3` is an original recording and the background of every mountain. It is stronger up high, softer in the trees and the valley, up in a storm, and shut out by the gondola doors. Turn it with `WIND.level` in `index.html`. To swap it, run `python3 tools/make_wind_loop.py your.wav sfx/wind.mp3` and put the loop length it prints in `WIND.len`.
