@@ -64,8 +64,9 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 | Control | On snow | In the air | On rails |
 |---|---|---|---|
 | Left stick | Carve, forward to tuck, back to brake | Back or forward to flip | Rotate |
-| Right stick | Wind up for a spin; back or forward for a tail or nose manual | Points the board left or right, tweaks the nose up or down; with L1 or R1, picks the grab | Lean |
+| Right stick | Moves the rider: sideways winds up for a spin, back and forward shifts his weight | Points the board left or right, tweaks the nose up or down; with L1 or R1, picks the grab | Lean |
 | R2 | Hold to load, let go to jump | | Hold, let go to jump off |
+| L2 + right stick back or forward | Tail or nose manual | | |
 | L2 + right stick left or right | Slash: kick the tail out and spray snow | | |
 | L2 + half circle on the right stick | Turn to switch and back | | |
 | L2 + left stick forward or back | Nose or tail butter | | |
@@ -77,7 +78,7 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 
 **Grabs**, by right stick direction while holding L1 or R1: forward nose, forward right japan, right method, back right stalefish, back tail, back left truck driver, left mute, forward left crail. Centred, L1 is a melon and R1 an indy.
 
-**Manuals** use a balance meter. The board rises with the right stick, so ease it in and out to stay near the middle. The orange end is a fall, and letting go sets the board down.
+**Manuals** use a balance meter. Hold L2 and the board rises with the right stick, so ease it in and out to stay near the middle. The orange end is a fall, and letting go of either sets the board down. Sweep the stick round the rim instead and it becomes the turn to switch.
 
 Pull the right stick back on the way up a jump and push it forward at the lip to throw the rider over it for a bigger launch.
 
