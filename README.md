@@ -32,7 +32,7 @@ A racer who goes down lets out the Wilhelm scream, from [Freesound sound 64940](
 - **The Main Park** is part of Mammoth: ride from the summit, cross the flat at Main Lodge and go under the DROP IN gate, or turn right for the gondola. At the bottom, wait for the chair back up the park or press Create for the gondola to the summit
 - **Mammoth slopestyle**: a contest course with four rows of rails and boxes and four kickers with 90 to 120 ft gaps and steep landings, ending on the money booter, judged out of 100 in front of a crowd
 - **Wolf Creek slopestyle**: 60, 65 and 70 ft kickers and four rows, with logs, a culvert and a barn wall
-- **Boardercross** on both mountains: banked bends, rollers and tables against the AI racers
+- **Boardercross** on both mountains: banked bends, rollers and tables against the AI racers. Mammoth's is 2.4 km long and 34 m wide, with 12 m berms and tables you can fly for over three seconds
 - **Race**: against 1 to 10 AI racers, or alone. On the mountain it's a boardercross course of rolling banks, rollers and jumps. In Neon City it's the whole street, gaps, giant rails, taxis and all. You can punch racers to knock them down
 - **Free ride**: the whole mountain, no clock. On Mammoth and Wolf Creek the Lift button (or Create) also takes you to the contest courses, where you can lap the jump line, and the gondola or chair brings you back up
 - **Slopestyle** (mountain only): three big kickers into six rows of rails and boxes, scored on tricks
