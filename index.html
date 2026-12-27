@@ -354,7 +354,7 @@ const TPK=(()=>{const s1=2230,end=2560,x0=-1650,CL=[[34,2.5],[455,3.5],[1330,4],
  const raw=(x,s)=>{let y=g0(x,s)+bkY(x,s)+hits(HL,x-cx(s),s,hw(s))+(on2(s)?hits(HB,x-cx2(s),s,hw2):0);for(const q of ST){const a=x-q[0],b=s-q[1];if(a<34&&a>-34&&b<34&&b>-34)y=lerp(q[2],y,ss(16,33,Math.hypot(a,b)))}if(s>2700)for(const q of VP){const a=x-q[0],b=s-q[1];if(a<30&&a>-30&&b<30&&b>-30)y=lerp(q[2],y,ss(12,29,Math.hypot(a,b)))}return y};
  const near=(L,s,r,c,w)=>L.some(q=>s>q[0]-r&&s<q[0]+q[2]&&(P.p.x-c)*q[1]>w-11);
  const g=(x,s)=>{const q=K_.park;return q&&s>q.s0-195&&s<q.s1+275&&Math.abs(x-q.x0)<245?q.g(x,s):VIL&&VIL.inside(x,s)?VIL.g(x,s):raw(x,s)};
- const K_={vx,off3,raw,BK,bkY,bkIn,park:null,ST,LN,laneD,lane:(x,s)=>laneD(x,s)<6,nar,HL,HB,cx2,hw2,on2,off,off1,off2,s1,end,x0,CL,Y,cx,hw,g,lip:(s,r)=>nearK(s,r)||CL.some(c=>s>c[0]-r&&s<c[0]+1)||near(HL,s,r,cx(s),hw(s))||on2(s)&&near(HB,s,r,cx2(s),hw2),area:s=>s<455?'Summit':s<690?'The face':s<1130?off2(P.p.x,s)<off1(P.p.x,s)?'The shoulder':'The couloir':s<1790?'The wall':s<2240?'The big drop':VIL&&VIL.on&&s>VIL.S0-30?'The village':'Main Lodge'};return K_})();
+ const K_={vx,off3,raw,BK,bkY,bkIn,park:null,ST,LN,laneD,lane:(x,s)=>laneD(x,s)<6,nar,HL,HB,cx2,hw2,on2,off,off1,off2,s1,end,x0,CL,Y,cx,hw,g,lip:(s,r)=>nearK(s,r)||VIL.on&&VIL.al(P.p.x)&&VIL.AJ.some(q=>s-VIL.S0>q.t-r*.4&&s-VIL.S0<q.t+q.L+1)||CL.some(c=>s>c[0]-r&&s<c[0]+1)||near(HL,s,r,cx(s),hw(s))||on2(s)&&near(HB,s,r,cx2(s),hw2),area:s=>s<455?'Summit':s<690?'The face':s<1130?off2(P.p.x,s)<off1(P.p.x,s)?'The shoulder':'The couloir':s<1790?'The wall':s<2240?'The big drop':VIL&&VIL.on&&s>VIL.S0-30?'The village':'Main Lodge'};return K_})();
 const WP=(()=>{const x0=6000,o=420,N=2300,DROP=470;
  const R_=[{n:'Glory Hole',lv:2,c:[[-420,30],[0,30],[90,125],[260,300],[600,325],[1000,230],[1250,95],[1400,40],[1900,40]],w:[[-420,34],[60,34],[150,46],[420,30],[700,21],[1220,21],[1400,60],[1900,70]],g:s=>s>=72&&s<77?1.05:s<72?0:s<330?.62:s<620?.42:.25,gr:s=>ss(560,640,s),lip:[72]},
   {n:'Tranquility',lv:1,c:[[-420,18],[0,18],[120,105],[350,168],[600,122],[850,172],[1100,108],[1400,30],[1900,30]],w:[[-420,30],[60,28],[160,21],[1220,20],[1400,60],[1900,70]],g:s=>.335+.07*Math.sin(s/58),gr:()=>1,lip:[]},
@@ -588,6 +588,7 @@ function buildRange(){const n=230,Z=19000,P=[],A=[],I=[];const rid=(x,y)=>{let a
  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const q=v=>{const t=v/n*2-1;return Math.sign(t)*(Math.abs(t)**1.35)*Z/2};const x=q(i),s=1450+q(j);
   const d=Math.max(Math.abs(x)-330,-s-120,s-2990),yb=s<0?-s*.28*Math.exp(s/3000):s>3000?Math.max(-1180,Yb(3000)-(s-3000)*.25):Yb(s);
   let y;if(d<0)y=yb-90;else{const m=ss(150,3800,d),f=ss(0,500,d);y=yb*lerp(1,.55,m)-90*(1-f)+f*Math.min(130,d*.22)+rid(x/2700+5.2,s/2700)*m*1150-m*260+noise(x/300,s/300)*60*f}
+  {const v=VENS.mx;if(s>v.s0-160&&s<v.s1+230&&Math.abs(x-v.cx(clamp(s,v.s0,v.s1)))<205)y=Math.min(y,v.g(x,s)-70)}
   P.push(x,y,-s);A.push(x,s,0);if(i<n&&j<n){const v=j*(n+1)+i;I.push(v,v+1,v+n+1,v+1,v+n+2,v+n+1)}}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('aU',new T.Float32BufferAttribute(A,3));g.setIndex(I);g.computeVertexNormals();mtn.add(new T.Mesh(g,snowM))}
 
@@ -1013,7 +1014,7 @@ var VIL=(()=>{const X0=-2130,S0=2800,END=S0+900,W=118,raw=TPK.raw,B=[],rails=[],
  pk=(d)=>Math.sqrt(d*d+.36)-.6,
  /* a building with a roof to ride: down the street t, across u, half width w, length L, e how high the top edge is above the snow, g how steep the roof is,
     p how much it falls away either side of the ridge. bank: a drift leads up on to it */
- b=(t,u,w,L,e,g,o={})=>{const s=S0+t,x=X0+u,q={t,u,s,x,w,L,e,g,p:0,up:false,...o};q.y0=raw(x,s)+e;q.top=(X,S)=>q.y0-g*(S-s)-q.p*pk(X-x);q.n=(X,S,o)=>{const d=X-x;return o.set(q.p*d/Math.sqrt(d*d+.36),1,-g).normalize()};q.R=q.bank?Math.max(9,e*7):0;q.i=B.length;B.push(q);return q},
+ b=(t,u,w,L,e,g,o={})=>{const s=S0+t,x=X0+u,q={t,u,s,x,w,L,e,g,p:0,up:false,...o};q.y0=raw(x,s)+e;q.top=(X,S)=>q.y0-g*(S-s)-q.p*pk(X-x);q.n=(X,S,o)=>{const d=X-x;return o.set(q.p*d/Math.sqrt(d*d+.36),1,-g).normalize()};q.R=q.bank?q.r??Math.max(9,e*7):0;q.i=B.length;B.push(q);return q},
  /* a railing. y0: height above the snow where it starts, prof: [along 0 to 1, up or down in metres] */
  r=(t,u,l,y0,n,prof,o={})=>{const s=S0+t,x=X0+u,yb=(o.on?o.on.top(x,s):raw(x,s))+y0,h=yb-raw(x,s),P_=k=>{for(let i=0;i<prof.length-1;i++)if(k<=prof[i+1][0])return lerp(prof[i][1],prof[i+1][1],(k-prof[i][0])/(prof[i+1][0]-prof[i][0]));return prof.at(-1)[1]},kind=o.kind||'rail';
   const q=Object.assign([s,u,l,h,kind],{n,w:{rail:.3,twin:.42,log:.42,box:.42}[kind],mul:o.mul||1.8,rl:h*2.5+2.8,ramp:o.ramp,vil:1,path:k=>[0,P_(clamp(k,0,1))],shape:k=>[0,P_(clamp(k,0,1))],abs:k=>[x,yb+P_(clamp(k,0,1)),-(s+l*k)]});rails.push(q);return q};
@@ -1021,41 +1022,48 @@ var VIL=(()=>{const X0=-2130,S0=2800,END=S0+900,W=118,raw=TPK.raw,B=[],rails=[],
  /* a deck with a railing down each side; the street side carries on down the steps */
  const rl=(d,side,down,n)=>{const l=d.L-1.6,st=down?down:0,T=l+st,y=-d.g*l,sl=.62;r(d.t+.8,d.u+side*(d.w-.12),T,.8,n,st?[[0,0],[l/T,y],[1,y-sl*st]]:[[0,0],[1,y]],{on:d,ramp:side<0||!down})};
  {/* ---- top of the street */
-  b(25,-17,5.5,20,1,.10,{p:.16,bank:1,name:'BAKERY',c:0});b(56,-17,5.5,22,2.3,.13,{p:.16,name:'RENTALS',c:1});b(90,-17,5.5,18,2.7,.16,{p:.16,name:'CAFE',c:2});
-  const d1=deck(22,12.6,3,16,{name:'The sun deck'});rl(d1,-1,10,'sun deck railing');rl(d1,1,0,'back railing');b(20,22.4,6,22,4.8,.02,{p:.4,c:3,back:1});
+  b(25,-17,5.5,20,1,.10,{p:.16,bank:1,name:'BAKERY',c:0});b(56,-17,5.5,22,2.3,.13,{p:.16,bank:1,r:10,name:'RENTALS',c:1});b(90,-17,5.5,18,2.7,.16,{p:.16,bank:1,r:10,name:'CAFE',c:2});
+  const d1=deck(22,12.6,3,16,{name:'The sun deck'});rl(d1,-1,10,'sun deck railing');rl(d1,1,0,'back railing');b(20,22.4,6,22,4.8,.02,{p:.18,bank:1,r:17,c:3,back:1});
   b(60,16.5,5.5,20,1,.10,{p:.16,bank:1,name:'SKI SHOP',c:4});r(92,13,32,1.1,'handrail',[[0,0],[.38,1.1],[1,-4.6]],{ramp:1});
   r(58,0,42,1.2,'street rail',[[0,0],[1,-10]],{ramp:1});
   b(130,0,4.2,12,.9,.06,{bank:1,name:'GONDOLA BUS',c:5,flat:1});
   for(const u of[-4.5,0,4.5])r(160,u,44,1.2,'village steps',u?[[0,0],[1,-10.4]]:[[0,0],[.28,-4.2],[.44,-4.5],[.74,-9],[1,-9.6]],{ramp:1,kind:u?'rail':'twin'});
   /* ---- the hotel */
   const h=b(215,-20,8,44,1.6,.12,{p:.1,bank:1,name:'THE OLD MILL HOTEL',c:1,big:1});r(219,-23,36,.6,'rooftop rail',[[0,0],[1,-.12*36]],{on:h});
-  const d2=deck(205,12.4,3.2,18,{g:.06,name:'The terrace'});rl(d2,-1,9,'terrace railing');rl(d2,1,0,'back railing');b(203,22.6,6,24,5.2,.02,{p:.4,c:2,back:1});
-  b(236,15,5.5,20,2.2,.12,{p:.16,name:'POST OFFICE',c:0});b(268,15,5.5,20,2.5,.14,{p:.16,name:'GENERAL STORE',c:3});
+  const d2=deck(205,12.4,3.2,18,{g:.06,name:'The terrace'});rl(d2,-1,9,'terrace railing');rl(d2,1,0,'back railing');b(203,22.6,6,24,5.2,.02,{p:.18,bank:1,r:17,c:2,back:1});
+  b(236,15,5.5,20,2.2,.12,{p:.16,bank:1,r:10,name:'POST OFFICE',c:0});b(268,15,5.5,20,2.5,.14,{p:.16,bank:1,r:10,name:'GENERAL STORE',c:3});
   r(284,-6,42,1.1,'log fence',[[0,0],[1,-9.8]],{ramp:1,kind:'log'});
   /* ---- lower street */
-  b(335,-15,5,18,1,.1,{p:.16,bank:1,name:'CANDY',c:4});b(363,-15,5,18,2.2,.13,{p:.16,name:'BOOKS',c:2});r(328,10,36,1,'up and over',[[0,0],[.42,1.9],[1,-6.2]],{ramp:1});
-  const d3=deck(375,13.5,3.5,20,{name:'The long deck'});rl(d3,-1,13,'long deck railing');rl(d3,1,0,'back railing');b(373,23.6,6,25,5,.02,{p:.4,c:0,back:1});
+  b(335,-15,5,18,1,.1,{p:.16,bank:1,name:'CANDY',c:4});b(363,-15,5,18,2.2,.13,{p:.16,bank:1,r:10,name:'BOOKS',c:2});r(328,10,36,1,'up and over',[[0,0],[.42,1.9],[1,-6.2]],{ramp:1});
+  const d3=deck(375,13.5,3.5,20,{name:'The long deck'});rl(d3,-1,13,'long deck railing');rl(d3,1,0,'back railing');b(373,23.6,6,25,5,.02,{p:.18,bank:1,r:17,c:0,back:1});
   b(440,-17.5,7,34,1.4,.11,{p:.12,bank:1,name:'BREWERY',c:3,big:1});
-  b(432,16,5.5,20,1,.1,{p:.16,bank:1,name:'FLORIST',c:1});b(463,16,5.5,20,2.3,.13,{p:.16,name:'BARBER',c:4});b(495,16,5.5,20,2.5,.14,{p:.16,name:'TOYS',c:0});
+  b(432,16,5.5,20,1,.1,{p:.16,bank:1,name:'FLORIST',c:1});b(463,16,5.5,20,2.3,.13,{p:.16,bank:1,r:10,name:'BARBER',c:4});b(495,16,5.5,20,2.5,.14,{p:.16,bank:1,r:10,name:'TOYS',c:0});
   r(488,0,62,1.4,'Main Street rail',[[0,0],[1,-14.8]],{ramp:1,mul:2});
   /* ---- and the last one, across the end of the street */
   b(572,0,9,30,1.6,.05,{bank:1,name:'VILLAGE HALL',c:5,big:1,flat:1})}
- /* houses behind, only there to be a village */const back=[];{let k=11;const rn=()=>(k=(k*16807)%2147483647)/2147483647;for(let t=-6;t<700;t+=26+rn()*9)for(const e of[-1,1]){const u=e*(37+rn()*5),w=5+rn()*2,L=13+rn()*7;if(B.some(q=>Math.abs(q.u-u)<q.w+w+2&&t<q.t+q.L+2&&t+L>q.t-2))continue;back.push(b(t,u,w,L,4.2+rn()*2.4,.03,{p:.5,c:rn()*6|0,back:1}))}}
+ /* houses behind, only there to be a village */const back=[];{let k=11;const rn=()=>(k=(k*16807)%2147483647)/2147483647;const pe={};for(let t=-6;t<700;t+=26+rn()*9)for(const e of[-1,1]){const u=e*(37+rn()*5),w=5+rn()*2,L=13+rn()*7;if(e<0&&t<44||B.some(q=>Math.abs(q.u-u)<q.w+w+2&&t<q.t+q.L+2&&t+L>q.t-2))continue;
+   /* where there is room before a house the snow has drifted up to its roof */const gap=t-(pe[e]??-60)-1,rp=gap>8.5,R=Math.min(18,gap),h=4.2+rn()*2.4;pe[e]=t+L;back.push(b(t,u,w,L,rp?Math.max(3,Math.min(h,R/2.7)):h,.03,{p:rp?.16:.5,c:rn()*6|0,back:1,...(rp?{bank:1,r:R}:{})}))}}
+ /* ---- Gap Street. Half the width of the first one, with four kickers in a row and a drop behind each lip. L h: the ramp, G: the gap, k R: the landing */
+ const X2=X0-84,AJ=[{t:95,L:18,h:5,G:23,k:2.8,R:50,w:5},{t:226,L:20,h:5.8,G:28,k:3.3,R:56,w:5},{t:370,L:22,h:6.6,G:33,k:3.7,R:62,w:5.2},{t:526,L:24,h:7.4,G:37,k:4,R:70,w:5.4}];
+ b(400,-84,6,11,1.4,.05,{name:'FIRE STATION',c:2,flat:1,bank:1,r:7});b(559,-84,3,12,1.1,.06,{name:'SKI BUS',c:4,flat:1,bank:1,r:7});
+ {let k=29;const rn=()=>(k=(k*16807)%2147483647)/2147483647,N=['PIZZA','ARCADE','RECORDS','WAX ROOM','NOODLES','TATTOO','DINER','CINEMA'];let ni=0;for(const e of[-1,1]){let t=50+(e>0?6:0),n=0;while(t<655){const rp=n%3==1,w=4.6+rn(),L=13+rn()*6;if(rp)t+=15;b(t,-84+e*(9+w),w,L,rp?3:4+rn()*2.4,.03,{p:rp?.14:.5,c:rn()*6|0,back:1,...(n%3==2?{name:N[ni++%8]}:{}),...(rp?{bank:1,r:17}:{})});t+=L+3.4+rn()*2;n++}}}
+ const aY=(a,t)=>{for(const q of AJ){const d=t-q.t;if(d<=0||d>q.L+q.G+q.R)continue;const e=d-q.L,f=e-q.G,sd=1-ss(q.w,q.w+1.5,a),ld=1-ss(7.2,8.7,a);if(e<=0)return q.h*(d/q.L)**1.8*sd;if(f<0){const l=clamp((e-.8)/(q.G-1),0,1),r=q.k*ld*(l*.6+ss(0,1,l)*.4);return e<.9?lerp(q.h*sd,r,ss(0,.9,e)):r}return q.k*(1-f/q.R)**1.3*ld}return 0};
+ const laneX=s=>X0+lerp(92,-84,clamp((s-2650)/190,0,1)),lane=(x,s)=>s>2625&&s<S0+60&&Math.abs(x-laneX(s))<15||s>S0-20&&s<S0+790&&Math.abs(x-X2)<23||s>S0+650&&s<S0+790&&x>X2-10&&x<X0;
  const near=(s,m=60)=>{const o=[];for(const q of B)if(s>q.s-m&&s<q.s+q.L+m)o.push(q);return o};
  /* the snow on its own */
- const snow=(x,s)=>{let y=raw(x,s);const u=x-X0;if(u<-32||u>32||s<S0-30||s>END)return y;const y1=y;for(const q of B){if(!q.R||s<q.s-q.R||s>q.s+1.5)continue;const d=Math.abs(x-q.x);if(d>q.w+2.6)continue;const k=ss(q.s-q.R,q.s,s)*(1-ss(q.w-.1,q.w+2.4,d));y=Math.max(y,lerp(y1,q.top(x,s),k))}
+ const BR=B.filter(q=>q.R);const snow=(x,s)=>{let y=raw(x,s);const u=x-X0;if(u<-112||u>54||s<S0-30||s>END)return y;if(u<-62){const a=Math.abs(x-X2),t=s-S0;if(a<22)y=lerp(y,raw(X2,s),(1-ss(9,22,a))*ss(-20,30,t)*(1-ss(700,760,t)))+(a<9?aY(a,t):0)}const y1=y;for(const q of BR){if(s<q.s-q.R||s>q.s+1.5)continue;const d=Math.abs(x-q.x);const T_=Math.max(2.4,q.e*1.15);if(d>q.w+T_+.2)continue;const k=ss(q.s-q.R,q.s,s)*(1-ss(q.w-.1,q.w+T_,d));y=Math.max(y,lerp(y1,q.top(x,s),k))}
   for(const q of rails)if(q.ramp&&s<q[0]&&s>q[0]-16){const b=Math.abs(u-q[1]),w=railRamp(q,s,b,q[3]);if(w)y=Math.max(y,y1+w)}return y};
- const V_={X0,S0,END,W,B,rails,snow,near,on:false,G:null,at:(x,s)=>{for(const q of V_.act)if(q.up&&Math.abs(x-q.x)<=q.w&&s>=q.s&&s<=q.s+q.L)return q;return null},act:[],
+ const V_={X0,S0,X2,AJ,laneX,lane,al:x=>x<X0-56,END,W,B,rails,snow,near,on:false,G:null,at:(x,s)=>{for(const q of V_.act)if(q.up&&Math.abs(x-q.x)<=q.w&&s>=q.s&&s<=q.s+q.L)return q;return null},act:[],
   inside:(x,s)=>s>S0-300&&s<END+240&&Math.abs(x-X0)<W-6,
   /* snow, or the roof if that is what is under him */g:(x,s)=>{const q=V_.on&&V_.at(x,s);return q?q.top(x,s):snow(x,s)}};
  return V_})();
 /* before each step: which roofs is he above. After it: walls are walls */
 let vlast=null;
 function villStep(){const p=P.p,s=-p.z,v=VIL;v.on=TOP&&!WOLF&&!VEN&&!CITY&&s>v.S0-300&&s<v.END+240&&Math.abs(p.x-v.X0)<v.W;if(!v.on){if(RAIL==v.rails&&!P.grind)RAIL=[];v.act=[];vlast=null;return}if(RAIL!=v.rails)RAIL=v.rails;
- v.act=v.near(s,34);for(const q of v.act){const X=clamp(p.x,q.x-q.w,q.x+q.w),S=clamp(s,q.s,q.s+q.L);q.up=p.y>q.top(X,S)-(P.ground?.4:.6)}}
+ v.act=v.near(s,34);{const a=v.al(p.x)&&s>v.S0+30&&s<v.S0+120;if(a&&!v.said)say('Gap Street','Four in a row. Tuck in and send it');v.said=a||v.said&&s>v.S0}for(const q of v.act){const X=clamp(p.x,q.x-q.w,q.x+q.w),S=clamp(s,q.s,q.s+q.L);q.up=p.y>q.top(X,S)-(P.ground?.4:.6)}}
 function villWalls(){const v=VIL;if(!v.on||P.grind||RL)return;const p=P.p,V_=P.v,s=-p.z,on=v.at(p.x,s);
  /* on to a roof out of the air, and from one to the next */
- if(on&&P.ground&&!P.crash){if(on!=vlast){const jump=vlast&&!vlast.gone&&!on.deck&&!vlast.deck,n=on.name;if(jump){G.score+=500;say('Roof to roof','+500');tone(660,.09,.25,990)}else if(!on.deck&&!on.back){G.score+=150;say('On the roof',n?n[0]+n.slice(1).toLowerCase()+'   +150':'+150')}else if(on.deck)say(on.name,'Pop on to the railing')}vlast=on;on.gone=0}
+ if(on&&P.ground&&!P.crash){if(on!=vlast){const jump=vlast&&!vlast.gone&&!on.deck&&!vlast.deck,n=on.name;if(jump){G.score+=500;say('Roof to roof','+500');tone(660,.09,.25,990)}else if(!on.deck){G.score+=150;say('On the roof',n?n[0]+n.slice(1).toLowerCase()+'   +150':'+150')}else if(on.deck)say(on.name,'Pop on to the railing')}vlast=on;on.gone=0}
  else if(vlast&&P.ground&&!on)vlast=null;
  for(const q of v.act){if(q.up)continue;const w=q.w-.3,d=p.x-q.x;if(Math.abs(d)>w||s<q.s+.05||s>q.s+q.L-.3)continue;/* inside: out by the nearest side, and if he came at it hard he stays there */
   const a=s-q.s,c=q.s+q.L-s,e=w-Math.abs(d),into=a<e&&a<3.5?-V_.z:Math.abs(V_.x);if(a<e&&a<3.5){p.z=-(q.s-.12);if(V_.z<0)V_.z*=-.18}else if(c<e&&c<1){p.z=-(q.s+q.L+.1)}else{p.x=q.x+(Math.sign(d)||1)*(w+.1);if(V_.x*d<0)V_.x*=-.25}
@@ -1088,10 +1096,20 @@ function buildVChair(){const x=VL.x,g_=VIL.snow,G_=new T.Group();topG.add(G_);co
  /* the way over to it from the end of the street */{const p=[],bam=(X,s)=>{const y=g_(X,s);p.push([new T.CylinderGeometry(.025,.03,2.6,6).translate(X,y+1.1,-s),0xc99a3c],[GB(.03,.5,.62,X,y+2.15,-s),0xe2561b])};for(let k=0;k<=1.001;k+=.2){const s=lerp(VIL.S0+690,VL.s1-26,k),c=lerp(VIL.X0+14,x+3,ss(0,1,k));bam(c-15,s);if(k>.7)bam(c+13,s)}const s=VIL.S0+668,X=VIL.X0+15,y=g_(X,s);for(const e of[-2.6,2.6]){p.push([new T.CylinderGeometry(.08,.1,4.4,10).translate(X+e,y+1.8,-s),0x5f4329]);solid(X+e,s,.16,4)}G_.add(new T.Mesh(fuse(p),new T.MeshStandardMaterial({vertexColors:true,roughness:.85})));const f=new T.MeshStandardMaterial({map:sign('CHAIR  ▶',6,1.2,'#7a2418','#fff',82),roughness:.6});put(GB(6,1.2,.12,0,0,0),f,X,y+3.4,-s)}
  VL.m=new T.InstancedMesh(chairI.geometry,dk,56);VL.m.frustumCulled=false;VL.m.castShadow=true;topG.add(VL.m);
  topG.traverse(o=>{for(const m of[].concat(o.material||[]))floodlit(m)});for(const m of[st,dk,red,snow,wood,org])m.envMapIntensity=WX[wx].env}
+/* ---------- what stands on Gap Street besides the houses ---------- */
+function dressGap(D,vc,bin,text){const v=VIL,X=v.X2,S0=v.S0,p=[],flag=new T.MeshStandardMaterial({color:0xf2541b,side:T.DoubleSide,roughness:.7}),dye=new T.MeshStandardMaterial({color:0x1d5fd0,roughness:.85,transparent:true,opacity:.72,polygonOffset:true,polygonOffsetFactor:-3,side:T.DoubleSide});
+ const strip=(u0,u1,t0,t1,w,n)=>{const P=[],N=[],I=[],ac=t0==t1;for(let i=0;i<=n;i++)for(const o of[-w,w]){const x=X+lerp(u0,u1,i/n)+(ac?0:o),s=S0+lerp(t0,t1,i/n)+(ac?o:0);P.push(x,v.snow(x,s)+.05,-s);N.push(0,1,0)}for(let i=0;i<n;i++){const k=i*2;I.push(k,k+2,k+1,k+1,k+2,k+3)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setIndex(I);D.add(new T.Mesh(g,dye))};
+ for(const q of v.AJ){const l=q.t+q.L,k=l+q.G;strip(-q.w+.2,q.w-.2,l-.35,l-.35,.15,14);strip(-q.w+.2,q.w-.2,l-2,l-2,.1,14);for(const c of[-1,1])strip(c*(q.w-.2),c*(q.w-.2),q.t+2,l-.5,.1,24);strip(-7,7,k+.6,k+.6,.17,16);strip(-7,7,k+10,k+10,.1,16);
+  for(const[u,t]of[[-q.w-.5,l-.4],[q.w+.5,l-.4],[-7.6,k],[7.6,k]]){const x=X+u,s=S0+t,y=v.snow(x,s);p.push([new T.CylinderGeometry(.025,.03,2.8,6).translate(x,y+1.1,-s),0xc9a25c]);const f=new T.Mesh(new T.PlaneGeometry(.66,.44),flag);f.position.set(x+Math.sign(u)*.34,y+2.2,-s);D.add(f)}
+  const s=S0+q.t-22,x=X+(q.t%2?-7.4:7.4);text(`${Math.round(q.G*3.281*1.03/5)*5} FT`,3,1,'#1b57c8',x,v.snow(x,s)+2.9,s);for(const e of[-1.2,1.2]){p.push([new T.CylinderGeometry(.05,.06,3.4,8).translate(x+e,v.snow(x+e,s)+1.2,-s),0x24282b]);solid(x+e,s,.08,3)}}
+ /* the way in: a gate over the street, a board at the fork and bamboo across to it */{const s=S0+38;for(const e of[-1,1]){const x=X+e*8.2,y=v.snow(x,s);p.push([new T.CylinderGeometry(.26,.32,8,12).translate(x,y+3.4,-s),0x5f4329]);solid(x,s,.42,7)}const y=v.snow(X,s);p.push([new T.CylinderGeometry(.24,.24,18,12).rotateZ(Math.PI/2).translate(X,y+7.2,-s),0x5f4329]);text('GAP STREET',9.5,1.35,'#1b57c8',X,y+6.2,s-.3);
+  for(let q=2650;q<S0+30;q+=24)for(const e of[-1,1]){const x=v.laneX(q)+e*13,y=v.snow(x,q);p.push([new T.CylinderGeometry(.025,.03,2.6,6).translate(x,y+1.1,-q),0xc99a3c],[GB(.03,.5,.62,x,y+2.15,-q),0x1b57c8])}
+  const a=2646,x=v.laneX(a)-17,yy=v.snow(x,a);for(const e of[-2.8,2.8]){p.push([new T.CylinderGeometry(.09,.11,4.6,10).translate(x+e,yy+1.9,-a),0x5f4329]);solid(x+e,a,.2,4)}text('◀ GAP STREET',6.4,1.2,'#1b57c8',x,yy+3.5,a)}
+ const o=new T.Mesh(fuse(p),vc);o.castShadow=true;D.add(o)}
 function buildVillage(){const v=VIL;if(v.G)return;const G_=v.G=new T.Group();topG.add(G_);v.det=new T.Group();G_.add(v.det);const D=v.det,X0=v.X0,S0=v.S0;let k_=77;const rn=()=>(k_=(k_*16807)%2147483647)/2147483647;
- /* snow, fine down the middle */{const co=[0];for(let u=.9;u<31;u+=.9)co.push(u);for(let u=co.at(-1),d=.9;u<118;){d=Math.min(6,d*1.16);u+=d;co.push(u)}const U_=[...co.slice(1).map(u=>-u).reverse(),...co],nc=U_.length,L=60;
-  for(let a=S0-300;a<v.END+240;a+=L){const st=a>S0-40&&a<S0+640?.75:3,nr=Math.round(L/st)+3,F=new Float32Array(nc*nr),S=r=>a+(r-1)*st,P_=[],N=[],A=[],I=[];for(let r=0;r<nr;r++)for(let i=0;i<nc;i++)F[r*nc+i]=v.snow(X0+U_[i],S(r));
-   for(let r=1;r<nr-1;r++){const s=S(r);for(let i=0;i<nc;i++){const j=r*nc+i,l=Math.max(0,i-1),q=Math.min(nc-1,i+1),dx=(F[r*nc+q]-F[r*nc+l])/(U_[q]-U_[l]),ds=(F[j+nc]-F[j-nc])/(2*st),m=1/Math.hypot(dx,1,ds),ed=i==0||i==nc-1;P_.push(X0+U_[i],F[j]-(ed?9:0),-s);N.push(-dx*m,m,ds*m);A.push(U_[i],s,(1-ss(7,12,Math.abs(U_[i])))*.9*ss(S0-40,S0-10,s));if(r<nr-2&&i<nc-1){const k=(r-1)*nc+i;I.push(k,k+1,k+nc,k+1,k+nc+1,k+nc)}}}
+ /* snow, fine down the middle */{const U_=[-118];while(U_.at(-1)<118){const u=U_.at(-1);U_.push(u+(u>=-94&&u<-74||u>=-31&&u<31?.9:u>=-104&&u<54?1.35:Math.min(5,1.4+Math.min(Math.abs(u+104),Math.abs(u-54))*.3)))}const nc=U_.length,L=60;
+  for(let a=S0-300;a<v.END+240;a+=L){const st=a>S0-40&&a<S0+670?.75:3,nr=Math.round(L/st)+3,F=new Float32Array(nc*nr),S=r=>a+(r-1)*st,P_=[],N=[],A=[],I=[];for(let r=0;r<nr;r++)for(let i=0;i<nc;i++)F[r*nc+i]=v.snow(X0+U_[i],S(r));
+   for(let r=1;r<nr-1;r++){const s=S(r);for(let i=0;i<nc;i++){const j=r*nc+i,l=Math.max(0,i-1),q=Math.min(nc-1,i+1),dx=(F[r*nc+q]-F[r*nc+l])/(U_[q]-U_[l]),ds=(F[j+nc]-F[j-nc])/(2*st),m=1/Math.hypot(dx,1,ds),ed=i==0||i==nc-1;P_.push(X0+U_[i],F[j]-(ed?9:0),-s);N.push(-dx*m,m,ds*m);A.push(U_[i],s,(1-ss(7,12,Math.min(Math.abs(U_[i]),Math.abs(U_[i]+84)+3)))*.9*ss(S0-40,S0-10,s));if(r<nr-2&&i<nc-1){const k=(r-1)*nc+i;I.push(k,k+1,k+nc,k+1,k+nc+1,k+nc)}}}
    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P_,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('aU',new T.Float32BufferAttribute(A,3));g.setIndex(I);const o=new T.Mesh(g,snowM);o.receiveShadow=true;G_.add(o)}}
  const vc=new T.MeshStandardMaterial({vertexColors:true,roughness:.82}),sn=new T.MeshStandardMaterial({color:0xf1f5fa,roughness:.93}),gl=new T.MeshStandardMaterial({color:0x2b2116,emissive:0xffb45a,emissiveIntensity:.75,roughness:.3}),bl=new T.MeshStandardMaterial({color:0xffe2ad,emissive:0xffc774,emissiveIntensity:1.6});for(const m of[vc,sn])floodlit(m);v.glow=[gl,bl];
  const blk={};const bin=(s,kind)=>{const i=Math.floor((s-S0+20)/170);return(blk[i]||(blk[i]={w:[],s:[],g:[],b:[]}))[kind]},W0=0xffffff;
@@ -1122,8 +1140,8 @@ function buildVillage(){const v=VIL;if(v.G)return;const G_=v.G=new T.Group();top
  /* the way in, and the fork */const arch=(s,t)=>{const y=v.snow(X0,s),p=[];for(const e of[-1,1]){const x=X0+e*11,yy=v.snow(x,s);p.push([new T.CylinderGeometry(.32,.38,8,12).translate(x,yy+3.4,-s),0x5f4329]);solid(x,s,.5,7)}p.push([new T.CylinderGeometry(.3,.3,24,12).rotateZ(Math.PI/2).translate(X0,y+7.2,-s),0x5f4329],[new T.CylinderGeometry(.22,.22,23,12).rotateZ(Math.PI/2).translate(X0,y+5.7,-s),0x5f4329]);D.add(new T.Mesh(fuse(p),vc));text(t,13,1.35,'#7a2418',X0,y+6.45,s-.36)};arch(S0-12,'THE VILLAGE');arch(S0+655,'MIND THE STEP');
  {const p=[],bd=(t,w,h,x,s,y,bg)=>{const f=new T.MeshStandardMaterial({map:sign(t,w,h,bg,'#fff',90),roughness:.6});floodlit(f);const o=new T.Mesh(GB(w,h,.12,0,0,0),f);o.position.set(x,TPK.raw(x,s)+y,-s);topG.add(o)};const s=2362,x=TPK.x0-100-24;for(const e of[-3.2,3.2]){p.push([new T.CylinderGeometry(.09,.11,5,10).translate(x+e,TPK.raw(x+e,s)+2,-s),0x5f4329]);solid(x+e,s,.2,4.2)}bd('◀  THE VILLAGE',6.9,1.25,x,s,3.7,'#7a2418');bd('PARK  ▶',6.9,.8,x,s,2.6,'#17191c');
   /* bamboo with orange tops shows the line across */for(let s=2400;s<2790;s+=26)for(const e of[-1,1]){const x=TPK.vx(s)+e*17,y=TPK.raw(x,s);if(s<2520&&e>0&&x>-1762)continue;p.push([new T.CylinderGeometry(.025,.03,2.6,6).translate(x,y+1.1,-s),0xc99a3c],[GB(.03,.5,.62,x,y+2.15,-s),0x7a2418])}topG.add(new T.Mesh(fuse(p),vc))}
- /* trees up to the edge of it */{const L=[];for(let i=0;i<9000&&L.length<620;i++){const s=S0+lerp(-150,1020,rn()),e=rn()<.5?-1:1,x=X0+e*(50+rn()**1.3*56);if(v.B.some(q=>Math.abs(x-q.x)<q.w+3&&s>q.s-4&&s<q.s+q.L+4)||Math.abs(x-TPK.vx(s))<24&&s<S0-6||s<VL.s1+16&&s>VL.s0-16&&Math.abs(x-VL.x)<9||[VL.s0,VL.s1].some(q=>Math.hypot(x-VL.x,s-q)<22)||s>S0+690&&s<VL.s1&&x>X0&&x<VL.x+16)continue;if(L.some(q=>Math.abs(q[2]-s)<3.4&&Math.abs(q[0]-x)<3.4))continue;const h=lerp(6,15,rn()**1.2);L.push([x,v.snow(x,s)-.45,s,h,rn()*6.28,rn()<.55?0:1]);solid(x,s,.32+h*.012,h)}v.ch=[];grove(L,G_,v.ch,S0-200,v.END+240)}
- v.spk=[];for(const[t,e]of[[2,1],[118,-1],[196,1],[318,-1],[426,1],[548,-1],[640,1]]){let x=X0+e*25,s=S0+t;for(let k=0;k<40&&v.B.some(q=>Math.abs(x-q.x)<q.w+1.6&&s>q.s-2&&s<q.s+q.L+2);k++)s+=2;spkPole(D,v.spk,x,s,v.snow(x,s),X0);solid(x,s,.2,6)}
+ /* trees up to the edge of it */{const L=[];for(let i=0;i<9000&&L.length<620;i++){const s=S0+lerp(-150,1020,rn()),e=rn()<.5?-1:1,x=X0+e*(50+rn()**1.3*56);if(v.B.some(q=>Math.abs(x-q.x)<q.w+3&&s>q.s-4&&s<q.s+q.L+4)||v.lane(x,s)||Math.abs(x-TPK.vx(s))<24&&s<S0-6||s<VL.s1+16&&s>VL.s0-16&&Math.abs(x-VL.x)<9||[VL.s0,VL.s1].some(q=>Math.hypot(x-VL.x,s-q)<22)||s>S0+690&&s<VL.s1&&x>X0&&x<VL.x+16)continue;if(L.some(q=>Math.abs(q[2]-s)<3.4&&Math.abs(q[0]-x)<3.4))continue;const h=lerp(6,15,rn()**1.2);L.push([x,v.snow(x,s)-.45,s,h,rn()*6.28,rn()<.55?0:1]);solid(x,s,.32+h*.012,h)}v.ch=[];grove(L,G_,v.ch,S0-200,v.END+240)}
+ dressGap(D,vc,bin,text);v.spk=[];for(const t of[60,212,356,512,668]){let x=v.X2+(t%4?8.4:-8.4),s=S0+t;for(let k=0;k<40&&v.B.some(q=>Math.abs(x-q.x)<q.w+.5&&s>q.s-1&&s<q.s+q.L+1);k++)s+=1;spkPole(D,v.spk,x,s,v.snow(x,s),v.X2);solid(x,s,.2,6)}for(const[t,e]of[[2,1],[118,-1],[196,1],[318,-1],[426,1],[548,-1],[640,1]]){let x=X0+e*25,s=S0+t;for(let k=0;k<40&&v.B.some(q=>Math.abs(x-q.x)<q.w+1.6&&s>q.s-2&&s<q.s+q.L+2);k++)s+=2;spkPole(D,v.spk,x,s,v.snow(x,s),X0);solid(x,s,.2,6)}
  G_.traverse(o=>{for(const m of[].concat(o.material||[]))if(m.isMeshStandardMaterial&&m!=snowM)m.envMapIntensity=WX[wx].env})}
 function villLod(){const v=VIL;if(!v.G)return;const z=-cam.position.z,d=z>v.S0-900;v.det.visible=d;for(const c of v.ch){const n=Math.abs(z-c.s)<(q_<1?70:105);c.near.visible=n&&d;c.far.visible=!n&&z>v.S0-1600}}
 function step(dt){villStep();step_(dt);railSolid(dt);villWalls()}
@@ -1172,8 +1190,8 @@ function step_(dt){const g=9.81,p=P.p,v=P.v;const kx=(P.fl&&P.fx?0:K.r-K.l)+ax;l
   v.y-=g*dt;let vn=v.dot(n);
   const vf=v.dot(f);let vr=v.dot(r);P.edge=damp(P.edge,Math.abs(vr)+Math.abs(turn)*sp*.22+kA*5+Math.abs(Math.sin(P.spin))*3.5,12,dt);
   const dv=vr*(1-Math.exp(-(P.brake>.3?1.6:lerp(lerp(5.2+2.6*Math.abs(P.steer),2.6,kA),.4,Math.max(bA,P.btA*2)))*dt));v.addScaledVector(r,-dv);const keep=Math.abs(dv)*clamp(Math.abs(vr)/(Math.abs(vf)+.1),0,1);v.addScaledVector(f,Math.sign(vf||1)*keep*.55);
-  const pow=clamp(off/8,0,1),dr=(pace(p.x,s,sp,f.y)+(TOP&&!WOLF&&!VEN?VIL.on&&s>VIL.S0-60?lerp(.0098,.0066,P.tuck):lerp(.0062,.0041,P.tuck):CITY?lerp(.0021,.0014,P.tuck):inPark(p.x,s)?lerp(.0038,.0026,P.tuck):lerp(.0030,.0020,P.tuck))*sp*sp+Math.max(0,sp-(TOP&&!WOLF&&!VEN?68:38))*.3+.2+pow*(1.1+sp*.075)+P.brake*(P.stop?24:13)+Math.abs(P.steer)*sp*(TOP&&!WOLF&&!VEN?.085:.05)+kA*kA*(SLASH.scrub+sp*.06)+Math.abs(Math.sin(P.spin))*1.6);const L=v.length();if(L>0)v.multiplyScalar(Math.max(0,L-dr*dt)/L);
-  if(sp<6&&!brk)v.addScaledVector(f,(tk?4:1.6)*dt);if(!brk&&f.y<-.04)v.addScaledVector(f,(tk?4.2:3)*clamp(-f.y*6,0,1)*(1-ss(9,TOP&&!WOLF&&!VEN?26:CITY?25:23,sp))*(1-Math.min(1,Math.abs(P.steer)*.6))*dt);
+  const pow=clamp(off/8,0,1),dr=(pace(p.x,s,sp,f.y)+(TOP&&!WOLF&&!VEN?VIL.on&&s>VIL.S0-60?VIL.al(p.x)?lerp(.0034,.0024,P.tuck):lerp(.0098,.0066,P.tuck):lerp(.0062,.0041,P.tuck):CITY?lerp(.0021,.0014,P.tuck):inPark(p.x,s)?lerp(.0038,.0026,P.tuck):lerp(.0030,.0020,P.tuck))*sp*sp+Math.max(0,sp-(TOP&&!WOLF&&!VEN?68:38))*.3+.2+pow*(1.1+sp*.075)+P.brake*(P.stop?24:13)+Math.abs(P.steer)*sp*(TOP&&!WOLF&&!VEN?.085:.05)+kA*kA*(SLASH.scrub+sp*.06)+Math.abs(Math.sin(P.spin))*1.6);const L=v.length();if(L>0)v.multiplyScalar(Math.max(0,L-dr*dt)/L);
+  if(sp<6&&!brk)v.addScaledVector(f,(tk?4:1.6)*dt);if(!brk&&f.y<-.04)v.addScaledVector(f,(tk?4.2:3)*clamp(-f.y*6,0,1)*(1-(VIL.on&&VIL.al(p.x)?ss(15,30,sp):ss(9,TOP&&!WOLF&&!VEN?26:CITY?25:23,sp)))*(1-Math.min(1,Math.abs(P.steer)*.6))*dt);
   P.lean=damp(P.lean,clamp(turn*sp*.044*(1-.6*bA)+P.kick*.16+wob*1.1,-.95,.95),9,dt);
   let pop=0;if(K.j)P.load=Math.min(1,P.load+dt*LOAD.rate);else if(P.load>0){pop=popOf(P.load)*railPop()*(TOP&&!WOLF&&!VEN&&!inPark(p.x,s)?lerp(1,.9,P.load):1);P.pl=P.load;P.load=0}
   vn=v.dot(n);p.addScaledVector(v,dt);const h=H(p.x,-p.z),n2=normalAt(p.x,-p.z).clone(),sep=v.dot(n2);
@@ -1812,7 +1830,7 @@ function lobInit(){for(const[k,g]of Object.entries(GAMES)){const o=document.crea
 /* ---------- Mammoth's tree lines. The run bends and the way through the trees is straight, so cutting a corner is quicker if you get through ---------- */
 const topCh=[],CUTS=[];
 function goX(s){const[B,M,S]=TPK.ST,a=s>M[1]?B:M,b=s>M[1]?M:S;return lerp(a[0],b[0],clamp((a[1]-s)/(a[1]-b[1]),0,1))}
-function buildTopTrees(){let sd_=23;const rn=()=>(sd_=(sd_*16807)%2147483647)/2147483647,L=[],put=(x,s,h)=>{L.push([x,TPK.g(x,s)-.5,s,h,rn()*6.28,rn()<.55?0:1]);solid(x,s,.32+h*.012,h)},free=(x,s,r)=>{const k=gk(x,s);for(const d of[0,1,-1,10000,-10000])for(const o of grid.get(k+d)||[])if(Math.hypot(o[0]-x,o[1]-s)<r)return false;return true};
+function buildTopTrees(){let sd_=23;const rn=()=>(sd_=(sd_*16807)%2147483647)/2147483647,L=[],put=(x,s,h)=>{if(VIL.lane(x,s))return;L.push([x,TPK.g(x,s)-.5,s,h,rn()*6.28,rn()<.55?0:1]);solid(x,s,.32+h*.012,h)},free=(x,s,r)=>{const k=gk(x,s);for(const d of[0,1,-1,10000,-10000])for(const o of grid.get(k+d)||[])if(Math.hypot(o[0]-x,o[1]-s)<r)return false;return true};
  for(let i=0;i<90000&&L.length<6400;i++){const s=lerp(165,2215,rn()),x=TPK.x0+lerp(-300,330,rn()),o=TPK.off(x,s),c=TPK.cx(s),n=TPK.nar(s);if(o<1.8||o>112||Math.abs(x-goX(s))<8||TPK.ST.some(q=>Math.hypot(x-q[0],s-q[1])<33))continue;
   /* no trees on the couloir's rock, or where a long flight comes down */if(n>.02&&x<TPK.cx2(s)&&TPK.off1(x,s)<70)continue;if((s>1335&&s<1530||s>1795&&s<1990||s>460&&s<570||s>1140&&s<1250)&&o<14)continue;const e=x<c?-1:1;
   if(o<9&&(TPK.HL.some(q=>q[1]==e&&s>q[0]-12&&s<q[0]+q[2]+52)||TPK.on2(s)&&TPK.off2(x,s)<9&&TPK.HB.some(q=>q[1]==(x<TPK.cx2(s)?-1:1)&&s>q[0]-12&&s<q[0]+q[2]+50)))continue;
@@ -1920,7 +1938,7 @@ function startVen(v){const b=$(v.kind=='slope'?'vS':'vX'),tx=b.textContent;audio
 const venOf=k=>VENS[(wSel==3?'m':'w')+k];
 
 /* ---------- free ride: no clock, the whole mountain, and the contest courses to lap ---------- */
-const FREE={3:[['Summit',()=>0,6],['The shoulder',s=>TPK.cx2(s)-TPK.cx(s),715],['The wall',()=>0,1352],['The trees',s=>TPK.LN[1].x(s)-TPK.cx(s),1478],['The big drop',()=>0,1812],['Main Park','ms'],['Jump line','ms',246],['Boardercross course','mx'],['The village',s=>TPK.vx(s)-TPK.cx(s),2768]],2:[['Summit',()=>0,6],...WP.runs.map(r=>[r.n,r,52]),['Slopestyle course','ws'],['Jump line','ws',166],['Boardercross course','wx']]};
+const FREE={3:[['Summit',()=>0,6],['The shoulder',s=>TPK.cx2(s)-TPK.cx(s),715],['The wall',()=>0,1352],['The trees',s=>TPK.LN[1].x(s)-TPK.cx(s),1478],['The big drop',()=>0,1812],['Main Park','ms'],['Jump line','ms',246],['Boardercross course','mx'],['The village',s=>TPK.vx(s)-TPK.cx(s),2768],['Gap Street',s=>VIL.X2-TPK.cx(s),2806]],2:[['Summit',()=>0,6],...WP.runs.map(r=>[r.n,r,52]),['Slopestyle course','ws'],['Jump line','ws',166],['Boardercross course','wx']]};
 const freeHome=()=>VEN?VEN.home:WOLF?2:3;
 function freeAt(i,h=freeHome()){const q=FREE[h][i];if(!q)return;const v=VENS[q[1]];setTop(v||(h==2?'w':true));setFree(true);G.fr=h;G.spot=i;G.run=true;liftMenu();gateG.visible=false;WR.t0=null;let s,u=0;if(v){s=v.s0+(q[2]||v.start-v.s0)}else{s=q[2];if(h==2)WP.cur.cur=q[1].n?q[1]:WP.runs[2];else u=q[1](s)}spawn(u,s);if(h==3&&!v&&s<20)P.v.set(0,0,-3);else pushOff(v&&q[2]?12:4);camV.set(-Math.sin(P.yaw),0,-Math.cos(P.yaw));$('lift').hidden=true;pu.safe=U.uTime.value+PUNCH.safe;lodgeT=0;G.p0=G.score;G.falls=0;say(q[0],v?'Lap it as often as you like':'')}
 let lodgeT=0;
@@ -2100,20 +2118,20 @@ document.addEventListener('visibilitychange',()=>{if(wkL)awake()});document.addE
 /* Every lamp on the hill is a row in a small texture. The snow, trees and riders look up the lamps on either side of them and add their
    light, so the whole run can be lit without the engine carrying a hundred lights */
 const FL={d:42,s0:-20,n:64,h:11.5},HL=[],SPK=[],uGp=[0,1,2,3].map(()=>new T.Vector3(0,-1e4,0)),uGc=[0,1,2,3].map(()=>new T.Color(0));
-const flT=new T.DataTexture(new Float32Array(FL.n*2*4*5),FL.n*2,5,T.RGBAFormat,T.FloatType),UF={uNt:{value:0},uFm:{value:0},uFl:{value:flT},uGp:{value:uGp},uGc:{value:uGc}};
+const flT=new T.DataTexture(new Float32Array(FL.n*2*4*6),FL.n*2,6,T.RGBAFormat,T.FloatType),UF={uNt:{value:0},uFm:{value:0},uFl:{value:flT},uGp:{value:uGp},uGc:{value:uGc}};
 /* ---------- night lights on Mammoth ----------
    Tall masts, one about every 66 m, swapping sides, with a second one only where the run is very wide or splits round the shoulder.
    Each lights a pool and there is dark between them. FM.pow is how bright, FM.d how far apart */
-const FM={d:66,h:15.5,pow:1.15,wide:44,s1:2470,L:[],vh:8.6,vp:1150,px:-1960,glow:[]};
+const FM={d:66,h:15.5,pow:1.15,wide:44,s1:2470,L:[],vh:8.6,vp:1150,px:-1960,ax:-2184,glow:[]};
 /* one lamp in the table the snow reads. Below the lodge the park and the village lie side by side, so the park has a row of its own */
 const lampCell=s=>Math.floor((s-FL.s0)/FM.d+.34);
-function setLamp(L,i,q,x,s,e,w,c,h,g){const A=flT.image.data,y=g(x,s),r=x>FM.px&&s>2300?s<2580?[3,4]:[4]:[3];for(const k of r)A.set([x,y+h,-s,-e*(Math.floor(w)+(c?.5:0))],(k*FL.n*2+i*2+q)*4);L.push([x,y,s,-e,c]);solid(x,s,h>10?.26:.14,h);flT.needsUpdate=true}
+function setLamp(L,i,q,x,s,e,w,c,h,g){const A=flT.image.data,y=g(x,s),r=x>FM.px&&s>2300?s<2580?[3,4]:[4]:x<FM.ax&&s>2740?[5]:[3];for(const k of r)A.set([x,y+h,-s,-e*(Math.floor(w)+(c?.5:0))],(k*FL.n*2+i*2+q)*4);L.push([x,y,s,-e,c]);solid(x,s,h>10?.26:.14,h);flT.needsUpdate=true}
 const FLG=`uniform float uNt,uFm;uniform highp sampler2D uFl;uniform vec3 uGp[4],uGc[4];
 vec3 flood(vec3 w,vec3 n,float sh){vec3 c=vec3(0.);if(uNt<=0.)return c;
  for(int i=0;i<4;i++){vec3 d=uGp[i]-w;float r=length(d);if(r<9.)c+=uGc[i]*exp(-r*1.15)*mix(.35+.65*max(dot(n,d/max(r,.01)),0.),1.,sh);}
  float rn=length(uGp[0]-w);
  /* Mammoth: one lamp or two to a stretch, thrown across the run and a little down it */
- if(uFm>0.){int row=w.x>${FM.px.toFixed(1)}&&-w.z>2400.?4:3;float k=floor((-w.z-(${FL.s0.toFixed(1)}))/${FM.d.toFixed(1)});
+ if(uFm>0.){int row=w.x>${FM.px.toFixed(1)}&&-w.z>2400.?4:w.x<${FM.ax.toFixed(1)}&&-w.z>2740.?5:3;float k=floor((-w.z-(${FL.s0.toFixed(1)}))/${FM.d.toFixed(1)});
   for(int i=-1;i<3;i++)for(int q=0;q<2;q++){int id=int(k)+i;if(id<0||id>=${FL.n})continue;vec4 L=texelFetch(uFl,ivec2(id*2+q,row),0);if(L.w==0.)continue;
    vec3 d=L.xyz-w;float r2=dot(d,d);float a=1.-r2/7900.;if(a<=0.)continue;vec3 l=d*inversesqrt(r2);
    float nl=dot(n,l);nl=mix(max(nl*.6+.4,0.)*.75,max(nl,0.),sh);if(nl<=0.)continue;
@@ -2190,6 +2208,7 @@ function buildLowLights(){const v=VENS.ms,g=v.g,A=flT.image.data,L=[],S=[],hit_=
  masts(L);
  /* the street */const V_=VIL,cr=(x,s)=>{const u=x-V_.X0;if(V_.rails.some(q=>Math.abs(u-q[1])<2.4&&s>q[0]-18&&s<q[0]+q[2]+14))return true;return V_.B.some(q=>Math.abs(x-q.x)<q.w+(q.bank?3:.7)&&s>q.s-(q.bank?q.R+1:1.5)&&s<q.s+q.L+2)||hit_(x,s,1.4)};FM.vm=0;
  for(let i=lampCell(V_.S0+4);;i++){const c=FL.s0+(i+.5)*FM.d;if(c>V_.S0+672)break;for(const q of[0,1]){if(used(3,i,q))continue;const e0=(i+q)%2?1:-1,s0=c+(q?14:-17);let ok=0;for(const ds of[0,3,-3,6,-6,9,-9])for(const e of[e0,-e0])for(const a of[9,10.4,7.6,12,14,21.5]){if(ok)break;const s=s0+ds,x=V_.X0+e*a;if(cr(x,s)||S.some(p=>Math.hypot(p[0]-x,p[2]-s)<17))continue;setLamp(S,i,q,x,s,e,FM.vp,0,FM.vh,V_.snow);ok=1}if(!ok)FM.vm++}}
+ for(let i=lampCell(V_.S0+50);;i++){const c=FL.s0+(i+.5)*FM.d;if(c>V_.S0+700)break;for(const q of[0,1]){let ok=0;for(const ds of[0,3,-3,6,-6,9,-9])for(const e of[(i+q)%2?1:-1,(i+q)%2?-1:1]){if(ok)break;const s=c+(q?14:-17)+ds,x=V_.X2+e*8.35;if(hit_(x,s,1)||V_.B.some(b=>Math.abs(x-b.x)<b.w+.4&&s>b.s-1&&s<b.s+b.L+1))continue;setLamp(S,i,q,x,s,e,FM.vp*1.25,0,FM.vh,V_.snow);ok=1}}}
  FM.pl=L;FM.vl=S;const G_=new T.Group(),h=FM.vh,mt=(c,o)=>new T.MeshStandardMaterial({color:c,roughness:.6,...o}),ir=mt(0x1d2529,{metalness:.5}),lit=new T.MeshBasicMaterial({color:0xffd59a}),M=new T.Matrix4(),R=new T.Matrix4();topG.add(G_);
  const inst=(g,m,sh)=>{const I=new T.InstancedMesh(g,m,S.length);S.forEach((p,i)=>I.setMatrixAt(i,M.makeTranslation(p[0],p[1],-p[2]).multiply(R.makeRotationY(p[3]>0?0:Math.PI))));I.frustumCulled=false;I.castShadow=!!sh;G_.add(I);return I};
  const W0=0xffffff,parts=[[new T.CylinderGeometry(.07,.11,h+.9,10).translate(0,h/2-.1,0),W0],[new T.CylinderGeometry(.2,.26,.9,10).translate(0,.25,0),W0],[GB(1.1,.07,.07,.5,h+.2,0),W0],[new T.CylinderGeometry(.03,.03,.3,6).translate(.95,h+.05,0),W0],[new T.ConeGeometry(.36,.26,12).translate(.95,h-.12,0),W0]];inst(fuse(parts),ir,1);

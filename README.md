@@ -116,6 +116,10 @@ Players' browsers connect directly to each other with WebRTC, so people in a roo
 
 At the Main Lodge on Mammoth the run splits: straight on is the park, left is the village. Everything along its street rides. Snow drifts lead up on to the roofs, the roofs are spaced so you can jump from one to the next, and the deck railings run level and then down the steps. There are street rails that go down, up and over, and a hotel and a village hall to drop off the end of. Walls are solid. It is also in the free ride drop list.
 
+**Roofs:** nearly every building with room in front of it has a drift leading up on to its roof, the houses behind the shops included.
+
+**Gap Street** is a second, narrower street to the left. Follow the blue-topped bamboo from the lodge, or pick it from the drop list. It has four kickers in a row with gaps from 75 to 120 ft, the last two over a fire station and a parked bus.
+
 **The village chair** starts on the flat below the last house. Follow the sign to the right, ride in and it takes you back up over the roofs to the top of the street. Create or U takes the gondola to the summit instead.
 
 ## Big kickers and night lights on Mammoth
