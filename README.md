@@ -89,7 +89,7 @@ Pull the right stick back on the way up a jump and push it forward at the lip to
 
 Push the right stick left or right to push the tail out that way and spray snow. A little is a slide, more slows you down, and hard over for about a third of a second is a full stop. After a jump or a rail, let the stick come back to the middle first. Push the left stick forward to go again.
 
-With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slopestyle and ○ boardercross. On Mammoth, Create starts at the summit.
+With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slopestyle and ○ boardercross. On Mammoth, Create starts at the summit. The start screen lists every drop spot under "Or start from", the village and Gap Street included: click one, or on Mammoth and Wolf Creek move with D-pad up and down and press □.
 
 **On the big jumps** the rider checks his speed between hits, so hands off lands you just past the knuckle. Tuck to go deeper, and load and release R2 at the lip to go higher.
 
