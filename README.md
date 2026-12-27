@@ -65,7 +65,7 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 | Control | On snow | In the air | On rails |
 |---|---|---|---|
 | Left stick | Carve, forward to tuck, back to brake | Flips, see below | Rotate |
-| Right stick | Moves the rider: sideways winds up for a spin, back and forward shifts his weight. Against a carve, it kicks the tail out and sprays snow | Points the board left or right, tweaks the nose up or down; with L1 or R1, picks the grab | Lean |
+| Right stick | Moves the rider: with R2 held, sideways winds up for a spin. Back and forward shifts his weight. Against a carve, it kicks the tail out and sprays snow | Points the board left or right, tweaks the nose up or down; with L1 or R1, picks the grab | Lean |
 | R2 | Hold to load, let go to jump | | Hold, let go to jump off |
 | L2 + right stick back or forward | Tail or nose manual | | |
 | L2 + right stick left or right | Slash: kick the tail out and spray snow | | |
@@ -73,7 +73,7 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 | L2 + left stick forward or back | Nose or tail butter | | |
 | L1 / R1 | | Grab, picked with the right stick | |
 
-**Spins** are set before takeoff. Wind the right stick one way, then flick it the other way at the lip: wind right, spin left. The longer you wind up, the more you spin. How long you hold R2 sets the jump. On flat ground a quick tap gives a 180 and a longer one a 360, and never more. Off a big jump there is time for bigger spins. Half a load clears a small kicker and a full load the biggest gaps.
+**Spins** are set before takeoff. Hold R2, wind the right stick one way, then flick it the other way at the lip as you let go: wind right, spin left. Without R2 nothing winds up. The longer you wind up, the more you spin. How long you hold R2 sets the jump. On flat ground a quick tap gives a 180 and a longer one a 360, and never more. Off a big jump there is time for bigger spins. Half a load clears a small kicker and a full load the biggest gaps.
 
 **Flips** are on the left stick. Load R2, hold the stick one way into the jump, and flick it the other way as you let go. The rider goes over the way you throw it. Side to side takes him over his heels or toes: in regular, right to left is a backflip and left to right is a front flip, and riding switch they swap. Back to front goes over the nose (a tamedog), front to back over the tail (a wildcat). On skis, side to side is a lincoln loop. Nothing lands a flip for you. He leaves with the turn you threw and keeps it: hold the stick the way he is turning to tuck and go round quicker, let go to coast, and push the opposite way to slow it down. A bit out and he rides it off with less speed. Come down on his back or his head and he falls.
 
