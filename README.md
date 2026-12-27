@@ -30,7 +30,7 @@ A racer who goes down lets out the Wilhelm scream, from [Freesound sound 64940](
 - **Skis or snowboard**: pick either in the menu. Same physics, with poles you plant and push with
 - **Wolf Creek**: a third world, inspired by the real ski area in Colorado (unofficial, simplified and steeper). Four runs off the Treasure Stoke chair: Glory Hole, Tranquility, Alberta Face and Treasure Falls. Each run is timed, with your best kept
 - **The Main Park** is part of Mammoth: ride from the summit, cross the flat at Main Lodge and go under the DROP IN gate, or turn right for the gondola. At the bottom, wait for the chair back up the park or press Create for the gondola to the summit
-- **Mammoth slopestyle**: a contest course with four rows of rails and boxes and four kickers with 60 to 70 ft gaps and steep landings, ending on the money booter, judged out of 100 in front of a crowd
+- **Mammoth slopestyle**: a contest course with four rows of rails and boxes and four kickers with 90 to 120 ft gaps and steep landings, ending on the money booter, judged out of 100 in front of a crowd
 - **Wolf Creek slopestyle**: 60, 65 and 70 ft kickers and four rows, with logs, a culvert and a barn wall
 - **Boardercross** on both mountains: banked bends, rollers and tables against the AI racers
 - **Race**: against 1 to 10 AI racers, or alone. On the mountain it's a boardercross course of rolling banks, rollers and jumps. In Neon City it's the whole street, gaps, giant rails, taxis and all. You can punch racers to knock them down
@@ -120,7 +120,7 @@ At the Main Lodge on Mammoth the run splits: straight on is the park, left is th
 
 ## Big kickers and night lights on Mammoth
 
-Five big kickers sit on the summit run: below the summit, in the couloir, below it, on the wall and on the big drop. Each has a dyed lip, a gap dug out of the snow and a down ramp to land on, with room to go round. Their sizes are in `BK` in `index.html`.
+Five big kickers sit on the summit run: below the summit, in the couloir, below it, on the wall and on the big drop. Each has a dyed lip, a gap dug out of the snow and a down ramp to land on, with room to go round. The gaps run from 22 to 44 m along the ground. Their sizes are in `BK` in `index.html`.
 
 At night, tall masts light the summit run in pools with dark between, and carry on down the park with a pair at each kicker. The village street has short warm lamps between the houses. `FM.pow` is how bright all of it is, `FM.d` is how far apart the masts stand, and `FM.vp` is the street lamps alone.
 
