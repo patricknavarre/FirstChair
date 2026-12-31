@@ -13,7 +13,7 @@ Open `index.html` in a browser. You need to be online, because Three.js and the 
 
 ## Music and sound
 
-Flat Tire, Leave the Lights On, Last Echo, Tech Closer, Still Here When It Slows Down, Powder Reggae, Powder Reggae 2 and Island Breeze Dub, by backroomsociety, made with Suno. The game beat-matches the dance tracks and mixes from one to the next. The reggae tracks are much slower, so they fade in and out instead.
+Flat Tire, Leave the Lights On, Last Echo, Tech Closer, Still Here When It Slows Down, Golden Hour Glide, Funky Lullaby, Golden Hour Glide 2, Powder Reggae, Powder Reggae 2 and Island Breeze Dub, by BackRoomSociety, made with Suno. The game beat-matches the dance tracks and mixes from one to the next. The slower tracks, from Golden Hour Glide on, fade in and out instead.
 
 Browsers block audio files on a page opened straight from disk, so to hear the music, run `python3 -m http.server` in this folder and open `http://localhost:8000`.
 
@@ -85,7 +85,7 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 
 Pull the right stick back on the way up a jump and push it forward at the lip to throw the rider over it for a bigger launch.
 
-□ punches, △ resets, ○ joins a friend's race, Create takes the lift in free ride, pressing the touchpad goes through the views (far, close behind the rider, first person), R3 mixes into the next track and Options opens the menu. In the menu, L1 or R1 changes world and left or right on the D-pad changes conditions.
+□ punches, △ resets, ○ joins a friend's race, Create takes the lift in free ride, pressing the touchpad goes through the views (far, close behind the rider, first person), clicking R3 mixes into the next track and L3 into the previous one, and Options opens the menu. In the menu, L1 or R1 changes world and left or right on the D-pad changes conditions.
 
 Push the right stick left or right to push the tail out that way and spray snow. A little is a slide, more slows you down, and hard over for about a third of a second is a full stop. After a jump or a rail, let the stick come back to the middle first. Push the left stick forward to go again.
 
