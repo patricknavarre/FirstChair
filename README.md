@@ -101,6 +101,15 @@ With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slo
 
 **Coming in crooked or too fast** never throws you upward. If you are slow or straight enough the board turns onto the rail and rides it. If not, it slides flat across the top and off the far side.
 
+
+## The lodge
+
+Freshies is the lodge beside the gondola at the bottom of Mammoth's main run. There is another under the terrain park and one at Wolf Creek. Ride up to the doors and you walk in with your board under your arm. Arrow keys or the left stick walk, E or □ uses what you are next to, Esc or ○ backs out.
+
+- **Tuning bench.** Cold wax suits first light and night, all-round suits bluebird and storm, warm suits slush. The right one cuts drag by about a fifth, the wrong one adds about a quarter, and it wears off over roughly 9 km. Sharp edges hold on ice and grab on rails, dull ones do the opposite.
+- **Boardshop.** Races, slopestyle and timed runs pay prize money, and beating more riders pays more. Spend it on boards that ride differently: speed, edge hold, pop, rails and deep snow. Every one has its own artwork on a neon base. Money, boards and wax are saved in your browser.
+- **The DJ** plays the same tracks as the mountain, muffled through the walls until you go in. Ask for the next one at the booth.
+
 ## Snow and the time of day
 
 Pick one in the menu, or **All day** and the clock runs while you ride, about ten minutes from first light round to night and back. In a room everyone sees the same time.
