@@ -36,6 +36,12 @@ A racer who goes down lets out the Wilhelm scream, from [Freesound sound 64940](
 - **Race**: against 1 to 10 AI racers, or alone. On the mountain it's a boardercross course of rolling banks, rollers and jumps. In Neon City it's the whole street, gaps, giant rails, taxis and all. You can punch racers to knock them down
 - **Free ride**: the whole mountain, no clock. On Mammoth and Wolf Creek the Lift button (or Create) also takes you to the contest courses, where you can lap the jump line, and the gondola or chair brings you back up
 - **Slopestyle** (mountain only): three big kickers into six rows of rails and boxes, scored on tricks
+- **Slopestyle comps**: the Locals' Jam on the Mountain, the Wolf Creek Open and the Mammoth Grand Final. Two or three judged runs against five to nine riders who ride the same course, best run counts, and the top three split the purse. Punch a rival and it costs them points. Friends in a room can enter one together. The fields and purses are in `COMPS` in `index.html`
+- **Today's challenge**: one goal on one course, the same for everybody, new at midnight. It pays $250 the first time you make it each day. The goals are in `GOALS`
+
+## Lines
+
+Tricks that follow each other link into one line. Every different trick makes the whole line worth a quarter more, up to four times over, and a repeat is worth less. On plain snow you have a couple of seconds to start the next trick. The clock waits while you are in the air, on a rail, in a manual or in a butter, so those are how you get from one jump to the next. Ride it out and it counts. Fall and it is gone. `LINE.win` sets how long you have
 
 ## Controls
 
@@ -54,6 +60,7 @@ A racer who goes down lets out the Wilhelm scream, from [Freesound sound 64940](
 | L, 1 to 7 | Lift button | Take the lift to a new spot in free ride |
 | V | View button | Go through the views: far, close behind the rider, first person |
 | N | Next track | Mix into the next track |
+| Z + X, pointed uphill | L1 + R1 | Snowmobile tow in free ride |
 | R / M / Esc | Buttons at the top | Reset, mute, menu |
 
 On Windows, use Space to jump.
@@ -65,13 +72,14 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 | Control | On snow | In the air | On rails |
 |---|---|---|---|
 | Left stick | Carve, forward to tuck, back to brake | Flips, see below | Rotate |
-| Right stick | Moves the rider: with R2 held, sideways winds up for a spin. Back and forward shifts his weight. Without R2, sideways pushes the tail out that way and sprays snow; hard over stops you | Points the board left or right, tweaks the nose up or down; with L1 or R1, picks the grab | Lean |
+| Right stick | Moves the rider: with R2 held, sideways winds up for a spin. Back and forward shifts his weight. Without R2, sideways pushes the tail out that way and sprays snow; hard over stops you | Points the board left or right, tweaks the nose up or down; with L1 or R1, picks the grab | Pushes the board around under you, and balances you. Back or forward presses the tail or nose |
 | R2 | Hold to load, let go to jump | | Hold, let go to jump off |
 | L2 + right stick back or forward | Tail or nose manual | | |
 | L2 + right stick left or right | Slash: kick the tail out and spray snow | | |
 | L2 + half circle on the right stick | Turn to switch and back | | |
 | L2 + left stick forward or back | Nose or tail butter | | |
 | L1 / R1 | | Grab, picked with the right stick | |
+| L1 + R1, pointed uphill | In free ride, a snowmobile tows you up at three times your speed. Hold to stay on the rope | | |
 
 **Spins** are set before takeoff. Hold R2, wind the right stick one way, then flick it the other way at the lip as you let go: wind right, spin left. Without R2 nothing winds up. The longer you wind up, the more you spin. How long you hold R2 sets the jump. On flat ground a quick tap gives a 180 and a longer one a 360, and never more. Off a big jump there is time for bigger spins. Half a load clears a small kicker and a full load the biggest gaps.
 
@@ -93,7 +101,7 @@ With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slo
 
 **On the big jumps** the rider checks his speed between hits, so hands off lands you just past the knuckle. Tuck to go deeper, and load and release R2 at the lip to go higher.
 
-**Rails** are physics, with nothing pulling you on. The ramps stop short, so you line up straight, come in around 25 mph, load R2 and let go at the lip. Your sideways drift, spin and speed all come onto the rail with you: too crooked and you slide off the side, too low and you catch the nose, too much speed or pop and you overshoot. You can also hit them from the side: come in on a slant, pop just before it, and the board slides up on top. Cross too fast and you tap it and carry on over. On the rail you are a weight balanced over a narrow support. Lean against the tip with the right stick, a little. Steel is quick and twitchy, boxes are wide and slippery, logs drag.
+**Rails** are physics, with nothing pulling you on. The ramps stop short, so you line up straight, come in around 25 mph, load R2 and let go at the lip. Your sideways drift, spin and speed all come onto the rail with you: too crooked and you slide off the side, too low and you catch the nose, too much speed or pop and you overshoot. You can also hit them from the side: come in on a slant, pop just before it, and the board slides up on top. Cross too fast and you tap it and carry on over. On the rail you are a weight balanced over a narrow support. The right stick pushes the board around under you, as far as you push it, and letting go brings it back. Every push also moves your weight: a quick one the other way catches a tip, and holding it hard over on thin steel tips you off. Steel is quick and twitchy, boxes are wide and slippery, logs drag.
 
 **Point the board at the rail.** Where it points when it lands decides what happens. Within about 8° it locks on. At 15 to 20° it starts sliding the way it points, and you have to lean it back. Past about 35° it clips the end of a round rail and goes by. Square across for a boardslide counts as straight too.
 
@@ -137,7 +145,7 @@ Play at https://patricknavarre.github.io/FirstChair/. Nobody needs an account.
 3. Everyone meets at the top of the game you pick and presses **Ready**. Then anyone presses **SHRED**, and the same countdown starts for all.
 4. Finishing, or pressing Menu, takes you back to the lobby. The room closes when the person who opened it leaves.
 
-Players' browsers connect directly to each other with WebRTC, so people in a room can technically see each other's IP address. [PeerJS](https://peerjs.com) (MIT, in `lib/`) and its free public server introduce the browsers. Some strict work or school networks block this kind of connection. AI racers are left out of rooms.
+Players' browsers connect directly to each other with WebRTC, so people in a room can technically see each other's IP address. [PeerJS](https://peerjs.com) (MIT, in `lib/`) and its free public server introduce the browsers. Some strict work or school networks block this kind of connection. AI racers are left out of rooms, except in the slopestyle comps, where everyone in the room meets the same field.
 
 ## The village
 
@@ -154,6 +162,10 @@ At the Main Lodge on Mammoth the run splits: straight on is the park, left is th
 Five big kickers sit on the summit run: below the summit, in the couloir, below it, on the wall and on the big drop. Each has a dyed lip, a gap dug out of the snow and a down ramp to land on, with room to go round. The gaps run from 22 to 44 m along the ground. Their sizes are in `BK` in `index.html`.
 
 At night, tall masts light the summit run in pools with dark between, and carry on down the park with a pair at each kicker. The village street has short warm lamps between the houses. `FM.pow` is how bright all of it is, `FM.d` is how far apart the masts stand, and `FM.vp` is the street lamps alone.
+
+## Sound levels
+
+The Sound tab in the menu, and the Sound button while you ride, have faders for everything, music and speakers, wind, board and snow, and birds, crowds and lifts. They are saved in your browser.
 
 ## The wind
 
