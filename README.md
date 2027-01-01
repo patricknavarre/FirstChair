@@ -87,7 +87,7 @@ Pull the right stick back on the way up a jump and push it forward at the lip to
 
 □ punches, △ resets, ○ joins a friend's race, Create takes the lift in free ride, pressing the touchpad goes through the views (far, close behind the rider, first person), clicking R3 mixes into the next track and L3 into the previous one, and Options opens the menu. In the menu, L1 or R1 changes world and left or right on the D-pad changes conditions.
 
-Push the right stick left or right to push the tail out that way and spray snow. A little is a slide, more slows you down, and hard over for about a third of a second is a full stop. After a jump or a rail, let the stick come back to the middle first. Push the left stick forward to go again.
+Push the right stick left or right and the rider leans into that side and digs the edge in. On its own it builds a slow carve, turning about the middle of the board. With the left stick the same way it is a hard carve with a deep track. Held hard over on its own for about a second, he comes round to a stop. Against the left stick it pushes the tail out instead, and L2 with the right stick is the quick slash. After a jump or a rail, let the stick come back to the middle first. Push the left stick forward to go again.
 
 With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slopestyle and ○ boardercross. On Mammoth, Create starts at the summit. The start screen lists every drop spot under "Or start from", the village and Gap Street included: click one, or on Mammoth and Wolf Creek move with D-pad up and down and press □.
 
@@ -100,6 +100,20 @@ With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slo
 **Losing it is a slide, not a drop.** Past what your feet can hold, the board tips onto its edge, drags, and slides across the rail. Lean the other way and you can still save it.
 
 **Coming in crooked or too fast** never throws you upward. If you are slow or straight enough the board turns onto the rail and rides it. If not, it slides flat across the top and off the far side.
+
+## Snow and the time of day
+
+Pick one in the menu, or **All day** and the clock runs while you ride, about ten minutes from first light round to night and back. In a room everyone sees the same time.
+
+| | Snow | How it rides |
+|---|---|---|
+| First light | Firm corduroy, 14°F | Fast, and the edge holds |
+| Bluebird | Soft, 29°F | The one everything is tuned to |
+| Last light | Slush, 39°F | Drags, heavy to turn |
+| Night | Refrozen, 17°F | Fastest, and the edge slips |
+| Storm | Powder, 23°F | Slower on the run, floats off it, and it fills your tracks in |
+
+The numbers are in `SNOW` and the clock in `DAY` in `index.html`. Your tracks stay on the mountain for a few kilometres of riding.
 
 ## Full screen on a phone
 
