@@ -17,9 +17,10 @@ Basement Bassline, Flat Tire, Leave the Lights On, Last Echo, Tech Closer, Still
 
 Browsers block audio files on a page opened straight from disk, so to hear the music, run `python3 -m http.server` in this folder and open `http://localhost:8000`.
 
+A racer who goes down gets a thump and an "ugggh". Both are worked out in the browser by `ugh` in `index.html`, so there is no recording.
+
 The rail hits are synthesized from scratch by `tools/make_rail_hits.py`, which models a struck steel tube. Change its numbers and run it again for a different pipe. The files are dry: the game adds the outdoors live, with different echoes for open snow, trees, rooftops, streets and the storm drain (`SPACES` in `index.html`).
 
-A racer who goes down lets out the Wilhelm scream, from [Freesound sound 64940](https://freesound.org/s/64940/) by Syna-Max. Replace `sfx/wilhelm.mp3` to use a different one.
 
 ## Modes
 
