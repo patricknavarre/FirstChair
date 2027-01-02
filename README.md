@@ -183,6 +183,10 @@ The Sound tab in the menu, and the Sound button while you ride, have faders for 
 
 `sfx/tree.mp3` is an original recording that plays for each tree you pass close to. It starts early so its loudest moment lands as the trunk goes by, on that side, and neighbouring trees never share a pitch. The settings are in `TREE` in `index.html`: `level`, `reach` (how close counts, in metres) and `near` and `wide` (how far the pitch moves, in semitones).
 
+## The map
+
+The round map in the bottom left is drawn from the real ground. Downhill is up, the arrow is you, coloured dots are friends and racers (held at the rim when they are further off), and the orange dot is the lodge. Runs are white, trees are dark, rails are red and dashed lines are the lifts. Click it to zoom out. The code is under `MAP` in `index.html`.
+
 ## Board flex
 
 The board is solid between the feet and the tips bend. Presses bow the end you lean on, hard carves lift both tips, the tail loads and whips straight when you pop, and landings fold them up. The numbers are in `FLEX` in `index.html`.
