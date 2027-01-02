@@ -815,7 +815,7 @@ const WHEEL=[5,8,3,6,7,10,4,9],pickGrab=(x,y)=>{const a=Math.atan2(x,-y)*180/Mat
 const STOP={hard:.85,hold:1.05};
 const SLASH={angle:.95,turn:.35,scrub:2.2,spray:760};
 /* How far a lean tips him, in radians. CARVE.tip is the most, near 50 degrees at speed. On his heels he sits back and down over the edge with the back hand
-   near the snow. On his toes the hips go in, the back stays long and the front hand reaches down. Head and shoulders look round the turn */
+   low by the back knee. On his toes the hips go in, the back stays long and the front hand reaches down. Head and shoulders look round the turn */
 const _hq=new T.Quaternion(),_hz=V(0,0,1);
 const CARVE={tip:1.12,heel:1,toe:1},tipOf=L=>L*(CARVE.tip-.24*Math.abs(L));
 /* ---------- clothes: baggy park fit ----------
@@ -992,7 +992,7 @@ class Rider{
    if(fa>.01){ha.addScaledVector(fw,fa*.2);ha.y+=fa*.1}
    if(Math.abs(wf)>.01){ha.addScaledVector(fw,-wf*.2);ha.y+=Math.abs(wf)*.05}
    if(lb){ha.addScaledVector(lat,lb*.12);ha.y-=d*lat.z*lb*.3;ha.lerp(V(ch.x-lat.x*lb*.3,sh.y+.12-d*lat.z*lb*.3,d*.62),Math.abs(lb)*.5)}
-   turnB(ha);if(he>.01||to>.01){const ld=(q==0)==(kc>0);ha.lerp(he>.01?ld?V(-.3,1.08,d*.62):V(-.55,.87,d*.42):ld?V(.6,.93,d*.44):V(.24,1.24,d*.68),(he+to)*.92)}if(!q&&jab>.01)ha.lerp(V(sh.x+sl*.56,sh.y+.07,sh.z-.08),jab);
+   turnB(ha);if(he>.01||to>.01){const ld=(q==0)==(kc>0);ha.lerp(he>.01?ld?V(-.2,1.02,d*.64):V(.05,.8,d*.47):ld?V(.6,.93,d*.44):V(.24,1.24,d*.68),(he+to)*.92)}if(!q&&jab>.01)ha.lerp(V(sh.x+sl*.56,sh.y+.07,sh.z-.08),jab);
    if(sit){ha.set(-.04,.83,d*.24);if(q&&s.smk)ha.lerp(V(ch.x+.2,ch.y+.1,.07),s.smk)}
    if(s.tow>.01&&s.td){const a=s.td,l=Math.hypot(a.x,a.z)||1;ha.lerp(V(ch.x+a.x*.5-a.z/l*(q?-.1:.1)*(a.x<0?-1:1)*-1,ch.y-.1+a.y*.3,ch.z+a.z*.5+d*Math.abs(a.x)/l*.1),s.tow)}
    if(s.arm)ha.lerp(V(.2,sh.y+.35,d*.5),s.arm);
