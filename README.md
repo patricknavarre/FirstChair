@@ -192,7 +192,7 @@ To the right of The Tusk, from the sign at the top or from the drop list. Three 
 
 ## First person
 
-You look out through the goggles: a thin rounded rim, foam, and a lens that catches the sun as you turn. Snow sticks to the lens, melts to drops and runs off, and packs in round the rim the longer you ride. Click L3 and R3 together (H on a keyboard) and the glove comes up and wipes it with the rubber blade on its thumb. Stand still for a moment and you do it anyway. Storms fill it fastest.
+Twist your shoulders with the left stick in the air and your head goes part of the way with them. You look out through the goggles: a thin rounded rim, foam, and a lens that catches the sun as you turn. Snow sticks to the lens, melts to drops and runs off, and packs in round the rim the longer you ride. Click L3 and R3 together (H on a keyboard) and the glove comes up and wipes it with the rubber blade on its thumb. Stand still for a moment and you do it anyway. Storms fill it fastest.
 
 ## Big Air Park and Knuckle Huck
 
