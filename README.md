@@ -63,6 +63,7 @@ Tricks that follow each other link into one line. Every different trick makes th
 | C | □ | Punch the nearest rider |
 | L, 1 to 7 | Lift button | Take the lift to a new spot in free ride |
 | V | View button | Go through the views: far, close behind the rider, first person |
+| H | Wipe your goggles | In first person, with the blade on the glove's thumb |
 | N | Next track | Mix into the next track |
 | Z + X, pointed uphill | L1 + R1 | Snowmobile tow in free ride |
 | R / M / Esc | Buttons at the top | Reset, mute, menu |
@@ -95,9 +96,11 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 
 **Manuals** use a balance meter. Hold L2 and the board rises with the right stick, so ease it in and out to stay near the middle. The orange end is a fall, and letting go of either sets the board down. Sweep the stick round the rim instead and it becomes the turn to switch.
 
+**Wallrides** only hold you while you push into the wall with the right stick, or with the arrow keys. Ease off and you slide down the face and off the bottom, sooner if you came in slow.
+
 Pull the right stick back on the way up a jump and push it forward at the lip to throw the rider over it for a bigger launch.
 
-□ punches, a tap on △ resets and a tap on ○ joins a friend's race. Hold △ for two seconds (or R, or the Reset button) to go back above the last jump, rail or pipe, and hold ○ (or T) to go to the top of the run. Create takes the lift in free ride, pressing the touchpad goes through the views (far, close behind the rider, first person), clicking R3 mixes into the next track and L3 into the previous one, and Options opens the menu. In the menu, L1 or R1 changes world and left or right on the D-pad changes conditions.
+□ punches, a tap on △ resets and a tap on ○ joins a friend's race. Hold △ for two seconds (or R, or the Reset button) to go back above the last jump, rail or pipe, and hold ○ (or T) to go to the top of the run. Create takes the lift in free ride, pressing the touchpad goes through the views (far, close behind the rider, first person), clicking R3 mixes into the next track and L3 into the previous one, clicking both together wipes your goggles in first person, and Options opens the menu. In the menu, L1 or R1 changes world and left or right on the D-pad changes conditions.
 
 Push the right stick left or right and the rider leans into that side and digs the edge in. On its own it builds a slow carve, turning about the middle of the board. With the left stick the same way it is a hard carve with a deep track. Held hard over on its own for about a second, he comes round to a stop. The tail slides a little as it goes and pushes snow. Against the left stick it slides right out instead, and L2 with the right stick is the quick slash. After a jump or a rail, let the stick come back to the middle first. Push the left stick forward to go again.
 
@@ -189,7 +192,7 @@ To the right of The Tusk, from the sign at the top or from the drop list. Three 
 
 ## First person
 
-You look out through the goggles: a thin rounded rim, foam, and a lens that catches the sun as you turn. Snow sticks to the lens, melts to drops and runs off, and packs in round the rim the longer you ride. Stand still for a moment and you wipe it. Storms fill it fastest.
+You look out through the goggles: a thin rounded rim, foam, and a lens that catches the sun as you turn. Snow sticks to the lens, melts to drops and runs off, and packs in round the rim the longer you ride. Click L3 and R3 together (H on a keyboard) and the glove comes up and wipes it with the rubber blade on its thumb. Stand still for a moment and you do it anyway. Storms fill it fastest.
 
 ## Big Air Park and Knuckle Huck
 
