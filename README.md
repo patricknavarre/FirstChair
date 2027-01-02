@@ -26,18 +26,18 @@ A racer who goes down lets out the Wilhelm scream, from [Freesound sound 64940](
 - **Drop in**: a timed 2.5 km run with gates, racing the ghost of your best run
 - **The Peak** (mountain only): a summit high over the valley with cliffs, a couloir and a speed trap at the bottom. Race AI racers down it, or ride alone for top speed
 - **Chair 1** (mountain only): a chairlift you ride back up from the valley, in free ride or from the results screen. Choose "Get lifted" on the way and the reggae drifts in and the next run is a bit slower until it wears off
-- **Mammoth**: a world of its own, inspired by the real mountain (unofficial, on terrain made for the game). Take the gondola from Main Lodge past McCoy Station to the summit, then drop off the Peak. At the summit you see yourself arrive through the eyes of the liftie. The run sweeps across a wide face with side hits all the way down, splits around the couloir (take the wide shoulder instead), and has two cuts straight through the trees that are quicker if you don't hit one. Two more runs leave from the top: **Road Runner** winds down the left through banked bends, and **Dave's Run** is the wide, rolling one on the right with four jumps in the middle. Both come back in above Main Lodge, where the village and the park split off. All three count in the summit race
+- **Tusk Mountain**: a world of its own. Take the gondola from Main Lodge past McCoy Station to the summit, then drop off the Peak. At the summit you see yourself arrive through the eyes of the liftie. The run sweeps across a wide face with side hits all the way down, splits around the couloir (take the wide shoulder instead), and has two cuts straight through the trees that are quicker if you don't hit one. Two more runs leave from the top: **Road Runner** winds down the left through banked bends, and **Dave's Run** is the wide, rolling one on the right with four jumps in the middle. Both come back in above Main Lodge, where the village and the park split off. All three count in the summit race
 - **Skis or snowboard**: pick either in the menu. Same physics, with poles you plant and push with
-- **Wolf Creek**: a third world, inspired by the real ski area in Colorado (unofficial, simplified and steeper). Seven runs off the Treasure Stoke chair. Glory Hole, Tranquility, Alberta Face and Treasure Falls are plain runs; The Howler (superpipe), The Pack (boardercross) and Big Bad Wolf (gigantic slopestyle) are made up for the game. Each run is timed, with your best kept
-- **The Main Park** is part of Mammoth: ride from the summit, cross the flat at Main Lodge and go under the DROP IN gate, or turn right for the gondola. At the bottom, wait for the chair back up the park or press Create for the gondola to the summit
-- **Mammoth slopestyle**: a contest course with four rows of rails and boxes and three kickers with 85 to 120 ft gaps and steep landings, ending on the money booter, judged out of 100 in front of a crowd
-- **Wolf Creek slopestyle**: 60, 65 and 70 ft kickers and four rows, with logs, a culvert and a barn wall
-- **Boardercross** on both mountains: banked bends, rollers and tables against the AI racers. Mammoth's is 2.4 km long and 34 m wide, with 12 m berms and tables you can fly for over three seconds
+- **Lone Wolf Pass**: a third world, smaller and steeper. Seven runs off the Powder Debt chair. Glory Hole, Tranquility, Alberta Face and Treasure Falls are plain runs; The Howler (superpipe), The Pack (boardercross) and Big Bad Wolf (gigantic slopestyle) are made up for the game. Each run is timed, with your best kept
+- **The Main Park** is part of Tusk Mountain: ride from the summit, cross the flat at Main Lodge and go under the DROP IN gate, or turn right for the gondola. At the bottom, wait for the chair back up the park or press Create for the gondola to the summit
+- **Tusk Mountain slopestyle**: a contest course with four rows of rails and boxes and three kickers with 85 to 120 ft gaps and steep landings, ending on the money booter, judged out of 100 in front of a crowd
+- **Lone Wolf Pass slopestyle**: 60, 65 and 70 ft kickers and four rows, with logs, a culvert and a barn wall
+- **Boardercross** on both mountains: banked bends, rollers and tables against the AI racers. Tusk Mountain's is 2.4 km long and 34 m wide, with 12 m berms and tables you can fly for over three seconds
 - **Race**: against 1 to 10 AI racers, or alone. On the mountain it's a boardercross course of rolling banks, rollers and jumps. In Neon City it's the whole street, gaps, giant rails, taxis and all. You can punch racers to knock them down
-- **Free ride**: the whole mountain, no clock. On Mammoth and Wolf Creek the Lift button (or Create) also takes you to the contest courses, where you can lap the jump line, and the gondola or chair brings you back up
+- **Free ride**: the whole mountain, no clock. On Tusk Mountain and Lone Wolf Pass the Lift button (or Create) also takes you to the contest courses, where you can lap the jump line, and the gondola or chair brings you back up
 - **Slopestyle** (mountain only): three big kickers into six rows of rails and boxes, scored on tricks
-- **Slopestyle comps**: the Locals' Jam on the Mountain, the Wolf Creek Open and the Mammoth Grand Final. Two or three judged runs against five to nine riders who ride the same course, best run counts, and the top three split the purse. Punch a rival and it costs them points. Friends in a room can enter one together. The fields and purses are in `COMPS` in `index.html`
-- **Season**: the Locals' Jam, the Wolf Creek Open, the Knuckle Huck, the Loading Dock Jam and the Mammoth Grand Final in order, against the same seven riders, with points for every place and double at the final. They keep their form, one of them is your rival, and they remember: a rider you beat comes back sharper, and one you punched sharper still. Sponsors ask for you as you do well. Sign one at a time: each pays for something different and brings a jacket, and two bring a board you can't buy. Every season is harder than the last. Leave before the last run and that event starts over. It's saved in your browser. The events, points and sponsors are in `SEV`, `SPT` and `SPON`
+- **Slopestyle comps**: the Locals' Jam on the Mountain, the Lone Wolf Open and the Tusk Mountain Grand Final. Two or three judged runs against five to nine riders who ride the same course, best run counts, and the top three split the purse. Punch a rival and it costs them points. Friends in a room can enter one together. The fields and purses are in `COMPS` in `index.html`
+- **Season**: the Locals' Jam, the Lone Wolf Open, the Knuckle Huck, the Loading Dock Jam and the Tusk Mountain Grand Final in order, against the same seven riders, with points for every place and double at the final. They keep their form, one of them is your rival, and they remember: a rider you beat comes back sharper, and one you punched sharper still. Sponsors ask for you as you do well. Sign one at a time: each pays for something different and brings a jacket, and two bring a board you can't buy. Every season is harder than the last. Leave before the last run and that event starts over. It's saved in your browser. The events, points and sponsors are in `SEV`, `SPT` and `SPON`
 - **Van life**: in a season you live in a van and drive from one comp to the next. What you win on the tour, and what your sponsor pays, is road money, and only road money buys gas and food. A season starts with $120 and a little gas. A win gets you to the next event; a low finish usually doesn't. Short of gas, anything you earn on ordinary runs goes in the van until you can leave, or you can get a tow and miss the event for no points. Your savings pay for seven things to fix up the van, and each one shows on it. What is left in the van after the last event goes to your savings. The numbers are in `VUP`, `VLEG`, `GAS` and `ROAD0`
 - **Today's challenge**: one goal on one course, the same for everybody, new at midnight. It pays $250 the first time you make it each day. The goals are in `GOALS`
 
@@ -104,7 +104,7 @@ Pull the right stick back on the way up a jump and push it forward at the lip to
 
 Push the right stick left or right and the rider leans into that side and digs the edge in. On its own it builds a slow carve, turning about the middle of the board. With the left stick the same way it is a hard carve with a deep track. Held hard over on its own for about a second, he comes round to a stop. The tail slides a little as it goes and pushes snow. Against the left stick it slides right out instead, and L2 with the right stick is the quick slash. After a jump or a rail, let the stick come back to the middle first. Push the left stick forward to go again.
 
-With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slopestyle and ○ boardercross. On Mammoth, Create starts at the summit. The start screen lists every drop spot under "Or start from", the village and Gap Street included: click one, or on Mammoth and Wolf Creek move with D-pad up and down and press □.
+With Tusk Mountain or Lone Wolf Pass picked in the menu, and □ starts free ride, △ slopestyle and ○ boardercross. On Tusk Mountain, Create starts at the summit. The start screen lists every drop spot under "Or start from", the village and Gap Street included: click one, or on Tusk Mountain and Lone Wolf Pass move with D-pad up and down and press □.
 
 **On the big jumps** the rider checks his speed between hits, so hands off lands you just past the knuckle. Tuck to go deeper, and load and release R2 at the lip to go higher.
 
@@ -133,7 +133,7 @@ Flags snap off and fly, net fences tear off their posts, and they are put back u
 
 ## The lodge
 
-Freshies is the lodge beside the gondola at the bottom of Mammoth's main run. **The Den** is its twin at the bottom of Wolf Creek, with speakers on the deck, and there is a smaller one under the terrain park. Outside both big lodges are fire pits with chairs: ride up slowly and press E or □ to sit and look at the mountain. Ride up to the doors and you walk in with your board under your arm. Arrow keys or the left stick walk, E or □ uses what you are next to, Esc or ○ backs out.
+Freshies is the lodge beside the gondola at the bottom of Tusk Mountain's main run. **The Den** is its twin at the bottom of Lone Wolf Pass, with speakers on the deck, and there is a smaller one under the terrain park. Outside both big lodges are fire pits with chairs: ride up slowly and press E or □ to sit and look at the mountain. Ride up to the doors and you walk in with your board under your arm. Arrow keys or the left stick walk, E or □ uses what you are next to, Esc or ○ backs out.
 
 - **Tuning bench.** Cold wax suits first light and night, all-round suits bluebird and storm, warm suits slush. The right one cuts drag by about a fifth, the wrong one adds about a quarter, and it wears off over roughly 9 km. Sharp edges hold on ice and grab on rails, dull ones do the opposite.
 - **Boardshop.** Races, slopestyle and timed runs pay prize money, and beating more riders pays more. Spend it on boards that ride differently: speed, edge hold, pop, rails and deep snow. Every one has its own artwork on a neon base. Money, boards and wax are saved in your browser.
@@ -172,7 +172,7 @@ Players' browsers connect directly to each other with WebRTC, so people in a roo
 
 ## The village
 
-At the Main Lodge on Mammoth the run splits: straight on is the park, left is the village. Everything along its street rides. Snow drifts lead up on to the roofs, the roofs are spaced so you can jump from one to the next, and the deck railings run level and then down the steps. There are street rails that go down, up and over, and a hotel and a village hall to drop off the end of. Walls are solid. It is also in the free ride drop list.
+At the Main Lodge on Tusk Mountain the run splits: straight on is the park, left is the village. Everything along its street rides. Snow drifts lead up on to the roofs, the roofs are spaced so you can jump from one to the next, and the deck railings run level and then down the steps. There are street rails that go down, up and over, and a hotel and a village hall to drop off the end of. Walls are solid. It is also in the free ride drop list.
 
 **Roofs:** nearly every building with room in front of it has a drift leading up on to its roof, the houses behind the shops included.
 
@@ -180,7 +180,7 @@ At the Main Lodge on Mammoth the run splits: straight on is the park, left is th
 
 **The village chair** starts on the flat below the last house. Follow the sign to the right, ride in and it takes you back up over the roofs to the top of the street. Create or U takes the gondola to the summit instead.
 
-## Big kickers and night lights on Mammoth
+## Big kickers and night lights on Tusk Mountain
 
 Five big kickers sit on the summit run: below the summit, in the couloir, below it, on the wall and on the big drop. Each has a dyed lip, a gap dug out of the snow and a down ramp to land on, with room to go round. The gaps run from 22 to 44 m along the ground. Their sizes are in `BK` in `index.html`.
 
@@ -188,11 +188,11 @@ At night, tall masts light the summit run in pools with dark between, and carry 
 
 ## Parks off the top, and tree lines
 
-**Mammoth**: Skyline leaves the summit on the far right and splits at the bottom. Left is **Podium Park**: rows of two and three kickers side by side, orange wall rides, hips and a ring. Right is **The Tusk**: gaps of 150 and 215 ft, each with two smaller kickers beside it, and rails up to 74 m long.
+**Tusk Mountain**: Skyline leaves the summit on the far right and splits at the bottom. Left is **Podium Park**: rows of two and three kickers side by side, orange wall rides, hips and a ring. Right is **The Tusk**: gaps of 150 and 215 ft, each with two smaller kickers beside it, and rails up to 74 m long.
 
-**Wolf Creek**: three runs fan out to the left from the summit. **The Howler** is a 450 m superpipe, **The Pack** a banked boardercross, **Big Bad Wolf** a slopestyle with 105 and 140 ft gaps and rails as thick as tree trunks. Pop with R2 to get up on them.
+**Lone Wolf Pass**: three runs fan out to the left from the summit. **The Howler** is a 450 m superpipe, **The Pack** a banked boardercross, **Big Bad Wolf** a slopestyle with 105 and 140 ft gaps and rails as thick as tree trunks. Pop with R2 to get up on them.
 
-Seven tree lines on each mountain link the runs, and three more link Podium Park and The Tusk. Yellow signs mark where they leave. In `index.html`, `rowOf` lays out a row of kickers, `W3` the Wolf Creek parks, `MSH` the Mammoth shelf, and `mk('Goat Path', ...)` and its neighbours the tree lines.
+Seven tree lines on each mountain link the runs, and three more link Podium Park and The Tusk. Yellow signs mark where they leave. In `index.html`, `rowOf` lays out a row of kickers, `W3` the Lone Wolf Pass parks, `MSH` the Tusk Mountain shelf, and `mk('Goat Path', ...)` and its neighbours the tree lines.
 
 ## The freeride face
 
@@ -204,9 +204,9 @@ Twist your shoulders with the left stick in the air and your head goes part of t
 
 ## Big Air Park and Knuckle Huck
 
-To the right of the halfpipe on Mammoth. Follow the signs from Freshies, or pick **Big Air Park** or **Huge kickers** from the drop list. Two rows of huge rails up to 68 m long, then kickers of 95, 115 and 125 ft. Hands off clears all three, tuck goes deeper. Each kicker has a wide lane down both sides that rolls over the knuckle with no gap to clear.
+To the right of the halfpipe on Tusk Mountain. Follow the signs from Freshies, or pick **Big Air Park** or **Huge kickers** from the drop list. Two rows of huge rails up to 68 m long, then kickers of 95, 115 and 125 ft. Hands off clears all three, tuck goes deeper. Each kicker has a wide lane down both sides that rolls over the knuckle with no gap to clear.
 
-**Knuckle Huck** is in the menu with Mammoth picked, and in rooms. Three judged runs, seven rivals. Any trick off the side of a kicker counts, from the foot of the ramp to past the knuckle, or out over the edge of the ramp. Straight over the gap does not: your best in full and your second best for about half. Best run wins, $1,200 to the winner.
+**Knuckle Huck** is in the menu with Tusk Mountain picked, and in rooms. Three judged runs, seven rivals. Any trick off the side of a kicker counts, from the foot of the ramp to past the knuckle, or out over the edge of the ramp. Straight over the gap does not: your best in full and your second best for about half. Best run wins, $1,200 to the winner.
 
 The park is `VENS.xl` and its ground `BIGP` in `index.html`. The comp is `HUCK`.
 
@@ -216,7 +216,7 @@ Chairs, cabins, towers and stations share one material, `liftMat` in `index.html
 
 ## The halfpipe
 
-Beside the terrain park on Mammoth, straight below Freshies. Go right out of the lodge, or pick **Halfpipe** from the drop list. It is 180 m long with 22 ft walls, and it lets you out beside the park's second kicker.
+Beside the terrain park on Tusk Mountain, straight below Freshies. Go right out of the lodge, or pick **Halfpipe** from the drop list. It is 180 m long with 22 ft walls, and it lets you out beside the park's second kicker.
 
 Steer up a wall or leave it alone and the rider lines up for the next one himself. Hands off he goes about 10 ft over the lip. Load R2 or Space through the bottom and let go as you reach the lip for around twice that. Let go a little late and the board clips the lip and costs you height. Hold on well past it and it hangs up (`LIPQ`). He always comes back down on the same wall. Spins, flips and grabs work as they do on a jump and link into a line. Going up and coming back down is already half a turn, so a spin that way is named 180 more than on a jump, and one the other way is an alley-oop. Hold L1 + R1 or Z + X pointed uphill for a tow back to the top.
 
