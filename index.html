@@ -2231,10 +2231,14 @@ function buildVillage(){const v=VIL;if(v.G)return;const G_=v.G=new T.Group();top
  G_.traverse(o=>{for(const m of[].concat(o.material||[]))if(m.isMeshStandardMaterial&&m!=snowM)m.envMapIntensity=WNOW.env})}
 function villLod(){const v=VIL;if(!v.G)return;const z=-cam.position.z,d=z>v.S0-900;v.det.visible=d;for(const c of v.ch){const n=Math.abs(z-c.s)<(q_<1?70:105);c.near.visible=n&&d;c.far.visible=!n&&z>v.S0-1600}}
 function step(dt){villStep();towPull(dt);step_(dt);chute(dt);railSolid(dt);villWalls()}
-const CHUTE={ease:9,back:26,turn:4.5};
-function chute(dt){if(!TOP||WOLF||!P.ground||P.crash||P.held||P.grind)return;const s=-P.p.z;if(s<680||s>1180)return;const n=TPK.nar(s);if(n<.05||TPK.off2(P.p.x,s)<4)return;const u=P.p.x-TPK.cx(s),e=Math.sign(u)||1,o=Math.abs(u)-TPK.hw(s);if(o<-5||o>40)return;
- const sl=(TPK.cx(s+2)-TPK.cx(s-2))/4,w=clamp(K.r-K.l+ax+J.lx,-1,1)*e,up=ss(.35,.9,w),k=ss(-5,4,o)*n*(1-.75*up),v=P.v,out=(v.x+sl*v.z)*e;if(out>0)v.x-=e*out*(1-Math.exp(-CHUTE.ease*k*dt));v.x-=e*CHUTE.back*k*ss(-4,6,o)*dt;if(o>3&&up<.5&&CHUTE.back){P.p.x-=e*(o-3)*(1-Math.exp(-2.6*n*dt));const h=H(P.p.x,-P.p.z);if(P.p.y>h)P.p.y=Math.max(h,P.p.y-16*dt);if(v.y>0)v.y*=Math.exp(-4*dt)}
- const sp=Math.hypot(v.x,v.z);if(sp>3&&Math.abs(P.kick)<.3&&!(P.brake>.4)){const hd=Math.atan2(-v.x,-v.z),d=wrap(hd-P.yaw);if(Math.abs(d)<1.2)P.yaw=wrap(P.yaw+d*(1-Math.exp(-CHUTE.turn*k*dt)))}}
+/* the couloir's walls. He rides up them like a bank: the speed he has is turned along the wall, never taken, and the board stays on the snow so it always answers.
+   Steer away and he carves straight off it, steer into it and he rides a few metres up, let go and it rolls him gently back down */
+const CHUTE={roll:2.2,wall:5,off:8,up:5,rate:4.2};
+function chute(dt){if(!TOP||WOLF||!P.ground||P.crash||P.held||P.grind)return;const s=-P.p.z;if(s<680||s>1180)return;const n=Math.min(1,TPK.nar(s)*2);if(n<.05||TPK.off2(P.p.x,s)<4)return;const u=P.p.x-TPK.cx(s),e=Math.sign(u)||1,o=Math.abs(u)-TPK.hw(s);if(o<-4||o>40)return;
+ const v=P.v,sp=Math.hypot(v.x,v.z),all=v.length();if(sp<2)return;const sl=(TPK.cx(s+2)-TPK.cx(s-2))/4,base=Math.atan(sl),h=Math.atan2(v.x,-v.z),w=clamp(K.r-K.l+ax+J.lx,-1,1)*e,k=ss(-4,1.5,o),hi=ss(0,7,o);
+ /* how fast he should be crossing, outward positive */const out=Math.sin(wrap(h-base))*sp*e,tgt=-CHUTE.roll*k-CHUTE.wall*hi-CHUTE.off*Math.max(0,-w)*k+CHUTE.up*Math.max(0,w)*(1-ss(.5,4,o));if(out<=tgt)return;
+ const nw=out+(tgt-out)*(1-Math.exp(-CHUTE.rate*(.35+k+hi)*n*k*dt)),a=Math.asin(clamp(nw/sp,-.9,.9))*e+base,d=wrap(a-h);if(Math.abs(wrap(h-base))>1.5)return;
+ v.x=Math.sin(a)*sp;v.z=-Math.cos(a)*sp;P.yaw=wrap(P.yaw-d);/* and stay on the snow */const N=normalAt(P.p.x,s);v.y=-(v.x*N.x+v.z*N.z)/Math.max(.2,N.y);const l=v.length();if(l>all)v.multiplyScalar(all/l)}
 function step_(dt){huckW();const g=9.81,p=P.p,v=P.v;const kx=(P.fl&&P.fx?0:K.r-K.l)+ax;let inp=clamp(kx+J.lx,-1,1);if(J.on&&P.ground&&!P.grind&&K.j&&Math.abs(J.lx)>.45)inp*=flipL.kt<.4&&flipL.side?0:lerp(1,.22,ss(.04,.25,P.load));let brk_=0,s_=0;const brk0=J.b?K.d&&G.done?1:0:Math.max(K.d,ss(.5,.95,J.ly)*(P.ground&&(K.j||flipL.kt<.4||J.ly>.5&&lipAhead())?.12:1)),tk=J.b?0:K.u||J.ly<-.5&&-J.ly>Math.abs(J.lx)?1:0;const s=-p.z;{const q=P.tt>-.3&&(!P.mm||!P.ground||lipAhead());P.fa=damp(P.fa,q?1:0,q?14:6,dt)}weigh(dt);flipStick(dt);
  /* the tail goes the way the body stick is pushed, against the carve. With R2 down that same move is a wind-up instead */
  P.op=J.on&&!J.b&&P.ground&&!P.grind&&!P.mm&&!P.btT&&!P.crash&&!K.j&&!P.load&&!(P.tt>0)&&!J.rk&&!carveOn(inp)&&(P.op||J.ux*inp<-.04)&&Math.abs(J.ux)>(P.op?.15:.25)&&Math.abs(J.ux)>Math.abs(J.uy)*.8?1:0;
