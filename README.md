@@ -183,6 +183,10 @@ The Sound tab in the menu, and the Sound button while you ride, have faders for 
 
 `sfx/tree.mp3` is an original recording that plays for each tree you pass close to. It starts early so its loudest moment lands as the trunk goes by, on that side, and neighbouring trees never share a pitch. The settings are in `TREE` in `index.html`: `level`, `reach` (how close counts, in metres) and `near` and `wide` (how far the pitch moves, in semitones).
 
+## Board flex
+
+The board is solid between the feet and the tips bend. Presses bow the end you lean on, hard carves lift both tips, the tail loads and whips straight when you pop, and landings fold them up. The numbers are in `FLEX` in `index.html`.
+
 ## Hitting steel
 
 `sfx/shin.mp3` is an original recording for a leg meeting a rail, a pipe or the metal edge of a box. Hard hits are loud, a knock on the way past is quiet. Turn it with `SHIN.level` in `index.html`.
