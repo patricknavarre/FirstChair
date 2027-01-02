@@ -30,14 +30,15 @@ A racer who goes down lets out the Wilhelm scream, from [Freesound sound 64940](
 - **Skis or snowboard**: pick either in the menu. Same physics, with poles you plant and push with
 - **Wolf Creek**: a third world, inspired by the real ski area in Colorado (unofficial, simplified and steeper). Seven runs off the Treasure Stoke chair. Glory Hole, Tranquility, Alberta Face and Treasure Falls are plain runs; The Howler (superpipe), The Pack (boardercross) and Big Bad Wolf (gigantic slopestyle) are made up for the game. Each run is timed, with your best kept
 - **The Main Park** is part of Mammoth: ride from the summit, cross the flat at Main Lodge and go under the DROP IN gate, or turn right for the gondola. At the bottom, wait for the chair back up the park or press Create for the gondola to the summit
-- **Mammoth slopestyle**: a contest course with four rows of rails and boxes and four kickers with 90 to 120 ft gaps and steep landings, ending on the money booter, judged out of 100 in front of a crowd
+- **Mammoth slopestyle**: a contest course with four rows of rails and boxes and three kickers with 85 to 120 ft gaps and steep landings, ending on the money booter, judged out of 100 in front of a crowd
 - **Wolf Creek slopestyle**: 60, 65 and 70 ft kickers and four rows, with logs, a culvert and a barn wall
 - **Boardercross** on both mountains: banked bends, rollers and tables against the AI racers. Mammoth's is 2.4 km long and 34 m wide, with 12 m berms and tables you can fly for over three seconds
 - **Race**: against 1 to 10 AI racers, or alone. On the mountain it's a boardercross course of rolling banks, rollers and jumps. In Neon City it's the whole street, gaps, giant rails, taxis and all. You can punch racers to knock them down
 - **Free ride**: the whole mountain, no clock. On Mammoth and Wolf Creek the Lift button (or Create) also takes you to the contest courses, where you can lap the jump line, and the gondola or chair brings you back up
 - **Slopestyle** (mountain only): three big kickers into six rows of rails and boxes, scored on tricks
 - **Slopestyle comps**: the Locals' Jam on the Mountain, the Wolf Creek Open and the Mammoth Grand Final. Two or three judged runs against five to nine riders who ride the same course, best run counts, and the top three split the purse. Punch a rival and it costs them points. Friends in a room can enter one together. The fields and purses are in `COMPS` in `index.html`
-- **Season**: the Locals' Jam, the Wolf Creek Open, the Knuckle Huck and the Mammoth Grand Final in order, against the same seven riders, with points for every place and double at the final. They keep their form, one of them is your rival, and they remember: a rider you beat comes back sharper, and one you punched sharper still. Sponsors ask for you as you do well. Sign one at a time: each pays for something different and brings a jacket, and two bring a board you can't buy. Every season is harder than the last. Leave before the last run and that event starts over. It's saved in your browser. The events, points and sponsors are in `SEV`, `SPT` and `SPON`
+- **Season**: the Locals' Jam, the Wolf Creek Open, the Knuckle Huck, the Loading Dock Jam and the Mammoth Grand Final in order, against the same seven riders, with points for every place and double at the final. They keep their form, one of them is your rival, and they remember: a rider you beat comes back sharper, and one you punched sharper still. Sponsors ask for you as you do well. Sign one at a time: each pays for something different and brings a jacket, and two bring a board you can't buy. Every season is harder than the last. Leave before the last run and that event starts over. It's saved in your browser. The events, points and sponsors are in `SEV`, `SPT` and `SPON`
+- **Van life**: in a season you live in a van and drive from one comp to the next. What you win on the tour, and what your sponsor pays, is road money, and only road money buys gas and food. A season starts with $120 and a little gas. A win gets you to the next event; a low finish usually doesn't. Short of gas, anything you earn on ordinary runs goes in the van until you can leave, or you can get a tow and miss the event for no points. Your savings pay for seven things to fix up the van, and each one shows on it. What is left in the van after the last event goes to your savings. The numbers are in `VUP`, `VLEG`, `GAS` and `ROAD0`
 - **Today's challenge**: one goal on one course, the same for everybody, new at midnight. It pays $250 the first time you make it each day. The goals are in `GOALS`
 
 The ends of the board are live on rails. A nose that's slightly too low bends against the end, catches, and springs you up on to it, at the cost of some speed and balance. A crooked landing drags the tip straight, and a fast, badly angled one hooks it and throws you. The numbers are in `NOSE`, `AIRT` (twist in the air), `LEGS` (pushing the board out) and `POP` (light on the rider).
@@ -115,6 +116,10 @@ With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slo
 **Coming in crooked or too fast** never throws you upward. If you are slow or straight enough the board turns onto the rail and rides it. If not, it slides flat across the top and off the far side.
 
 
+## The Warehouse
+
+A mountain indoors. One slope, over a kilometre long and 150 m wide, under a steel roof, with its own chairlift and a lounge across the bottom. Three lines run side by side on different levels: the Mezzanine, a raised deck that ends in two drops; the Big Line, two rows of three kickers abreast (up to 140 ft); and the Trench, a winding gully with banked walls. They meet at a crossover half way, where a crane swings two loads of containers over the snow: land on one and it carries you across to the next line. Hips on the seams throw you between lines anywhere else. Twenty giant rails and wall rides, and the Container Line, five shipping containers end to end. Pick it on the menu for free ride, Slopestyle or the Loading Dock Jam. The light never changes in there, and your own weather comes back when you leave. It is `VENS.wh` in `index.html`; the building is `buildHall()`.
+
 ## The lodge
 
 Freshies is the lodge beside the gondola at the bottom of Mammoth's main run. **The Den** is its twin at the bottom of Wolf Creek, with speakers on the deck, and there is a smaller one under the terrain park. Outside both big lodges are fire pits with chairs: ride up slowly and press E or □ to sit and look at the mountain. Ride up to the doors and you walk in with your board under your arm. Arrow keys or the left stick walk, E or □ uses what you are next to, Esc or ○ backs out.
@@ -172,15 +177,15 @@ At night, tall masts light the summit run in pools with dark between, and carry 
 
 ## Parks off the top, and tree lines
 
-**Mammoth**: Skyline leaves the summit on the far right and splits at the bottom. Left is **Podium Park**: rows of two and three kickers side by side, orange wall rides, hips and a ring. Right is **The Tusk**: gaps of 240, 300 and 360 ft, each with two smaller kickers beside it, and rails up to 74 m long.
+**Mammoth**: Skyline leaves the summit on the far right and splits at the bottom. Left is **Podium Park**: rows of two and three kickers side by side, orange wall rides, hips and a ring. Right is **The Tusk**: gaps of 150 and 215 ft, each with two smaller kickers beside it, and rails up to 74 m long.
 
-**Wolf Creek**: three runs fan out to the left from the summit. **The Howler** is a 450 m superpipe, **The Pack** a banked boardercross, **Big Bad Wolf** a slopestyle with 170 and 230 ft gaps and rails as thick as tree trunks. Pop with R2 to get up on them.
+**Wolf Creek**: three runs fan out to the left from the summit. **The Howler** is a 450 m superpipe, **The Pack** a banked boardercross, **Big Bad Wolf** a slopestyle with 105 and 140 ft gaps and rails as thick as tree trunks. Pop with R2 to get up on them.
 
 Seven tree lines on each mountain link the runs, and three more link Podium Park and The Tusk. Yellow signs mark where they leave. In `index.html`, `rowOf` lays out a row of kickers, `W3` the Wolf Creek parks, `MSH` the Mammoth shelf, and `mk('Goat Path', ...)` and its neighbours the tree lines.
 
 ## Big Air Park and Knuckle Huck
 
-To the right of the halfpipe on Mammoth. Follow the signs from Freshies, or pick **Big Air Park** or **Huge kickers** from the drop list. Two rows of huge rails up to 68 m long, then kickers of 150, 170 and 200 ft. Hands off clears all three, tuck goes deeper. Each kicker has a wide lane down both sides that rolls over the knuckle with no gap to clear.
+To the right of the halfpipe on Mammoth. Follow the signs from Freshies, or pick **Big Air Park** or **Huge kickers** from the drop list. Two rows of huge rails up to 68 m long, then kickers of 95, 115 and 125 ft. Hands off clears all three, tuck goes deeper. Each kicker has a wide lane down both sides that rolls over the knuckle with no gap to clear.
 
 **Knuckle Huck** is in the menu with Mammoth picked, and in rooms. Three judged runs, seven rivals. Any trick off the side of a kicker counts, from the foot of the ramp to past the knuckle, or out over the edge of the ramp. Straight over the gap does not: your best in full and your second best for about half. Best run wins, $1,200 to the winner.
 
