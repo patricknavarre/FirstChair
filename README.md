@@ -40,6 +40,8 @@ A racer who goes down lets out the Wilhelm scream, from [Freesound sound 64940](
 - **Season**: the Locals' Jam, the Wolf Creek Open, the Knuckle Huck and the Mammoth Grand Final in order, against the same seven riders, with points for every place and double at the final. They keep their form, one of them is your rival, and they remember: a rider you beat comes back sharper, and one you punched sharper still. Sponsors ask for you as you do well. Sign one at a time: each pays for something different and brings a jacket, and two bring a board you can't buy. Every season is harder than the last. Leave before the last run and that event starts over. It's saved in your browser. The events, points and sponsors are in `SEV`, `SPT` and `SPON`
 - **Today's challenge**: one goal on one course, the same for everybody, new at midnight. It pays $250 the first time you make it each day. The goals are in `GOALS`
 
+The ends of the board are live on rails. A nose that's slightly too low bends against the end, catches, and springs you up on to it, at the cost of some speed and balance. A crooked landing drags the tip straight, and a fast, badly angled one hooks it and throws you. The numbers are in `NOSE`, `AIRT` (twist in the air), `LEGS` (pushing the board out) and `POP` (light on the rider).
+
 ## Lines
 
 Tricks that follow each other link into one line. Every different trick makes the whole line worth a quarter more, up to four times over, and a repeat is worth less. On plain snow you have a couple of seconds to start the next trick. The clock waits while you are in the air, on a rail, in a manual or in a butter, so those are how you get from one jump to the next. Ride it out and it counts. Fall and it is gone. `LINE.win` sets how long you have
