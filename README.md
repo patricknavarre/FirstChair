@@ -167,7 +167,7 @@ At night, tall masts light the summit run in pools with dark between, and carry 
 
 To the right of the halfpipe on Mammoth. Follow the signs from Freshies, or pick **Big Air Park** or **Huge kickers** from the drop list. Two rows of huge rails up to 68 m long, then kickers of 150, 170 and 200 ft. Hands off clears all three, tuck goes deeper. Each kicker has a wide lane down both sides that rolls over the knuckle with no gap to clear.
 
-**Knuckle Huck** is in the menu with Mammoth picked, and in rooms. Three judged runs, seven rivals. Only tricks thrown off a knuckle count: your best in full and your second best for about half. Best run wins, $1,200 to the winner.
+**Knuckle Huck** is in the menu with Mammoth picked, and in rooms. Three judged runs, seven rivals. Any trick off the side of a kicker counts, from the foot of the ramp to past the knuckle, or out over the edge of the ramp. Straight over the gap does not: your best in full and your second best for about half. Best run wins, $1,200 to the winner.
 
 The park is `VENS.xl` and its ground `BIGP` in `index.html`. The comp is `HUCK`.
 
