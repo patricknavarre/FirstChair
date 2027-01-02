@@ -117,10 +117,11 @@ With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slo
 
 ## The lodge
 
-Freshies is the lodge beside the gondola at the bottom of Mammoth's main run. There is another under the terrain park and one at Wolf Creek. Ride up to the doors and you walk in with your board under your arm. Arrow keys or the left stick walk, E or □ uses what you are next to, Esc or ○ backs out.
+Freshies is the lodge beside the gondola at the bottom of Mammoth's main run. **The Den** is its twin at the bottom of Wolf Creek, with speakers on the deck, and there is a smaller one under the terrain park. Outside both big lodges are fire pits with chairs: ride up slowly and press E or □ to sit and look at the mountain. Ride up to the doors and you walk in with your board under your arm. Arrow keys or the left stick walk, E or □ uses what you are next to, Esc or ○ backs out.
 
 - **Tuning bench.** Cold wax suits first light and night, all-round suits bluebird and storm, warm suits slush. The right one cuts drag by about a fifth, the wrong one adds about a quarter, and it wears off over roughly 9 km. Sharp edges hold on ice and grab on rails, dull ones do the opposite.
 - **Boardshop.** Races, slopestyle and timed runs pay prize money, and beating more riders pays more. Spend it on boards that ride differently: speed, edge hold, pop, rails and deep snow. Every one has its own artwork on a neon base. Money, boards and wax are saved in your browser.
+- **Lenses.** Clear by default. Amber, Black Ice and Alpenglow are for sale; Moonshot, Evergreen and Prism are earned (daily challenge, a win, a season podium). G or D-pad up swaps them while riding. Each one has a setting for full sun, low sun, storm and night in `GEAR` (`g:`), and the picture is graded with it in `see()`.
 - **Clothes.** The same shop sells five helmets, six jackets, six pairs of pants, five pairs of gloves and five pairs of goggles, $100 to $1,400. Your rider tries each one on and turns round for you. Friends see what you wear. The list is `GEAR` in `index.html`, the prints are in `GP`.
 - **The DJ** plays the same tracks as the mountain, muffled through the walls until you go in. Ask for the next one at the booth.
 
