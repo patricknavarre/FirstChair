@@ -171,6 +171,10 @@ To the right of the halfpipe on Mammoth. Follow the signs from Freshies, or pick
 
 The park is `VENS.xl` and its ground `BIGP` in `index.html`. The comp is `HUCK`.
 
+## The lifts
+
+Chairs, cabins, towers and stations share one material, `liftMat` in `index.html`. Each part says what it is made of (`LK`: paint, steel, rubber, padding, timber, concrete, snow) and the surface is worked out from that. Only the closest few chairs and cabins are drawn in full detail.
+
 ## The halfpipe
 
 Beside the terrain park on Mammoth, straight below Freshies. Go right out of the lodge, or pick **Halfpipe** from the drop list. It is 180 m long with 22 ft walls, and it lets you out beside the park's second kicker.
