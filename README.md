@@ -9,7 +9,7 @@ Open `index.html` in a browser. You need to be online, because Three.js and the 
 ## Worlds
 
 - **Mountain**: 2.5 km of snow with a bowl, forest, gully and slopestyle park. Conditions are bluebird, last light, storm and night, when floodlights line the run and your board glows
-- **Neon City**: a rainy night run on a hoverboard over rooftops, streets, a storm drain and an elevated line, with huge gaps to clear, taxis to dodge and two giant rails that carry you over breaks in the street
+- **Neon City**: a rainy night run on a hoverboard over rooftops, streets, a storm drain and an elevated line, with huge gaps to clear, taxis to dodge, giant ramps up to fat rails that climb the fronts of buildings, a line across the rooftops, and two giant live rails that carry you over breaks in the street
 
 ## Music and sound
 
@@ -105,6 +105,8 @@ With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slo
 **On the big jumps** the rider checks his speed between hits, so hands off lands you just past the knuckle. Tuck to go deeper, and load and release R2 at the lip to go higher.
 
 **Rails** are physics, with nothing pulling you on. The ramps stop short, so you line up straight, come in around 25 mph, load R2 and let go at the lip. Your sideways drift, spin and speed all come onto the rail with you: too crooked and you slide off the side, too low and you catch the nose, too much speed or pop and you overshoot. You can also hit them from the side: come in on a slant, pop just before it, and the board slides up on top. Cross too fast and you tap it and carry on over. On the rail you are a weight balanced over a narrow support. The right stick pushes the board around under you, as far as you push it, and letting go brings it back. Every push also moves your weight: a quick one the other way catches a tip, and holding it hard over on thin steel tips you off. Steel is quick and twitchy, boxes are wide and slippery, logs drag.
+
+**Neon City's rails** ride the same way. Giant ramps throw you up to the big ones: The Billboard, Window Washer and Fifth Floor run along the buildings, and The Big Dipper and Harbour Line hang over the street. On a long flight to one you can lean a little to hold your line. Fire Escape takes you up to the roof line: three gaps, four rails and jumps across the blocks, then The Way Down back to the street. Skyhook and The coaster are live and pull you along, over the breaks in the road.
 
 **Point the board at the rail.** Where it points when it lands decides what happens. Within about 8° it locks on. At 15 to 20° it starts sliding the way it points, and you have to lean it back. Past about 35° it clips the end of a round rail and goes by. Square across for a boardslide counts as straight too.
 
