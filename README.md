@@ -85,11 +85,11 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 | L1 / R1 | | Grab, picked with the right stick | |
 | L1 + R1, pointed uphill | In free ride, a snowmobile tows you up at three times your speed. Hold to stay on the rope | | |
 
-**Spins** are set before takeoff. Hold R2, wind the right stick one way, then flick it the other way at the lip as you let go: wind right, spin left. Without R2 nothing winds up. The longer you wind up, the more you spin. How long you hold R2 sets the jump. On flat ground a quick tap gives a 180 and a longer one a 360, and never more. Off a big jump there is time for bigger spins. Half a load clears a small kicker and a full load the biggest gaps.
+**Spins** are set before takeoff. Hold R2, wind the right stick one way, then flick it the other way at the lip as you let go: wind right, spin left. Without R2 nothing winds up. The longer you wind up, the more you spin. How long you hold R2 sets the jump. On flat ground a quick tap gives a 180 and a longer one a 360, and never more. Off a big jump there is time for bigger spins. The spin keeps the speed it left with, so a hard wind-up with a full pop goes past the mark and a lazy one comes up short. Put it right on the way: push the left stick the way you are spinning to pull in and come round quicker, or against it to open up and nearly stop (on keys, left and right). Well short or well past and you fall. Half a load clears a small kicker and a full load the biggest gaps.
 
 **Flips** are on the left stick. Load R2, hold the stick one way into the jump, and flick it the other way as you let go. The rider goes over the way you throw it. To the sides, only a full push counts, both ways. Or keep it simple off a jump and hold all the way left or right through the pop: he goes over that way, a little slower. On flat snow that is just a turn. Side to side takes him over his heels or toes: in regular, right to left is a backflip and left to right is a front flip, and riding switch they swap. Back to front goes over the nose (a tamedog), front to back over the tail (a wildcat). On skis, side to side is a lincoln loop. Nothing lands a flip for you. He leaves with the turn you threw and keeps it: hold the stick the way he is turning to tuck and go round quicker, let go to coast, and push the opposite way to slow it down. A bit out and he rides it off with less speed. Come down on his back or his head and he falls. You can throw one anywhere, but off flat ground it takes a full pop or plenty of speed to get it all the way round. Hold the stick the way he is turning and he goes round twice if there is air for it, or three times off the biggest kickers.
 
-**Pointing the board** is the left stick in the air. It turns up to flat across and stays there until you let go, so you can land on a rail at the angle you want. On snow a crooked landing skids round straight and rides on. Only flat across catches an edge.
+**Pointing the board** is the left stick in the air. It turns up to flat across and stays there until you let go, so you can land on a rail at the angle you want. On snow a slightly crooked landing skids round straight and rides on. Further out it washes out from under you, and flat across catches the edge.
 
 **Grabs**, by right stick direction while holding L1 or R1: forward nose, forward right japan, right method, back right stalefish, back tail, back left truck driver, left mute, forward left crail. Centred, L1 is a melon and R1 an indy.
 
@@ -183,6 +183,14 @@ At night, tall masts light the summit run in pools with dark between, and carry 
 
 Seven tree lines on each mountain link the runs, and three more link Podium Park and The Tusk. Yellow signs mark where they leave. In `index.html`, `rowOf` lays out a row of kickers, `W3` the Wolf Creek parks, `MSH` the Mammoth shelf, and `mk('Goat Path', ...)` and its neighbours the tree lines.
 
+## The freeride face
+
+To the right of The Tusk, from the sign at the top or from the drop list. Three lines run side by side to the bottom. **Powder Keg** is a jump line of eight kickers, built so the slope alone carries you over each one. **The Gully** winds between banks you can ride up. **The cliffs** are nine bands of rock from 7 to 20 m high, with a clean way off the middle of each. Ride close to an edge and stones knock loose. Drop a big one and sometimes part of it comes down after you. It is `FACE` in `index.html`.
+
+## First person
+
+You look out through the goggles: a thin rounded rim, foam, and a lens that catches the sun as you turn. Snow sticks to the lens, melts to drops and runs off, and packs in round the rim the longer you ride. Stand still for a moment and you wipe it. Storms fill it fastest.
+
 ## Big Air Park and Knuckle Huck
 
 To the right of the halfpipe on Mammoth. Follow the signs from Freshies, or pick **Big Air Park** or **Huge kickers** from the drop list. Two rows of huge rails up to 68 m long, then kickers of 95, 115 and 125 ft. Hands off clears all three, tuck goes deeper. Each kicker has a wide lane down both sides that rolls over the knuckle with no gap to clear.
@@ -235,7 +243,13 @@ The board is solid between the feet and the tips bend. Presses bow the end you l
 
 ## Falling
 
-`sfx/fall.mp3` is an original recording for a body meeting the snow after a jump. It plays once a fall, louder and lower the harder he lands. Turn it with `FALL.level` in `index.html`.
+Falls keep the speed you had.
+
+- **Catching an edge** whips you over it, flat on to the snow, and if you were quick you keep going over.
+- **Coming off a big jump wrong** is a body tumble, arms and legs loose, a knock each time you come round. It lasts as long as the speed does.
+- **Landing at the wrong angle** washes the board out and you slide on your hip.
+
+It is the same on skis. The numbers are in `newFall`, `tumble` and `bail` in `index.html`.
 
 ## The speakers
 
