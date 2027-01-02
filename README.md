@@ -72,7 +72,7 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 | Control | On snow | In the air | On rails |
 |---|---|---|---|
 | Left stick | Carve, forward to tuck, back to brake | Flips, see below | Rotate |
-| Right stick | Moves the rider: with R2 held, sideways winds up for a spin. Back and forward shifts his weight. Without R2, sideways pushes the tail out that way and sprays snow; hard over stops you | Points the board left or right, tweaks the nose up or down; with L1 or R1, picks the grab | Pushes the board around under you, and balances you. Back or forward presses the tail or nose |
+| Right stick | Moves the rider: with R2 held, sideways winds up for a spin. Back and forward shifts his weight. Without R2, sideways pushes the tail out that way and sprays snow; hard over stops you | Points the board left or right, tweaks the nose up or down; with L1 or R1, picks the grab | Pushes the board around under you, and balances you. With L2, back or forward presses the tail or nose |
 | R2 | Hold to load, let go to jump | | Hold, let go to jump off |
 | L2 + right stick back or forward | Tail or nose manual | | |
 | L2 + right stick left or right | Slash: kick the tail out and spray snow | | |
@@ -95,7 +95,7 @@ Pull the right stick back on the way up a jump and push it forward at the lip to
 
 □ punches, △ resets, ○ joins a friend's race, Create takes the lift in free ride, pressing the touchpad goes through the views (far, close behind the rider, first person), clicking R3 mixes into the next track and L3 into the previous one, and Options opens the menu. In the menu, L1 or R1 changes world and left or right on the D-pad changes conditions.
 
-Push the right stick left or right and the rider leans into that side and digs the edge in. On its own it builds a slow carve, turning about the middle of the board. With the left stick the same way it is a hard carve with a deep track. Held hard over on its own for about a second, he comes round to a stop. Against the left stick it pushes the tail out instead, and L2 with the right stick is the quick slash. After a jump or a rail, let the stick come back to the middle first. Push the left stick forward to go again.
+Push the right stick left or right and the rider leans into that side and digs the edge in. On its own it builds a slow carve, turning about the middle of the board. With the left stick the same way it is a hard carve with a deep track. Held hard over on its own for about a second, he comes round to a stop. The tail slides a little as it goes and pushes snow. Against the left stick it slides right out instead, and L2 with the right stick is the quick slash. After a jump or a rail, let the stick come back to the middle first. Push the left stick forward to go again.
 
 With Mammoth or Wolf Creek picked in the menu, and □ starts free ride, △ slopestyle and ○ boardercross. On Mammoth, Create starts at the summit. The start screen lists every drop spot under "Or start from", the village and Gap Street included: click one, or on Mammoth and Wolf Creek move with D-pad up and down and press □.
 
@@ -162,6 +162,14 @@ At the Main Lodge on Mammoth the run splits: straight on is the park, left is th
 Five big kickers sit on the summit run: below the summit, in the couloir, below it, on the wall and on the big drop. Each has a dyed lip, a gap dug out of the snow and a down ramp to land on, with room to go round. The gaps run from 22 to 44 m along the ground. Their sizes are in `BK` in `index.html`.
 
 At night, tall masts light the summit run in pools with dark between, and carry on down the park with a pair at each kicker. The village street has short warm lamps between the houses. `FM.pow` is how bright all of it is, `FM.d` is how far apart the masts stand, and `FM.vp` is the street lamps alone.
+
+## The halfpipe
+
+Beside the terrain park on Mammoth, straight below Freshies. Go right out of the lodge, or pick **Halfpipe** from the drop list. It is 180 m long with 22 ft walls, and it lets you out beside the park's second kicker.
+
+Steer up a wall or leave it alone and the rider lines up for the next one himself. Hands off he goes about 10 ft over the lip. Load R2 or Space through the bottom and let go as you reach the lip for around twice that. He always comes back down on the same wall. Spins, flips and grabs work as they do on a jump and link into a line. Going up and coming back down is already half a turn, so a spin that way is named 180 more than on a jump, and one the other way is an alley-oop. Hold L1 + R1 or Z + X pointed uphill for a tow back to the top.
+
+The shape is in `HPIPE` and the riding numbers in `PIPEG` in `index.html`.
 
 ## Sound levels
 
