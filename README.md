@@ -83,7 +83,7 @@ Plug it in or pair it, then press any button. The left stick is the board and th
 
 **Spins** are set before takeoff. Hold R2, wind the right stick one way, then flick it the other way at the lip as you let go: wind right, spin left. Without R2 nothing winds up. The longer you wind up, the more you spin. How long you hold R2 sets the jump. On flat ground a quick tap gives a 180 and a longer one a 360, and never more. Off a big jump there is time for bigger spins. Half a load clears a small kicker and a full load the biggest gaps.
 
-**Flips** are on the left stick. Load R2, hold the stick one way into the jump, and flick it the other way as you let go. The rider goes over the way you throw it. Or keep it simple and hold left or right all the way through the pop: he goes over that way, a little slower. Side to side takes him over his heels or toes: in regular, right to left is a backflip and left to right is a front flip, and riding switch they swap. Back to front goes over the nose (a tamedog), front to back over the tail (a wildcat). On skis, side to side is a lincoln loop. Nothing lands a flip for you. He leaves with the turn you threw and keeps it: hold the stick the way he is turning to tuck and go round quicker, let go to coast, and push the opposite way to slow it down. A bit out and he rides it off with less speed. Come down on his back or his head and he falls.
+**Flips** are on the left stick. Load R2, hold the stick one way into the jump, and flick it the other way as you let go. The rider goes over the way you throw it. Or keep it simple and hold left or right all the way through the pop: he goes over that way, a little slower. Side to side takes him over his heels or toes: in regular, right to left is a backflip and left to right is a front flip, and riding switch they swap. Back to front goes over the nose (a tamedog), front to back over the tail (a wildcat). On skis, side to side is a lincoln loop. Nothing lands a flip for you. He leaves with the turn you threw and keeps it: hold the stick the way he is turning to tuck and go round quicker, let go to coast, and push the opposite way to slow it down. A bit out and he rides it off with less speed. Come down on his back or his head and he falls. A flip needs a real jump under it, so there is none to be had off flat ground. Hold the stick the way he is turning and he goes round twice if there is air for it, or three times off the biggest kickers.
 
 **Pointing the board** is the left stick in the air. It turns up to flat across and stays there until you let go, so you can land on a rail at the angle you want. On snow a crooked landing skids round straight and rides on. Only flat across catches an edge.
 
@@ -163,11 +163,19 @@ Five big kickers sit on the summit run: below the summit, in the couloir, below 
 
 At night, tall masts light the summit run in pools with dark between, and carry on down the park with a pair at each kicker. The village street has short warm lamps between the houses. `FM.pow` is how bright all of it is, `FM.d` is how far apart the masts stand, and `FM.vp` is the street lamps alone.
 
+## Big Air Park and Knuckle Huck
+
+To the right of the halfpipe on Mammoth. Follow the signs from Freshies, or pick **Big Air Park** or **Huge kickers** from the drop list. Two rows of huge rails up to 68 m long, then kickers of 150, 170 and 200 ft. Hands off clears all three, tuck goes deeper. Each kicker has a wide lane down both sides that rolls over the knuckle with no gap to clear.
+
+**Knuckle Huck** is in the menu with Mammoth picked, and in rooms. Three judged runs, seven rivals. Only tricks thrown off a knuckle count: your best in full and your second best for about half. Best run wins, $1,200 to the winner.
+
+The park is `VENS.xl` and its ground `BIGP` in `index.html`. The comp is `HUCK`.
+
 ## The halfpipe
 
 Beside the terrain park on Mammoth, straight below Freshies. Go right out of the lodge, or pick **Halfpipe** from the drop list. It is 180 m long with 22 ft walls, and it lets you out beside the park's second kicker.
 
-Steer up a wall or leave it alone and the rider lines up for the next one himself. Hands off he goes about 10 ft over the lip. Load R2 or Space through the bottom and let go as you reach the lip for around twice that. He always comes back down on the same wall. Spins, flips and grabs work as they do on a jump and link into a line. Going up and coming back down is already half a turn, so a spin that way is named 180 more than on a jump, and one the other way is an alley-oop. Hold L1 + R1 or Z + X pointed uphill for a tow back to the top.
+Steer up a wall or leave it alone and the rider lines up for the next one himself. Hands off he goes about 10 ft over the lip. Load R2 or Space through the bottom and let go as you reach the lip for around twice that. Let go a little late and the board clips the lip and costs you height. Hold on well past it and it hangs up (`LIPQ`). He always comes back down on the same wall. Spins, flips and grabs work as they do on a jump and link into a line. Going up and coming back down is already half a turn, so a spin that way is named 180 more than on a jump, and one the other way is an alley-oop. Hold L1 + R1 or Z + X pointed uphill for a tow back to the top.
 
 The shape is in `HPIPE` and the riding numbers in `PIPEG` in `index.html`.
 
