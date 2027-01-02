@@ -125,6 +125,12 @@ A mountain indoors. One slope, over a kilometre long and 150 m wide, under a ste
 
 The containers on the crane are solid on every side. Bring a tip to the end or the edge at a sensible speed and it is a nose or tail tap; come in too hard and it stops you. **Special Delivery**, on the left, is one you ride through: take the kicker, jump up into its open end, and the floor inside runs steeply down and out of the other. On the right somebody has parked a car across the slope, with a ramp in front of it, so bonk off the roof.
 
+At the bottom is **The Runout**: a stage with a DJ between two speaker stacks, and fires to sit round. The Freight Chair is on the left. Glide up to it slowly, the next chair picks you up, and it takes about a minute and a half to the top, or skip it.
+
+## Things that break
+
+Flags snap off and fly, net fences tear off their posts, and they are put back up once you are well away. Your board breaks too: hit a big rock hard and it chips, then cracks, then it is wrecked. Each step makes it slower and looser. It stays that way until you replace it, or buy another, in the shop at the lodge.
+
 ## The lodge
 
 Freshies is the lodge beside the gondola at the bottom of Mammoth's main run. **The Den** is its twin at the bottom of Wolf Creek, with speakers on the deck, and there is a smaller one under the terrain park. Outside both big lodges are fire pits with chairs: ride up slowly and press E or □ to sit and look at the mountain. Ride up to the doors and you walk in with your board under your arm. Arrow keys or the left stick walk, E or □ uses what you are next to, Esc or ○ backs out.
