@@ -28,7 +28,7 @@ A racer who goes down lets out the Wilhelm scream, from [Freesound sound 64940](
 - **Chair 1** (mountain only): a chairlift you ride back up from the valley, in free ride or from the results screen. Choose "Get lifted" on the way and the reggae drifts in and the next run is a bit slower until it wears off
 - **Mammoth**: a world of its own, inspired by the real mountain (unofficial, on terrain made for the game). Take the gondola from Main Lodge past McCoy Station to the summit, then drop off the Peak. At the summit you see yourself arrive through the eyes of the liftie. The run sweeps across a wide face with side hits all the way down, splits around the couloir (take the wide shoulder instead), and has two cuts straight through the trees that are quicker if you don't hit one. Two more runs leave from the top: **Road Runner** winds down the left through banked bends, and **Dave's Run** is the wide, rolling one on the right with four jumps in the middle. Both come back in above Main Lodge, where the village and the park split off. All three count in the summit race
 - **Skis or snowboard**: pick either in the menu. Same physics, with poles you plant and push with
-- **Wolf Creek**: a third world, inspired by the real ski area in Colorado (unofficial, simplified and steeper). Four runs off the Treasure Stoke chair: Glory Hole, Tranquility, Alberta Face and Treasure Falls. Each run is timed, with your best kept
+- **Wolf Creek**: a third world, inspired by the real ski area in Colorado (unofficial, simplified and steeper). Seven runs off the Treasure Stoke chair. Glory Hole, Tranquility, Alberta Face and Treasure Falls are plain runs; The Howler (superpipe), The Pack (boardercross) and Big Bad Wolf (gigantic slopestyle) are made up for the game. Each run is timed, with your best kept
 - **The Main Park** is part of Mammoth: ride from the summit, cross the flat at Main Lodge and go under the DROP IN gate, or turn right for the gondola. At the bottom, wait for the chair back up the park or press Create for the gondola to the summit
 - **Mammoth slopestyle**: a contest course with four rows of rails and boxes and four kickers with 90 to 120 ft gaps and steep landings, ending on the money booter, judged out of 100 in front of a crowd
 - **Wolf Creek slopestyle**: 60, 65 and 70 ft kickers and four rows, with logs, a culvert and a barn wall
@@ -165,6 +165,14 @@ At the Main Lodge on Mammoth the run splits: straight on is the park, left is th
 Five big kickers sit on the summit run: below the summit, in the couloir, below it, on the wall and on the big drop. Each has a dyed lip, a gap dug out of the snow and a down ramp to land on, with room to go round. The gaps run from 22 to 44 m along the ground. Their sizes are in `BK` in `index.html`.
 
 At night, tall masts light the summit run in pools with dark between, and carry on down the park with a pair at each kicker. The village street has short warm lamps between the houses. `FM.pow` is how bright all of it is, `FM.d` is how far apart the masts stand, and `FM.vp` is the street lamps alone.
+
+## Parks off the top, and tree lines
+
+**Mammoth**: Skyline leaves the summit on the far right and splits at the bottom. Left is **Podium Park**: rows of two and three kickers side by side, orange wall rides, hips and a ring. Right is **The Tusk**: gaps of 240, 300 and 360 ft, each with two smaller kickers beside it, and rails up to 74 m long.
+
+**Wolf Creek**: three runs fan out to the left from the summit. **The Howler** is a 450 m superpipe, **The Pack** a banked boardercross, **Big Bad Wolf** a slopestyle with 170 and 230 ft gaps and rails as thick as tree trunks. Pop with R2 to get up on them.
+
+Seven tree lines on each mountain link the runs, and three more link Podium Park and The Tusk. Yellow signs mark where they leave. In `index.html`, `rowOf` lays out a row of kickers, `W3` the Wolf Creek parks, `MSH` the Mammoth shelf, and `mk('Goat Path', ...)` and its neighbours the tree lines.
 
 ## Big Air Park and Knuckle Huck
 
